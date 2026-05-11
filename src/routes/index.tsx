@@ -440,17 +440,19 @@ function Footer() {
 
 function Index() {
   return (
-    <main>
-      <Nav />
-      <Hero />
-      <About />
-      <Achievements />
-      <Services />
-      <MidCTA />
-      <Skills />
-      <Testimonials />
-      <Contact />
-      <Footer />
-    </main>
+    <BookingProvider>
+      <main>
+        <Nav />
+        <Hero />
+        <About />
+        <Achievements />
+        <Services />
+        <MidCTA />
+        <Skills />
+        <Testimonials />
+        <Contact />
+        <Footer />
+      </main>
+    </BookingProvider>
   );
 }
