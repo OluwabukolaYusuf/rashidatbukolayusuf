@@ -6,6 +6,7 @@ import {
   BookOpen, Users, Brain, Activity, Menu, X,
 } from "lucide-react";
 import heroPortrait from "@/assets/hero-portrait.jpg";
+import { BookingProvider, BookingButton } from "@/components/booking";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -79,9 +80,9 @@ function Nav() {
             </li>
           ))}
         </ul>
-        <a href="#contact" className="hidden md:inline-flex items-center gap-2 rounded-full bg-foreground text-background px-4 py-2 text-sm font-medium hover:opacity-90 transition-smooth">
+        <BookingButton className="hidden md:inline-flex items-center gap-2 rounded-full bg-foreground text-background px-4 py-2 text-sm font-medium hover:opacity-90 transition-smooth">
           Book a session <ArrowRight className="h-4 w-4" />
-        </a>
+        </BookingButton>
         <button className="md:hidden p-2" onClick={() => setOpen(!open)} aria-label="Menu">
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -93,9 +94,9 @@ function Nav() {
               <li key={l.href}><a onClick={() => setOpen(false)} href={l.href} className="block py-1 text-sm">{l.label}</a></li>
             ))}
             <li>
-              <a onClick={() => setOpen(false)} href="#contact" className="block w-full text-center rounded-full bg-foreground text-background px-4 py-2.5 text-sm font-medium">
+              <BookingButton className="block w-full text-center rounded-full bg-foreground text-background px-4 py-2.5 text-sm font-medium">
                 Book a session
-              </a>
+              </BookingButton>
             </li>
           </ul>
         </div>
@@ -121,9 +122,9 @@ function Hero() {
             I'm Rashidat Oluwabukola Yusuf — a Special Needs Educator, Learning Support Assistant and Caregiver with 4+ years of experience helping children and families thrive. I also write, design and build creative work that puts people first.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#contact" className="inline-flex items-center gap-2 rounded-full bg-accent-gradient text-accent-foreground px-6 py-3 text-sm font-medium shadow-glow hover:translate-y-[-1px] transition-smooth">
+            <BookingButton className="inline-flex items-center gap-2 rounded-full bg-accent-gradient text-accent-foreground px-6 py-3 text-sm font-medium shadow-glow hover:translate-y-[-1px] transition-smooth">
               <Calendar className="h-4 w-4" /> Book a session
-            </a>
+            </BookingButton>
             <a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-medium hover:bg-secondary transition-smooth">
               Hire me <ArrowRight className="h-4 w-4" />
             </a>
@@ -309,9 +310,9 @@ function MidCTA() {
             <p className="mt-2 text-primary-foreground/80 max-w-xl">Available for full-time roles, contract engagements and freelance projects — in education, care, content, and design. Open to relocation.</p>
           </div>
           <div className="flex flex-wrap gap-3 lg:justify-end">
-            <a href="#contact" className="inline-flex items-center gap-2 rounded-full bg-accent-gradient px-5 py-3 text-sm font-medium shadow-glow">
+            <BookingButton className="inline-flex items-center gap-2 rounded-full bg-accent-gradient px-5 py-3 text-sm font-medium shadow-glow">
               <Calendar className="h-4 w-4" /> Schedule a call
-            </a>
+            </BookingButton>
             <a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/20 px-5 py-3 text-sm font-medium hover:bg-primary-foreground/10 transition-smooth">
               Hire me
             </a>
@@ -367,9 +368,9 @@ function Contact() {
             <li className="flex items-center gap-3"><BookOpen className="h-4 w-4 text-accent" /> SEND • ABA • BLS</li>
           </ul>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#" className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-5 py-3 text-sm font-medium">
+            <BookingButton className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-5 py-3 text-sm font-medium">
               <Calendar className="h-4 w-4" /> Schedule a consultation
-            </a>
+            </BookingButton>
           </div>
         </div>
         <form
@@ -439,17 +440,19 @@ function Footer() {
 
 function Index() {
   return (
-    <main>
-      <Nav />
-      <Hero />
-      <About />
-      <Achievements />
-      <Services />
-      <MidCTA />
-      <Skills />
-      <Testimonials />
-      <Contact />
-      <Footer />
-    </main>
+    <BookingProvider>
+      <main>
+        <Nav />
+        <Hero />
+        <About />
+        <Achievements />
+        <Services />
+        <MidCTA />
+        <Skills />
+        <Testimonials />
+        <Contact />
+        <Footer />
+      </main>
+    </BookingProvider>
   );
 }
