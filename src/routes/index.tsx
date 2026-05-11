@@ -368,9 +368,9 @@ function Contact() {
             <li className="flex items-center gap-3"><BookOpen className="h-4 w-4 text-accent" /> SEND • ABA • BLS</li>
           </ul>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#" className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-5 py-3 text-sm font-medium">
+            <BookingButton className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-5 py-3 text-sm font-medium">
               <Calendar className="h-4 w-4" /> Schedule a consultation
-            </a>
+            </BookingButton>
           </div>
         </div>
         <form
