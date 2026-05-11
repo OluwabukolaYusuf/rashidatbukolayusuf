@@ -80,9 +80,9 @@ function Nav() {
             </li>
           ))}
         </ul>
-        <a href="#contact" className="hidden md:inline-flex items-center gap-2 rounded-full bg-foreground text-background px-4 py-2 text-sm font-medium hover:opacity-90 transition-smooth">
+        <BookingButton className="hidden md:inline-flex items-center gap-2 rounded-full bg-foreground text-background px-4 py-2 text-sm font-medium hover:opacity-90 transition-smooth">
           Book a session <ArrowRight className="h-4 w-4" />
-        </a>
+        </BookingButton>
         <button className="md:hidden p-2" onClick={() => setOpen(!open)} aria-label="Menu">
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
