@@ -6,6 +6,7 @@ import {
   BookOpen, Users, Brain, Activity, Menu, X,
 } from "lucide-react";
 import heroPortrait from "@/assets/hero-portrait.jpg";
+import { BookingProvider, BookingButton } from "@/components/booking";
 
 export const Route = createFileRoute("/")({
   component: Index,
