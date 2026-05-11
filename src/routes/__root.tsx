@@ -72,14 +72,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
+      { title: "Rashidat | Tech-Driven Storyteller & Educator" },
+      { name: "description", content: "Multi-disciplinary professional bridging the gap between education and technology. Explore my portfolio featuring UI/UX designs, storytelling projects, and more" },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { property: "og:title", content: "Rashidat | Tech-Driven Storyteller & Educator" },
+      { property: "og:description", content: "Multi-disciplinary professional bridging the gap between education and technology. Explore my portfolio featuring UI/UX designs, storytelling projects, and more" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "Rashidat | Tech-Driven Storyteller & Educator" },
+      { name: "twitter:description", content: "Multi-disciplinary professional bridging the gap between education and technology. Explore my portfolio featuring UI/UX designs, storytelling projects, and more" },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/b8a5efd6-71e2-4a7e-8b75-9e2383293c8c" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/b8a5efd6-71e2-4a7e-8b75-9e2383293c8c" },
     ],
     links: [
       {
