@@ -310,9 +310,9 @@ function MidCTA() {
             <p className="mt-2 text-primary-foreground/80 max-w-xl">Available for full-time roles, contract engagements and freelance projects — in education, care, content, and design. Open to relocation.</p>
           </div>
           <div className="flex flex-wrap gap-3 lg:justify-end">
-            <a href="#contact" className="inline-flex items-center gap-2 rounded-full bg-accent-gradient px-5 py-3 text-sm font-medium shadow-glow">
+            <BookingButton className="inline-flex items-center gap-2 rounded-full bg-accent-gradient px-5 py-3 text-sm font-medium shadow-glow">
               <Calendar className="h-4 w-4" /> Schedule a call
-            </a>
+            </BookingButton>
             <a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/20 px-5 py-3 text-sm font-medium hover:bg-primary-foreground/10 transition-smooth">
               Hire me
             </a>
