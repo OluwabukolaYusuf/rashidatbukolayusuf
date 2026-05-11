@@ -94,9 +94,9 @@ function Nav() {
               <li key={l.href}><a onClick={() => setOpen(false)} href={l.href} className="block py-1 text-sm">{l.label}</a></li>
             ))}
             <li>
-              <a onClick={() => setOpen(false)} href="#contact" className="block w-full text-center rounded-full bg-foreground text-background px-4 py-2.5 text-sm font-medium">
+              <BookingButton className="block w-full text-center rounded-full bg-foreground text-background px-4 py-2.5 text-sm font-medium">
                 Book a session
-              </a>
+              </BookingButton>
             </li>
           </ul>
         </div>
