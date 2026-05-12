@@ -144,9 +144,13 @@ function Hero() {
             <div className="absolute -inset-6 bg-warm rounded-[2rem] rotate-[-3deg] opacity-70" />
             <img
               src={heroPortrait}
-              alt="Rashidat Oluwabukola Yusuf, special needs educator and caregiver"
+              alt="Portrait of Rashidat Oluwabukola Yusuf, certified special needs educator and caregiver, in a black blazer"
               width={1024}
               height={1280}
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+              sizes="(min-width: 1024px) 40vw, 100vw"
               className="relative rounded-[2rem] shadow-soft w-full h-auto object-cover"
             />
             <div className="absolute -bottom-5 -left-5 bg-card border border-border rounded-2xl px-4 py-3 shadow-soft hidden sm:flex items-center gap-3">
