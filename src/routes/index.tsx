@@ -363,7 +363,8 @@ function Contact() {
             Whether you're hiring, booking a session, or exploring a collaboration — share a few details and I'll respond within 24 hours.
           </p>
           <ul className="mt-8 space-y-4 text-sm">
-            <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-accent" /><span>hello@rashidatyusuf.com</span></li>
+            <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-accent" /><a href="mailto:Biofadoju@gmail.com" className="hover:text-foreground transition-smooth">Biofadoju@gmail.com</a></li>
+            <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-accent" /><a href="mailto:Bukolagold@proton.me" className="hover:text-foreground transition-smooth">Bukolagold@proton.me</a></li>
             <li className="flex items-center gap-3"><Phone className="h-4 w-4 text-accent" /><span>Available on request</span></li>
             <li className="flex items-center gap-3"><MapPin className="h-4 w-4 text-accent" /><span>Open to relocation</span></li>
             <li className="flex items-center gap-3"><BookOpen className="h-4 w-4 text-accent" /><span>SEND • ABA • BLS</span></li>
