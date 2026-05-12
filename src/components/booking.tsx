@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import { PopupModal } from "react-calendly";
 
 // Replace with your real Calendly link any time.
-export const CALENDLY_URL = "https://calendly.com/rashidatyusuf/intro";
+export const CALENDLY_URL = "https://calendly.com/bukola123";
 
 type Ctx = { open: () => void };
 const BookingCtx = createContext<Ctx>({ open: () => {} });
