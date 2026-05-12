@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import heroPortrait from "@/assets/hero-portrait.jpg";
 import { BookingProvider, BookingButton } from "@/components/booking";
+import { trackEvent } from "@/lib/analytics";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -80,7 +81,7 @@ function Nav() {
             </li>
           ))}
         </ul>
-        <BookingButton className="hidden md:inline-flex items-center gap-2 rounded-full bg-foreground text-background px-4 py-2 text-sm font-medium hover:opacity-90 transition-smooth">
+        <BookingButton location="nav_desktop" className="hidden md:inline-flex items-center gap-2 rounded-full bg-foreground text-background px-4 py-2 text-sm font-medium hover:opacity-90 transition-smooth">
           Book a session <ArrowRight className="h-4 w-4" />
         </BookingButton>
         <button className="md:hidden p-2" onClick={() => setOpen(!open)} aria-label="Menu">
@@ -94,7 +95,7 @@ function Nav() {
               <li key={l.href}><a onClick={() => setOpen(false)} href={l.href} className="block py-1 text-sm">{l.label}</a></li>
             ))}
             <li>
-              <BookingButton className="block w-full text-center rounded-full bg-foreground text-background px-4 py-2.5 text-sm font-medium">
+              <BookingButton location="nav_mobile" className="block w-full text-center rounded-full bg-foreground text-background px-4 py-2.5 text-sm font-medium">
                 Book a session
               </BookingButton>
             </li>
@@ -122,10 +123,10 @@ function Hero() {
             I'm Rashidat Oluwabukola Yusuf — a Special Needs Educator, Learning Support Assistant and Caregiver with 4+ years of experience helping children and families thrive. I also write, design and build creative work that puts people first.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <BookingButton className="inline-flex items-center gap-2 rounded-full bg-accent-gradient text-accent-foreground px-6 py-3 text-sm font-medium shadow-glow hover:translate-y-[-1px] transition-smooth">
+            <BookingButton location="hero" className="inline-flex items-center gap-2 rounded-full bg-accent-gradient text-accent-foreground px-6 py-3 text-sm font-medium shadow-glow hover:translate-y-[-1px] transition-smooth">
               <Calendar className="h-4 w-4" /> Book a session
             </BookingButton>
-            <a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-medium hover:bg-secondary transition-smooth">
+            <a href="#contact" onClick={() => trackEvent("cta_click", { cta: "hire_me", location: "hero" })} className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-medium hover:bg-secondary transition-smooth">
               Hire me <ArrowRight className="h-4 w-4" />
             </a>
           </div>
@@ -236,7 +237,7 @@ function Services() {
             <p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Services</p>
             <h2 className="mt-3 font-display text-3xl sm:text-4xl">Care, learning and creative work — done with intention.</h2>
           </div>
-          <a href="#contact" className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:gap-3 transition-smooth">
+          <a href="#contact" onClick={() => trackEvent("cta_click", { cta: "discuss_project", location: "services" })} className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:gap-3 transition-smooth">
             Discuss a project <ArrowRight className="h-4 w-4" />
           </a>
         </div>
@@ -310,10 +311,10 @@ function MidCTA() {
             <p className="mt-2 text-primary-foreground/80 max-w-xl">Available for full-time roles, contract engagements and freelance projects — in education, care, content, and design. Open to relocation.</p>
           </div>
           <div className="flex flex-wrap gap-3 lg:justify-end">
-            <BookingButton className="inline-flex items-center gap-2 rounded-full bg-accent-gradient px-5 py-3 text-sm font-medium shadow-glow">
+            <BookingButton location="mid_cta" className="inline-flex items-center gap-2 rounded-full bg-accent-gradient px-5 py-3 text-sm font-medium shadow-glow">
               <Calendar className="h-4 w-4" /> Schedule a call
             </BookingButton>
-            <a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/20 px-5 py-3 text-sm font-medium hover:bg-primary-foreground/10 transition-smooth">
+            <a href="#contact" onClick={() => trackEvent("cta_click", { cta: "hire_me", location: "mid_cta" })} className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/20 px-5 py-3 text-sm font-medium hover:bg-primary-foreground/10 transition-smooth">
               Hire me
             </a>
           </div>
@@ -362,19 +363,19 @@ function Contact() {
             Whether you're hiring, booking a session, or exploring a collaboration — share a few details and I'll respond within 24 hours.
           </p>
           <ul className="mt-8 space-y-4 text-sm">
-            <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-accent" /> hello@rashidatyusuf.com</li>
-            <li className="flex items-center gap-3"><Phone className="h-4 w-4 text-accent" /> Available on request</li>
-            <li className="flex items-center gap-3"><MapPin className="h-4 w-4 text-accent" /> Open to relocation</li>
-            <li className="flex items-center gap-3"><BookOpen className="h-4 w-4 text-accent" /> SEND • ABA • BLS</li>
+            <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-accent" /><span>hello@rashidatyusuf.com</span></li>
+            <li className="flex items-center gap-3"><Phone className="h-4 w-4 text-accent" /><span>Available on request</span></li>
+            <li className="flex items-center gap-3"><MapPin className="h-4 w-4 text-accent" /><span>Open to relocation</span></li>
+            <li className="flex items-center gap-3"><BookOpen className="h-4 w-4 text-accent" /><span>SEND • ABA • BLS</span></li>
           </ul>
           <div className="mt-8 flex flex-wrap gap-3">
-            <BookingButton className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-5 py-3 text-sm font-medium">
+            <BookingButton location="contact" className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-5 py-3 text-sm font-medium">
               <Calendar className="h-4 w-4" /> Schedule a consultation
             </BookingButton>
           </div>
         </div>
         <form
-          onSubmit={(e) => { e.preventDefault(); setSent(true); }}
+          onSubmit={(e) => { e.preventDefault(); trackEvent("contact_form_submit", { location: "contact" }); setSent(true); }}
           className="lg:col-span-7 rounded-3xl bg-card border border-border p-6 sm:p-8 shadow-soft space-y-5"
         >
           <div className="grid sm:grid-cols-2 gap-5">
