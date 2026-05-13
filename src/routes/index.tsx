@@ -46,7 +46,7 @@ const skills = [
 ];
 
 const stats = [
-  { value: "4+", label: "Years of hands-on experience" },
+  { value: "Many", label: "Years working with special needs children" },
   { value: "30+", label: "Students supported per year" },
   { value: "40%", label: "Lift in classroom engagement" },
   { value: "50%", label: "Reduction in behavioural incidents" },
@@ -120,7 +120,7 @@ function Hero() {
             <span className="italic text-primary">Real, measurable impact.</span>
           </h1>
           <p className="mt-5 text-base sm:text-lg text-muted-foreground max-w-xl">
-            I'm Rashidat Oluwabukola Yusuf — a Special Needs Educator, Learning Support Assistant and Caregiver with 4+ years of experience helping children and families thrive. I also write, design and build creative work that puts people first.
+            I'm Rashidat Oluwabukola Yusuf — a Special Needs Educator, Learning Support Assistant and Caregiver with so many years working with special needs children and families. I'm also a UI/UX vibe-coding designer, story writer and content creator building thoughtful digital work that puts people first.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <BookingButton location="hero" className="inline-flex items-center gap-2 rounded-full bg-accent-gradient text-accent-foreground px-6 py-3 text-sm font-medium shadow-glow hover:translate-y-[-1px] transition-smooth">
@@ -179,21 +179,26 @@ function About() {
         </div>
         <div className="lg:col-span-8 space-y-6 text-muted-foreground leading-relaxed">
           <p className="text-foreground text-lg">
-            For more than four years, I've supported children with autism, ADHD, dyslexia and developmental delays — and cared for elderly clients, including those living with dementia — with patience, structure and warmth.
+            For so many years, I've worked closely with special needs children — supporting learners with autism, ADHD, dyslexia and developmental delays — and cared for elderly clients, including those living with dementia, with patience, structure and warmth.
           </p>
           <p>
-            My approach blends Applied Behaviour Analysis (ABA) strategies with structured interventions, classroom collaboration and trust-led relationships with parents and families. I work alongside teachers and supervisors to create environments where every learner is seen, supported and stretched.
+            My approach blends Applied Behaviour Analysis (ABA) strategies with structured interventions, classroom collaboration and trust-led relationships with parents and families. I work alongside teachers and supervisors to create environments where every learner is seen, supported and stretched — measuring progress in confidence, communication and independence, not just academics.
           </p>
           <p>
-            Beyond the classroom, I'm a content creator, story writer, vibe coder and aspiring UI/UX designer — building thoughtful digital work with the same empathy I bring to care.
+            I'm also a UI/UX vibe-coding designer and creative technologist. I prototype and ship interfaces using modern tools — Figma for design, Tailwind CSS, React and TypeScript for the build, and AI-assisted "vibe coding" workflows to move from idea to working product fast. My design work is human-first: accessible colour and typography, clear hierarchy, inclusive language, and flows that respect neurodivergent users.
+          </p>
+          <p>
+            Alongside this, I write stories and create content that centre care, identity and lived experience — bringing the same empathy I use in the classroom into every digital product I touch.
           </p>
           <ul className="grid sm:grid-cols-2 gap-3 pt-4">
             {[
               "B.Sc. Social Science (Economics)",
               "SEND Certified",
               "Applied Behaviour Analysis",
-              "Basic Life Support",
-              "Caregiver Support",
+              "Basic Life Support & Caregiver Support",
+              "UI/UX Design (Figma, design systems)",
+              "Vibe Coding: React, Tailwind, TypeScript",
+              "Accessible & inclusive design",
               "Open to relocation",
             ].map((item) => (
               <li key={item} className="flex items-center gap-2 text-sm text-foreground">
