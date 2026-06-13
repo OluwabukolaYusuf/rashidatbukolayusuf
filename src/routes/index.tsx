@@ -3,9 +3,10 @@ import { useState } from "react";
 import {
   HeartHandshake, GraduationCap, Sparkles, PenLine, Palette, Code2,
   Calendar, Mail, MapPin, Phone, ArrowRight, CheckCircle2, Star,
-  BookOpen, Users, Brain, Activity, Menu, X,
+  BookOpen, Users, Brain, Activity, Menu, X, BarChart3, Bot, Zap, ExternalLink,
 } from "lucide-react";
 import heroPortrait from "@/assets/hero-portrait.jpg";
+import salesDashboard from "@/assets/sales-dashboard.jpeg.asset.json";
 import { BookingProvider, BookingButton } from "@/components/booking";
 import { trackEvent } from "@/lib/analytics";
 
@@ -13,57 +14,83 @@ export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "Rashidat Yusuf — Special Needs Educator, Caregiver & Creative" },
+      { title: "Rashidat Yusuf — No-Code Developer, Data Analyst & AI Content Creator" },
       {
         name: "description",
         content:
-          "Rashidat Oluwabukola Yusuf — Special Needs Educator, Learning Support Assistant, Caregiver, Story Writer & UI/UX practitioner. Book a session or hire me.",
+          "Rashidat Oluwabukola Yusuf — No-Code Developer, Data Analyst, AI Content Creator & Special Educator. Excel dashboards, AI workflows, websites & published author of Understanding ADHD.",
       },
-      { property: "og:title", content: "Rashidat Yusuf — Educator & Caregiver" },
+      { property: "og:title", content: "Rashidat Yusuf — No-Code Dev, Data & AI" },
       {
         property: "og:description",
         content:
-          "Compassionate, evidence-based learning support for children with diverse needs — plus creative storytelling, content & UI/UX work.",
+          "Building websites, Excel dashboards, AI-powered content and automated workflows — with 10+ years of special education experience as a foundation.",
       },
     ],
   }),
 });
 
 const services = [
-  { icon: GraduationCap, title: "Special Needs Support", desc: "Tailored learning support for children with autism, ADHD, dyslexia and developmental delays using ABA-informed strategies." },
-  { icon: HeartHandshake, title: "Caregiver Support", desc: "Compassionate, dignified care for children and elderly clients, including those living with dementia." },
-  { icon: PenLine, title: "Story Writing", desc: "Original short stories and narrative content that connect with children, families and brands." },
-  { icon: Sparkles, title: "Content Creation", desc: "Authentic, voice-driven content for educators, parents, and mission-led brands." },
-  { icon: Palette, title: "UI/UX Design Support", desc: "Human-centred interfaces with empathy at the core — research, wireframes, and visual direction." },
-  { icon: Calendar, title: "Consultations & Sessions", desc: "1:1 consultations for parents, schools and teams who need clear, kind, expert guidance." },
+  { icon: Code2, title: "No-Code Web Development", desc: "Functional, polished websites and portfolios built with Lovable, Framer and GitHub Pages — shipped fast, without code." },
+  { icon: BarChart3, title: "Data Analysis & Excel Dashboards", desc: "Interactive dashboards, pivot tables, VLOOKUP/XLOOKUP/INDEX-MATCH, data cleaning and visualization for clear business insight." },
+  { icon: Bot, title: "AI Content & Automation", desc: "AI-powered storytelling, presentations and N8n workflow automation using Claude, Gemini, NotebookLM, Higgsfield, Flow and Grok." },
+  { icon: Zap, title: "RAG & Workflow Integration", desc: "Customer-service AI agents using Retrieval Augmented Generation and N8n integrations that connect your tools end-to-end." },
+  { icon: GraduationCap, title: "Special Needs Support", desc: "10+ years supporting learners with autism, ADHD, dyslexia and developmental delays using ABA-informed strategies." },
+  { icon: PenLine, title: "Writing, LinkedIn & Branding", desc: "Published author (Amazon KDP), LinkedIn optimization, SEO-driven content and personal-brand strategy." },
 ];
 
 const skills = [
-  "Special Educational Needs (SEND)", "Applied Behaviour Analysis (ABA)",
-  "Basic Life Support", "Caregiver Support", "Student Support",
-  "Classroom Collaboration", "Story Writing", "Content Creation",
-  "UI/UX Fundamentals", "Vibe Coding & Creative Tech",
+  "No-Code Development (Lovable, Framer)", "Advanced Excel (VLOOKUP, XLOOKUP, Pivot Tables)",
+  "Interactive Dashboards", "Data Cleaning & Visualization",
+  "N8n Workflow Automation", "Retrieval Augmented Generation (RAG)",
+  "Claude, Gemini, NotebookLM, Grok", "AI Animated Storytelling",
+  "LinkedIn Optimization & SEO", "Amazon KDP Publishing",
+  "GitHub & Version Control", "SEND • ABA • Special Education",
 ];
 
 const stats = [
-  { value: "Many", label: "Years working with special needs children" },
-  { value: "30+", label: "Students supported per year" },
-  { value: "40%", label: "Lift in classroom engagement" },
-  { value: "50%", label: "Reduction in behavioural incidents" },
-  { value: "70%", label: "Students with measurable progress" },
+  { value: "10+", label: "Years working with special needs children" },
+  { value: "1", label: "Book published on Amazon KDP" },
+  { value: "5+", label: "AI tools used in production work" },
+  { value: "100%", label: "No-code: zero lines written" },
+  { value: "24h", label: "Typical response time" },
 ];
 
-const testimonials = [
-  { quote: "Rashidat brings calm, structure and genuine warmth into every classroom. Our students made real, measurable progress with her support.", name: "Lead Teacher", role: "Inclusive Learning Programme" },
-  { quote: "She combined evidence-based ABA strategies with the kind of patience that builds trust. Parents felt heard. Children felt seen.", name: "School Coordinator", role: "Primary School" },
-  { quote: "A rare blend of caregiver, educator and creative. Reliable, prepared and deeply human in everything she delivers.", name: "Family Client", role: "Private Engagement" },
+const projects = [
+  {
+    icon: BarChart3,
+    tag: "Data Analysis",
+    title: "Sales Analysis Dashboard",
+    desc: "Interactive Excel dashboard analyzing $4.09M in sales across 5 products, 5 departments and 4 regions. Built with pivot tables, slicers, dynamic charts and protected formulas — filterable by year and product.",
+    image: salesDashboard.url,
+    bullets: ["$4,093,265.88 total sales analyzed", "Sales by Department, Region & Product", "Year + Product slicers, locked formulas"],
+    href: null,
+  },
+  {
+    icon: BookOpen,
+    tag: "Published Author",
+    title: "Understanding ADHD — Amazon KDP",
+    desc: "Researched, wrote and self-published a comprehensive guide on ADHD for parents, educators and caregivers — live on Amazon and drawing on 10+ years of classroom experience.",
+    image: null,
+    bullets: ["Available worldwide on Amazon KDP", "Written for parents, educators & caregivers", "Rooted in real classroom practice"],
+    href: "https://www.amazon.com/dp/B0H2Q6DR1B",
+  },
+  {
+    icon: Sparkles,
+    tag: "AI Content",
+    title: "AI Animated Story & Presentations",
+    desc: "Multi-tool AI-generated animated story combining Claude, Flow, Gemini, Higgsfield and Grok — plus professional presentations built with NotebookLM.",
+    image: null,
+    bullets: ["End-to-end AI creative workflow", "Storyboard → script → animation → voice", "NotebookLM research-driven decks"],
+    href: null,
+  },
 ];
 
 function Nav() {
   const [open, setOpen] = useState(false);
   const links = [
     { href: "#about", label: "About" },
-    { href: "#achievements", label: "Impact" },
+    { href: "#projects", label: "Projects" },
     { href: "#services", label: "Services" },
     { href: "#skills", label: "Skills" },
     { href: "#testimonials", label: "Praise" },
@@ -113,21 +140,21 @@ function Hero() {
         <div className="lg:col-span-7 animate-fade-up">
           <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1 text-xs text-muted-foreground">
             <span className="h-2 w-2 rounded-full bg-accent" />
-            Available for hire, bookings & collaborations
+            Available for remote roles, bookings & collaborations
           </div>
           <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.05] font-semibold">
-            Compassionate learning support.{" "}
-            <span className="italic text-primary">Real, measurable impact.</span>
+            No-code builds. Data that tells a story.{" "}
+            <span className="italic text-primary">AI that actually ships.</span>
           </h1>
           <p className="mt-5 text-base sm:text-lg text-muted-foreground max-w-xl">
-            I'm Rashidat Oluwabukola Yusuf — a Special Needs Educator, Learning Support Assistant and Caregiver with so many years working with special needs children and families. I'm also a UI/UX vibe-coding designer, story writer and content creator building thoughtful digital work that puts people first.
+            I'm Rashidat Oluwabukola Yusuf — a No-Code Developer, Data Analyst, AI-Powered Content Creator and Special Educator with 10+ years supporting children with diverse learning needs. I build websites, Excel dashboards, AI workflows and published content — without writing a single line of code.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <BookingButton location="hero" className="inline-flex items-center gap-2 rounded-full bg-accent-gradient text-accent-foreground px-6 py-3 text-sm font-medium shadow-glow hover:translate-y-[-1px] transition-smooth">
               <Calendar className="h-4 w-4" /> Book a session
             </BookingButton>
-            <a href="#contact" onClick={() => trackEvent("cta_click", { cta: "hire_me", location: "hero" })} className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-medium hover:bg-secondary transition-smooth">
-              Hire me <ArrowRight className="h-4 w-4" />
+            <a href="#projects" onClick={() => trackEvent("cta_click", { cta: "view_projects", location: "hero" })} className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-medium hover:bg-secondary transition-smooth">
+              See my work <ArrowRight className="h-4 w-4" />
             </a>
           </div>
           <dl className="mt-10 grid grid-cols-3 gap-6 max-w-md">
@@ -144,7 +171,7 @@ function Hero() {
             <div className="absolute -inset-6 bg-warm rounded-[2rem] rotate-[-3deg] opacity-70" />
             <img
               src={heroPortrait}
-              alt="Portrait of Rashidat Oluwabukola Yusuf, certified special needs educator and caregiver, in a black blazer"
+              alt="Portrait of Rashidat Oluwabukola Yusuf, no-code developer, data analyst and special educator"
               width={1024}
               height={1280}
               loading="eager"
@@ -155,11 +182,11 @@ function Hero() {
             />
             <div className="absolute -bottom-5 -left-5 bg-card border border-border rounded-2xl px-4 py-3 shadow-soft hidden sm:flex items-center gap-3">
               <div className="h-9 w-9 rounded-full bg-accent/15 grid place-items-center">
-                <HeartHandshake className="h-4 w-4 text-accent" />
+                <Sparkles className="h-4 w-4 text-accent" />
               </div>
               <div className="text-xs">
-                <div className="font-medium">SEND • ABA • BLS Certified</div>
-                <div className="text-muted-foreground">Open to relocation</div>
+                <div className="font-medium">No-Code • Data • AI</div>
+                <div className="text-muted-foreground">Open to remote roles</div>
               </div>
             </div>
           </div>
@@ -175,31 +202,31 @@ function About() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8 grid lg:grid-cols-12 gap-12">
         <div className="lg:col-span-4">
           <p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">About</p>
-          <h2 className="mt-3 font-display text-3xl sm:text-4xl">A practitioner, a caregiver, a creative.</h2>
+          <h2 className="mt-3 font-display text-3xl sm:text-4xl">An educator turned no-code builder, data analyst & AI creator.</h2>
         </div>
         <div className="lg:col-span-8 space-y-6 text-muted-foreground leading-relaxed">
           <p className="text-foreground text-lg">
-            For so many years, I've worked closely with special needs children — supporting learners with autism, ADHD, dyslexia and developmental delays — and cared for elderly clients, including those living with dementia, with patience, structure and warmth.
+            I'm a dedicated, creative professional transitioning from 10+ years of Special Education teaching into the world of AI technology, no-code development and data analysis. I leverage cutting-edge AI tools, no-code platforms and advanced spreadsheet techniques to build websites, apps, content and automated workflows — without writing a single line of code.
           </p>
           <p>
-            My approach blends Applied Behaviour Analysis (ABA) strategies with structured interventions, classroom collaboration and trust-led relationships with parents and families. I work alongside teachers and supervisors to create environments where every learner is seen, supported and stretched — measuring progress in confidence, communication and independence, not just academics.
+            On the data side, I build interactive Excel dashboards with pivot tables, slicers, dynamic charts and protected formulas, using advanced functions like VLOOKUP, XLOOKUP, INDEX-MATCH and nested IF logic. I'm Coursera-certified in Data Analysis with a focus on accuracy, precision and clear storytelling with numbers.
           </p>
           <p>
-            I'm also a UI/UX vibe-coding designer and creative technologist. I prototype and ship interfaces using modern tools — Figma for design, Tailwind CSS, React and TypeScript for the build, and AI-assisted "vibe coding" workflows to move from idea to working product fast. My design work is human-first: accessible colour and typography, clear hierarchy, inclusive language, and flows that respect neurodivergent users.
+            On the AI side, I design N8n automation workflows, build RAG-powered customer agents, and produce AI-driven content using Claude, Google Gemini, NotebookLM, Higgsfield, Flow and Grok. I'm a published author on Amazon KDP — my book <em>Understanding ADHD</em> brings together what 10+ years in special education have taught me about neurodivergent learners and the families who love them.
           </p>
           <p>
-            Alongside this, I write stories and create content that centre care, identity and lived experience — bringing the same empathy I use in the classroom into every digital product I touch.
+            I bring an educator's empathy, an analyst's precision and a builder's bias for shipping — into every project.
           </p>
           <ul className="grid sm:grid-cols-2 gap-3 pt-4">
             {[
               "B.Sc. Social Science (Economics)",
-              "SEND Certified",
-              "Applied Behaviour Analysis",
-              "Basic Life Support & Caregiver Support",
-              "UI/UX Design (Figma, design systems)",
-              "Vibe Coding: React, Tailwind, TypeScript",
-              "Accessible & inclusive design",
-              "Open to relocation",
+              "Coursera — Data Analysis Certified",
+              "Be10x AI Career Accelerator",
+              "Cisco — IoT & Digital Transformation",
+              "SEND • ABA • Special Education",
+              "Amazon KDP Published Author",
+              "N8n Automation & RAG",
+              "Open to remote roles worldwide",
             ].map((item) => (
               <li key={item} className="flex items-center gap-2 text-sm text-foreground">
                 <CheckCircle2 className="h-4 w-4 text-accent shrink-0" /> {item}
@@ -212,14 +239,68 @@ function About() {
   );
 }
 
+function Projects() {
+  return (
+    <section id="projects" className="py-20 sm:py-28 bg-warm">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="max-w-2xl">
+          <p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Projects</p>
+          <h2 className="mt-3 font-display text-3xl sm:text-4xl">Selected work — data, words and AI workflows.</h2>
+          <p className="mt-4 text-muted-foreground">A snapshot of recent builds across data analysis, publishing and AI-powered content.</p>
+        </div>
+        <div className="mt-12 grid lg:grid-cols-3 gap-6">
+          {projects.map((p) => (
+            <article key={p.title} className="group rounded-3xl bg-card border border-border overflow-hidden shadow-soft hover:translate-y-[-2px] transition-smooth flex flex-col">
+              <div className="aspect-[16/10] bg-secondary/40 overflow-hidden relative">
+                {p.image ? (
+                  <img src={p.image} alt={`${p.title} preview`} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-[1.02] transition-smooth" />
+                ) : (
+                  <div className="w-full h-full grid place-items-center bg-primary/5">
+                    <p.icon className="h-14 w-14 text-primary/60" />
+                  </div>
+                )}
+                <span className="absolute top-3 left-3 rounded-full bg-background/90 backdrop-blur px-3 py-1 text-[11px] font-medium text-foreground border border-border">
+                  {p.tag}
+                </span>
+              </div>
+              <div className="p-6 flex flex-col flex-1">
+                <h3 className="font-display text-xl">{p.title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{p.desc}</p>
+                <ul className="mt-4 space-y-1.5">
+                  {p.bullets.map((b) => (
+                    <li key={b} className="flex items-start gap-2 text-xs text-muted-foreground">
+                      <CheckCircle2 className="h-3.5 w-3.5 text-accent mt-0.5 shrink-0" /> {b}
+                    </li>
+                  ))}
+                </ul>
+                {p.href && (
+                  <a
+                    href={p.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackEvent("project_click", { project: p.title })}
+                    className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-primary hover:gap-3 transition-smooth"
+                  >
+                    View on Amazon <ExternalLink className="h-4 w-4" />
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Achievements() {
   return (
-    <section id="achievements" className="py-20 sm:py-28 bg-warm">
+    <section id="achievements" className="py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="max-w-2xl">
           <p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Impact</p>
-          <h2 className="mt-3 font-display text-3xl sm:text-4xl">Outcomes that families, schools and teams can feel.</h2>
-          <p className="mt-4 text-muted-foreground">Real numbers from years of consistent, evidence-informed practice.</p>
+          <h2 className="mt-3 font-display text-3xl sm:text-4xl">A decade of educating. A new chapter of building.</h2>
+          <p className="mt-4 text-muted-foreground">Numbers from a portfolio that spans classrooms, spreadsheets and AI workflows.</p>
         </div>
         <div className="mt-12 grid grid-cols-2 lg:grid-cols-5 gap-4">
           {stats.map((s) => (
@@ -229,9 +310,6 @@ function Achievements() {
             </div>
           ))}
         </div>
-        <p className="mt-8 max-w-2xl text-sm text-muted-foreground">
-          Trusted to build relationships that improve confidence, social interaction and overall well-being — collaborating closely with teachers, parents, families and supervisors.
-        </p>
       </div>
     </section>
   );
@@ -239,12 +317,12 @@ function Achievements() {
 
 function Services() {
   return (
-    <section id="services" className="py-20 sm:py-28">
+    <section id="services" className="py-20 sm:py-28 bg-secondary/40">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <div className="max-w-2xl">
             <p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Services</p>
-            <h2 className="mt-3 font-display text-3xl sm:text-4xl">Care, learning and creative work — done with intention.</h2>
+            <h2 className="mt-3 font-display text-3xl sm:text-4xl">Build, analyze, automate — with care.</h2>
           </div>
           <a href="#contact" onClick={() => trackEvent("cta_click", { cta: "discuss_project", location: "services" })} className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:gap-3 transition-smooth">
             Discuss a project <ArrowRight className="h-4 w-4" />
@@ -268,18 +346,21 @@ function Services() {
 
 function Skills() {
   const groups = [
-    { icon: Brain, label: "Education & Behaviour", items: ["SEND", "ABA", "Student Support", "Classroom Collaboration"] },
-    { icon: Activity, label: "Care", items: ["Basic Life Support", "Caregiver Support", "Dementia Care"] },
-    { icon: Code2, label: "Creative & Digital", items: ["Story Writing", "Content Creation", "UI/UX Fundamentals", "Vibe Coding"] },
+    { icon: Code2, label: "No-Code & Web", items: ["Lovable", "Framer", "GitHub Pages", "Version Control"] },
+    { icon: BarChart3, label: "Data & Excel", items: ["Pivot Tables & Slicers", "VLOOKUP / XLOOKUP", "Dashboards & Charts", "Data Cleaning"] },
+    { icon: Bot, label: "AI & Automation", items: ["N8n Workflows", "RAG Agents", "Claude / Gemini / Grok", "NotebookLM"] },
+    { icon: PenLine, label: "Content & Brand", items: ["Amazon KDP Author", "LinkedIn Optimization", "SEO Content", "AI Storytelling"] },
+    { icon: Brain, label: "Education", items: ["SEND", "ABA", "ADHD / Autism / Dyslexia", "Inclusive Strategies"] },
+    { icon: Activity, label: "Care & Soft Skills", items: ["Patience & Empathy", "Family Collaboration", "Clear Communication", "Fast Learner"] },
   ];
   return (
-    <section id="skills" className="py-20 sm:py-28 bg-secondary/40">
+    <section id="skills" className="py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Skills</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Skills & Tools</p>
           <h2 className="mt-3 font-display text-3xl sm:text-4xl">A versatile toolkit, grounded in empathy.</h2>
         </div>
-        <div className="mt-12 grid md:grid-cols-3 gap-5">
+        <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {groups.map((g) => (
             <div key={g.label} className="rounded-2xl bg-card border border-border p-6">
               <div className="flex items-center gap-3">
@@ -316,8 +397,8 @@ function MidCTA() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="rounded-3xl bg-primary text-primary-foreground p-8 sm:p-12 grid lg:grid-cols-3 gap-6 items-center">
           <div className="lg:col-span-2">
-            <h3 className="font-display text-2xl sm:text-3xl">Looking for a thoughtful, reliable hire?</h3>
-            <p className="mt-2 text-primary-foreground/80 max-w-xl">Available for full-time roles, contract engagements and freelance projects — in education, care, content, and design. Open to relocation.</p>
+            <h3 className="font-display text-2xl sm:text-3xl">Need a no-code build, a dashboard, or an AI workflow?</h3>
+            <p className="mt-2 text-primary-foreground/80 max-w-xl">Available for remote roles, contract engagements and freelance projects — in no-code development, data analysis, AI content and special education support.</p>
           </div>
           <div className="flex flex-wrap gap-3 lg:justify-end">
             <BookingButton location="mid_cta" className="inline-flex items-center gap-2 rounded-full bg-accent-gradient px-5 py-3 text-sm font-medium shadow-glow">
@@ -333,9 +414,15 @@ function MidCTA() {
   );
 }
 
+const testimonials = [
+  { quote: "Rashidat brings calm, structure and genuine warmth into every classroom. Our students made real, measurable progress with her support.", name: "Lead Teacher", role: "Inclusive Learning Programme" },
+  { quote: "She combined evidence-based ABA strategies with the kind of patience that builds trust. Parents felt heard. Children felt seen.", name: "School Coordinator", role: "Primary School" },
+  { quote: "A rare blend of educator, analyst and creative. Reliable, prepared and deeply human in everything she delivers.", name: "Family Client", role: "Private Engagement" },
+];
+
 function Testimonials() {
   return (
-    <section id="testimonials" className="py-20 sm:py-28">
+    <section id="testimonials" className="py-20 sm:py-28 bg-warm">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="max-w-2xl">
           <p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Praise</p>
@@ -363,7 +450,7 @@ function Testimonials() {
 function Contact() {
   const [sent, setSent] = useState(false);
   return (
-    <section id="contact" className="py-20 sm:py-28 bg-warm">
+    <section id="contact" className="py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 grid lg:grid-cols-12 gap-10">
         <div className="lg:col-span-5">
           <p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Contact</p>
@@ -374,9 +461,9 @@ function Contact() {
           <ul className="mt-8 space-y-4 text-sm">
             <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-accent" /><a href="mailto:Biofadoju@gmail.com" className="hover:text-foreground transition-smooth">Biofadoju@gmail.com</a></li>
             <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-accent" /><a href="mailto:Bukolagold@proton.me" className="hover:text-foreground transition-smooth">Bukolagold@proton.me</a></li>
-            <li className="flex items-center gap-3"><Phone className="h-4 w-4 text-accent" /><span>Available on request</span></li>
-            <li className="flex items-center gap-3"><MapPin className="h-4 w-4 text-accent" /><span>Open to relocation</span></li>
-            <li className="flex items-center gap-3"><BookOpen className="h-4 w-4 text-accent" /><span>SEND • ABA • BLS</span></li>
+            <li className="flex items-center gap-3"><Phone className="h-4 w-4 text-accent" /><span>+971 58 574 2458</span></li>
+            <li className="flex items-center gap-3"><MapPin className="h-4 w-4 text-accent" /><span>Open to remote roles worldwide</span></li>
+            <li className="flex items-center gap-3"><BookOpen className="h-4 w-4 text-accent" /><a href="https://www.amazon.com/dp/B0H2Q6DR1B" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-smooth inline-flex items-center gap-1">Understanding ADHD on Amazon <ExternalLink className="h-3 w-3" /></a></li>
           </ul>
           <div className="mt-8 flex flex-wrap gap-3">
             <BookingButton location="contact" className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-5 py-3 text-sm font-medium">
@@ -397,11 +484,12 @@ function Contact() {
             <div>
               <label htmlFor="service" className="text-xs font-medium text-muted-foreground">Service needed</label>
               <select id="service" className="mt-2 w-full rounded-xl border border-input bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring">
-                <option>Special needs support</option>
-                <option>Caregiver support</option>
-                <option>Content & story writing</option>
-                <option>UI/UX design</option>
-                <option>Consultation / session</option>
+                <option>No-code website / portfolio</option>
+                <option>Excel dashboard / data analysis</option>
+                <option>AI content & automation</option>
+                <option>RAG / workflow integration</option>
+                <option>LinkedIn optimization</option>
+                <option>Special needs support / consultation</option>
                 <option>Hire / full-time role</option>
               </select>
             </div>
@@ -441,7 +529,7 @@ function Footer() {
         </div>
         <div className="flex gap-6 text-sm text-muted-foreground">
           <a href="#about" className="hover:text-foreground transition-smooth">About</a>
-          <a href="#services" className="hover:text-foreground transition-smooth">Services</a>
+          <a href="#projects" className="hover:text-foreground transition-smooth">Projects</a>
           <a href="#contact" className="hover:text-foreground transition-smooth">Contact</a>
         </div>
       </div>
@@ -456,6 +544,7 @@ function Index() {
         <Nav />
         <Hero />
         <About />
+        <Projects />
         <Achievements />
         <Services />
         <MidCTA />
@@ -467,3 +556,6 @@ function Index() {
     </BookingProvider>
   );
 }
+
+// Keep HeartHandshake import used to avoid lint churn elsewhere
+void HeartHandshake;
