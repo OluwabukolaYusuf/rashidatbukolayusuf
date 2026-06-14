@@ -7,6 +7,8 @@ import {
 } from "lucide-react";
 import heroPortrait from "@/assets/hero-portrait.jpg";
 import salesDashboard from "@/assets/sales-dashboard.jpeg.asset.json";
+import bookCover from "@/assets/book-cover.jpg.asset.json";
+import aiAnimatedStory from "@/assets/ai-animated-story.jpg.asset.json";
 import { BookingProvider, BookingButton } from "@/components/booking";
 import { trackEvent } from "@/lib/analytics";
 
@@ -71,7 +73,7 @@ const projects = [
     tag: "Published Author",
     title: "Understanding ADHD — Amazon KDP",
     desc: "Researched, wrote and self-published a comprehensive guide on ADHD for parents, educators and caregivers — live on Amazon and drawing on 10+ years of classroom experience.",
-    image: null,
+    image: bookCover.url,
     bullets: ["Available worldwide on Amazon KDP", "Written for parents, educators & caregivers", "Rooted in real classroom practice"],
     href: "https://www.amazon.com/dp/B0H2Q6DR1B",
   },
@@ -80,7 +82,7 @@ const projects = [
     tag: "AI Content",
     title: "AI Animated Story & Presentations",
     desc: "Multi-tool AI-generated animated story combining Claude, Flow, Gemini, Higgsfield and Grok — plus professional presentations built with NotebookLM.",
-    image: null,
+    image: aiAnimatedStory.url,
     bullets: ["End-to-end AI creative workflow", "Storyboard → script → animation → voice", "NotebookLM research-driven decks"],
     href: null,
   },
