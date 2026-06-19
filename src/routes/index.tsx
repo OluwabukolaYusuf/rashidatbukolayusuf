@@ -6,7 +6,7 @@ import {
   BookOpen, Users, Brain, Activity, Menu, X, BarChart3, Bot, Zap, ExternalLink,
 } from "lucide-react";
 import heroPortrait from "@/assets/hero-portrait.jpg";
-import salesDashboard from "@/assets/sales-dashboard.jpeg.asset.json";
+import newSalesDashboard from "@/assets/MY_dashboard.png.asset.json";
 import bookCover from "@/assets/book-cover.jpg.asset.json";
 import aiAnimatedStory from "@/assets/ai-animated-story.jpg.asset.json";
 import { BookingProvider, BookingButton } from "@/components/booking";
@@ -64,7 +64,7 @@ const projects = [
     tag: "Data Analysis",
     title: "Sales Analysis Dashboard",
     desc: "Interactive Excel dashboard analyzing $4.09M in sales across 5 products, 5 departments and 4 regions. Built with pivot tables, slicers, dynamic charts and protected formulas — filterable by year and product.",
-    image: salesDashboard.url,
+    image: newSalesDashboard.url,
     bullets: ["$4,093,265.88 total sales analyzed", "Sales by Department, Region & Product", "Year + Product slicers, locked formulas"],
     href: null,
   },
