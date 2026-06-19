@@ -62,10 +62,10 @@ const projects = [
   {
     icon: BarChart3,
     tag: "Data Analysis",
-    title: "Sales Analysis Dashboard",
-    desc: "Interactive Excel dashboard analyzing $4.09M in sales across 5 products, 5 departments and 4 regions. Built with pivot tables, slicers, dynamic charts and protected formulas — filterable by year and product.",
+    title: "Data Analysis Dashboard",
+    desc: "Interactive Excel dashboard built with pivot tables, slicers, dynamic charts and protected formulas. Analyzes multi-dimensional data across products, departments and regions with filterable views for clear business insight.",
     image: newSalesDashboard.url,
-    bullets: ["$4,093,265.88 total sales analyzed", "Sales by Department, Region & Product", "Year + Product slicers, locked formulas"],
+    bullets: ["Pivot tables & dynamic charts", "Multi-dimensional filtering with slicers", "Protected formulas & clean data architecture"],
     href: null,
   },
   {
