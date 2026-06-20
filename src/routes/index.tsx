@@ -65,7 +65,7 @@ const projects = [
     title: "Data Analysis Dashboard",
     desc: "Interactive Excel dashboard built with pivot tables, slicers, dynamic charts and protected formulas. Analyzes multi-dimensional data across products, departments and regions with filterable views for clear business insight.",
     image: newSalesDashboard.url,
-    bullets: ["Pivot tables & dynamic charts", "Multi-dimensional filtering with slicers", "Protected formulas & clean data architecture"],
+    bullets: ["Tech: Excel, Pivot Tables, Slicers, Dynamic Charts, VLOOKUP/XLOOKUP/INDEX-MATCH", "Outcome: Multi-dimensional filtering across products, departments & regions", "Outcome: Protected formulas delivering clear, actionable business insight"],
     href: null,
   },
   {
