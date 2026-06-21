@@ -68,8 +68,11 @@ const projects = [
     bullets: [
       "Tech: Excel, Pivot Tables, Slicers, Dynamic Charts, VLOOKUP/XLOOKUP/INDEX-MATCH",
       "KPI: 40% faster reporting — automated summaries vs. manual compilation",
+      "Context: Replaced manual copy/paste reports with linked pivot tables and slicer-driven summaries, cutting preparation time.",
       "KPI: 5,000+ data rows cleaned, modeled & visualized",
+      "Context: Standardized messy input, removed duplicates and structured multi-dimensional data for reliable filtering and chart updates.",
       "KPI: 100% formula accuracy — zero errors with protected cells & validation rules",
+      "Context: Locked formula cells, added data validation and error-checked lookups to keep every output trustworthy.",
     ],
     href: null,
   },
