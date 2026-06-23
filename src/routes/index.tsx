@@ -3,8 +3,9 @@ import { useState } from "react";
 import {
   HeartHandshake, GraduationCap, Sparkles, PenLine, Palette, Code2,
   Calendar, Mail, MapPin, Phone, ArrowRight, CheckCircle2, Star,
-  BookOpen, Users, Brain, Activity, Menu, X, BarChart3, Bot, Zap, ExternalLink,
+  BookOpen, Users, Brain, Activity, Menu, X, BarChart3, Bot, Zap, ExternalLink, Info,
 } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import heroPortrait from "@/assets/hero-portrait.jpg";
 import newSalesDashboard from "@/assets/MY_dashboard.png.asset.json";
 import bookCover from "@/assets/book-cover.jpg.asset.json";
@@ -67,11 +68,32 @@ const projects = [
     image: newSalesDashboard.url,
     bullets: [
       "Tech: Excel, Pivot Tables, Slicers, Dynamic Charts, VLOOKUP/XLOOKUP/INDEX-MATCH",
-      "KPI: 40% faster reporting — automated summaries vs. manual compilation",
+      {
+        text: "KPI: 40% faster reporting — automated summaries vs. manual compilation",
+        tooltip: {
+          definition: "Measures the reduction in time spent producing recurring business reports.",
+          timeframe: "Per reporting cycle (weekly/monthly), compared against the previous manual workflow.",
+          dataSource: "Assumes a single source dataset (e.g., sales/operations export) cleaned and modeled in Excel.",
+        },
+      },
       "Context: Replaced manual copy/paste reports with linked pivot tables and slicer-driven summaries, cutting preparation time.",
-      "KPI: 5,000+ data rows cleaned, modeled & visualized",
+      {
+        text: "KPI: 5,000+ data rows cleaned, modeled & visualized",
+        tooltip: {
+          definition: "Counts unique rows processed through cleaning, deduplication and structuring so they can be filtered and charted reliably.",
+          timeframe: "Total rows handled in the source dataset for the dashboard build.",
+          dataSource: "Assumes a representative sample or complete export from business records/CSV/ERP output.",
+        },
+      },
       "Context: Standardized messy input, removed duplicates and structured multi-dimensional data for reliable filtering and chart updates.",
-      "KPI: 100% formula accuracy — zero errors with protected cells & validation rules",
+      {
+        text: "KPI: 100% formula accuracy — zero errors with protected cells & validation rules",
+        tooltip: {
+          definition: "Tracks the absence of formula errors and invalid entries across the dashboard.",
+          timeframe: "Measured after data cleaning and before hand-off, maintained via protected ranges.",
+          dataSource: "Assumes lookup tables and input sheets are complete, consistent and validated before formulas run.",
+        },
+      },
       "Context: Locked formula cells, added data validation and error-checked lookups to keep every output trustworthy.",
     ],
     href: null,
@@ -277,11 +299,32 @@ function Projects() {
                 <h3 className="font-display text-xl">{p.title}</h3>
                 <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{p.desc}</p>
                 <ul className="mt-4 space-y-1.5">
-                  {p.bullets.map((b) => (
-                    <li key={b} className="flex items-start gap-2 text-xs text-muted-foreground">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-accent mt-0.5 shrink-0" /> {b}
-                    </li>
-                  ))}
+                  {p.bullets.map((b) => {
+                    const label = typeof b === "string" ? b : b.text;
+                    const isKpi = typeof b !== "string";
+                    const content = (
+                      <li key={label} className="flex items-start gap-2 text-xs text-muted-foreground">
+                        <CheckCircle2 className="h-3.5 w-3.5 text-accent mt-0.5 shrink-0" />
+                        {isKpi ? (
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <span className="inline-flex items-center gap-1 cursor-help underline decoration-dotted underline-offset-4 decoration-border hover:text-foreground transition-smooth">
+                                {label} <Info className="h-3 w-3 text-muted-foreground" />
+                              </span>
+                            </TooltipTrigger>
+                            <TooltipContent side="top" align="start" className="max-w-xs space-y-2">
+                              <p><span className="font-medium text-foreground">Definition:</span> {b.tooltip.definition}</p>
+                              <p><span className="font-medium text-foreground">Timeframe:</span> {b.tooltip.timeframe}</p>
+                              <p><span className="font-medium text-foreground">Data source:</span> {b.tooltip.dataSource}</p>
+                            </TooltipContent>
+                          </Tooltip>
+                        ) : (
+                          <span>{label}</span>
+                        )}
+                      </li>
+                    );
+                    return content;
+                  })}
                 </ul>
                 {p.href && (
                   <a
@@ -549,21 +592,23 @@ function Footer() {
 
 function Index() {
   return (
-    <BookingProvider>
-      <main>
-        <Nav />
-        <Hero />
-        <About />
-        <Projects />
-        <Achievements />
-        <Services />
-        <MidCTA />
-        <Skills />
-        <Testimonials />
-        <Contact />
-        <Footer />
-      </main>
-    </BookingProvider>
+    <TooltipProvider delayDuration={150}>
+      <BookingProvider>
+        <main>
+          <Nav />
+          <Hero />
+          <About />
+          <Projects />
+          <Achievements />
+          <Services />
+          <MidCTA />
+          <Skills />
+          <Testimonials />
+          <Contact />
+          <Footer />
+        </main>
+      </BookingProvider>
+    </TooltipProvider>
   );
 }
 
