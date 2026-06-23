@@ -306,18 +306,22 @@ function Projects() {
                       <li key={label} className="flex items-start gap-2 text-xs text-muted-foreground">
                         <CheckCircle2 className="h-3.5 w-3.5 text-accent mt-0.5 shrink-0" />
                         {isKpi ? (
-                          <Tooltip>
-                            <TooltipTrigger asChild>
-                              <span className="inline-flex items-center gap-1 cursor-help underline decoration-dotted underline-offset-4 decoration-border hover:text-foreground transition-smooth">
-                                {label} <Info className="h-3 w-3 text-muted-foreground" />
-                              </span>
-                            </TooltipTrigger>
-                            <TooltipContent side="top" align="start" className="max-w-xs space-y-2">
-                              <p><span className="font-medium text-foreground">Definition:</span> {b.tooltip.definition}</p>
-                              <p><span className="font-medium text-foreground">Timeframe:</span> {b.tooltip.timeframe}</p>
-                              <p><span className="font-medium text-foreground">Data source:</span> {b.tooltip.dataSource}</p>
-                            </TooltipContent>
-                          </Tooltip>
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <button
+                              type="button"
+                              aria-label={`Definition for ${label}`}
+                              className="inline-flex items-center gap-1 cursor-help underline decoration-dotted underline-offset-4 decoration-border hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded transition-smooth"
+                            >
+                              {label} <Info className="h-3 w-3 text-muted-foreground" aria-hidden="true" />
+                            </button>
+                          </TooltipTrigger>
+                          <TooltipContent side="top" align="start" className="max-w-xs space-y-2">
+                            <p><span className="font-medium text-foreground">Definition:</span> {b.tooltip.definition}</p>
+                            <p><span className="font-medium text-foreground">Timeframe:</span> {b.tooltip.timeframe}</p>
+                            <p><span className="font-medium text-foreground">Data source:</span> {b.tooltip.dataSource}</p>
+                          </TooltipContent>
+                        </Tooltip>
                         ) : (
                           <span>{label}</span>
                         )}
