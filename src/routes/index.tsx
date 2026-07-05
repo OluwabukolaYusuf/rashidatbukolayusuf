@@ -123,6 +123,7 @@ const projects = [
     desc: "Multi-tool AI-generated animated story combining Claude, Flow, Gemini, Higgsfield and Grok — plus professional presentations built with NotebookLM.",
     image: aiAnimatedStory.url,
     bullets: ["End-to-end AI creative workflow", "Storyboard → script → animation → voice", "NotebookLM research-driven decks"],
+    gallery: undefined,
     href: null,
   },
 ];
