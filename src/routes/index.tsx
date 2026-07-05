@@ -113,6 +113,7 @@ const projects = [
     desc: "Researched, wrote and self-published a comprehensive guide on ADHD for parents, educators and caregivers — live on Amazon and drawing on 10+ years of classroom experience.",
     image: bookCover.url,
     bullets: ["Available worldwide on Amazon KDP", "Written for parents, educators & caregivers", "Rooted in real classroom practice"],
+    gallery: undefined,
     href: "https://www.amazon.com/dp/B0H2Q6DR1B",
   },
   {
