@@ -282,6 +282,82 @@ function About() {
   );
 }
 
+type GalleryItem = { src: string; title: string; desc: string };
+
+function GalleryLightbox({ items }: { items: readonly GalleryItem[] }) {
+  const [open, setOpen] = useState(false);
+  const [index, setIndex] = useState(0);
+  const openAt = (i: number) => { setIndex(i); setOpen(true); trackEvent("dashboard_view", { dashboard: items[i].title }); };
+  const go = (delta: number) => setIndex((i) => (i + delta + items.length) % items.length);
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+    else if (e.key === "Home") { e.preventDefault(); setIndex(0); }
+    else if (e.key === "End") { e.preventDefault(); setIndex(items.length - 1); }
+  };
+  const current = items[index];
+  return (
+    <div className="mt-5">
+      <p className="text-[11px] uppercase tracking-[0.15em] text-muted-foreground font-medium mb-2">
+        Dashboard gallery — click or press Enter to enlarge
+      </p>
+      <div role="list" className="grid grid-cols-3 gap-2">
+        {items.map((g, i) => (
+          <button
+            key={g.src}
+            role="listitem"
+            type="button"
+            onClick={() => openAt(i)}
+            className="group/thumb relative aspect-[16/10] overflow-hidden rounded-lg border border-border bg-secondary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-smooth"
+            aria-label={`Enlarge ${g.title} (image ${i + 1} of ${items.length})`}
+          >
+            <img src={g.src} alt={g.title} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover/thumb:scale-[1.04] transition-smooth" />
+            <span className="absolute inset-0 bg-foreground/0 group-hover/thumb:bg-foreground/10 transition-smooth" />
+          </button>
+        ))}
+      </div>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent
+          onKeyDown={onKeyDown}
+          aria-roledescription="carousel"
+          className="max-w-5xl p-0 overflow-hidden bg-card"
+        >
+          <div className="p-4 border-b border-border pr-12">
+            <DialogTitle className="font-display text-lg">{current.title}</DialogTitle>
+            <DialogDescription className="text-xs text-muted-foreground mt-1">
+              {current.desc} <span className="ml-1 opacity-70">({index + 1} of {items.length})</span>
+            </DialogDescription>
+            <p className="sr-only" aria-live="polite">Showing {current.title}, image {index + 1} of {items.length}. Use left and right arrow keys to navigate, Escape to close.</p>
+          </div>
+          <div className="relative bg-background">
+            <img src={current.src} alt={current.title} className="w-full h-auto object-contain max-h-[75vh]" />
+            {items.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => go(-1)}
+                  aria-label="Previous image"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 h-10 w-10 grid place-items-center rounded-full bg-background/90 border border-border shadow-soft hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => go(1)}
+                  aria-label="Next image"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 h-10 w-10 grid place-items-center rounded-full bg-background/90 border border-border shadow-soft hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
+
 function Projects() {
   return (
     <section id="projects" className="py-20 sm:py-28 bg-warm">
