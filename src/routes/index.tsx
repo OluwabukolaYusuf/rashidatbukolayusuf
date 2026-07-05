@@ -341,37 +341,7 @@ function Projects() {
                     return content;
                   })}
                 </ul>
-                {p.gallery && (
-                  <div className="mt-5">
-                    <p className="text-[11px] uppercase tracking-[0.15em] text-muted-foreground font-medium mb-2">Dashboard gallery — click to enlarge</p>
-                    <div className="grid grid-cols-3 gap-2">
-                      {p.gallery.map((g) => (
-                        <Dialog key={g.src}>
-                          <DialogTrigger asChild>
-                            <button
-                              type="button"
-                              onClick={() => trackEvent("dashboard_view", { dashboard: g.title })}
-                              className="group/thumb relative aspect-[16/10] overflow-hidden rounded-lg border border-border bg-secondary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-smooth"
-                              aria-label={`Enlarge ${g.title}`}
-                            >
-                              <img src={g.src} alt={g.title} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover/thumb:scale-[1.04] transition-smooth" />
-                              <span className="absolute inset-0 bg-foreground/0 group-hover/thumb:bg-foreground/10 transition-smooth" />
-                            </button>
-                          </DialogTrigger>
-                          <DialogContent className="max-w-5xl p-0 overflow-hidden bg-card">
-                            <div className="p-4 border-b border-border">
-                              <DialogTitle className="font-display text-lg">{g.title}</DialogTitle>
-                              <DialogDescription className="text-xs text-muted-foreground mt-1">{g.desc}</DialogDescription>
-                            </div>
-                            <div className="bg-background">
-                              <img src={g.src} alt={g.title} className="w-full h-auto object-contain max-h-[75vh]" />
-                            </div>
-                          </DialogContent>
-                        </Dialog>
-                      ))}
-                    </div>
-                  </div>
-                )}
+                {p.gallery && <GalleryLightbox items={p.gallery} />}
                 {p.href && (
                   <a
                     href={p.href}
