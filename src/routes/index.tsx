@@ -99,6 +99,11 @@ const projects = [
       },
       "Context: Locked formula cells, added data validation and error-checked lookups to keep every output trustworthy.",
     ],
+    gallery: [
+      { src: analyticsDashboard.url, title: "Beverage Analytics Dashboard", desc: "Multi-brand beverage sales analytics with retailer, region and monthly revenue breakdowns." },
+      { src: salesAnalysisDashboard.url, title: "Sales Analysis Dashboard", desc: "Revenue by market, model, store and day-category with line-of-business filtering." },
+      { src: newSalesDashboard.url, title: "Interactive Excel Dashboard", desc: "Pivot-driven dashboard with slicers and dynamic charts across products and regions." },
+    ],
     href: null,
   },
   {
