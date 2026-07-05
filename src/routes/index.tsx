@@ -4,6 +4,7 @@ import {
   HeartHandshake, GraduationCap, Sparkles, PenLine, Palette, Code2,
   Calendar, Mail, MapPin, Phone, ArrowRight, CheckCircle2, Star,
   BookOpen, Users, Brain, Activity, Menu, X, BarChart3, Bot, Zap, ExternalLink, Info,
+  ChevronLeft, ChevronRight,
 } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import heroPortrait from "@/assets/hero-portrait.jpg";
