@@ -8,8 +8,11 @@ import {
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import heroPortrait from "@/assets/hero-portrait.jpg";
 import newSalesDashboard from "@/assets/MY_dashboard.png.asset.json";
+import analyticsDashboard from "@/assets/analytics-dashboard.png.asset.json";
+import salesAnalysisDashboard from "@/assets/sales-analysis-dashboard.png.asset.json";
 import bookCover from "@/assets/book-cover.jpg.asset.json";
 import aiAnimatedStory from "@/assets/ai-animated-story.jpg.asset.json";
+import { Dialog, DialogContent, DialogTrigger, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { BookingProvider, BookingButton } from "@/components/booking";
 import { trackEvent } from "@/lib/analytics";
 
@@ -96,6 +99,11 @@ const projects = [
       },
       "Context: Locked formula cells, added data validation and error-checked lookups to keep every output trustworthy.",
     ],
+    gallery: [
+      { src: analyticsDashboard.url, title: "Beverage Analytics Dashboard", desc: "Multi-brand beverage sales analytics with retailer, region and monthly revenue breakdowns." },
+      { src: salesAnalysisDashboard.url, title: "Sales Analysis Dashboard", desc: "Revenue by market, model, store and day-category with line-of-business filtering." },
+      { src: newSalesDashboard.url, title: "Interactive Excel Dashboard", desc: "Pivot-driven dashboard with slicers and dynamic charts across products and regions." },
+    ],
     href: null,
   },
   {
@@ -105,6 +113,7 @@ const projects = [
     desc: "Researched, wrote and self-published a comprehensive guide on ADHD for parents, educators and caregivers — live on Amazon and drawing on 10+ years of classroom experience.",
     image: bookCover.url,
     bullets: ["Available worldwide on Amazon KDP", "Written for parents, educators & caregivers", "Rooted in real classroom practice"],
+    gallery: undefined,
     href: "https://www.amazon.com/dp/B0H2Q6DR1B",
   },
   {
@@ -114,6 +123,7 @@ const projects = [
     desc: "Multi-tool AI-generated animated story combining Claude, Flow, Gemini, Higgsfield and Grok — plus professional presentations built with NotebookLM.",
     image: aiAnimatedStory.url,
     bullets: ["End-to-end AI creative workflow", "Storyboard → script → animation → voice", "NotebookLM research-driven decks"],
+    gallery: undefined,
     href: null,
   },
 ];
@@ -330,6 +340,37 @@ function Projects() {
                     return content;
                   })}
                 </ul>
+                {p.gallery && (
+                  <div className="mt-5">
+                    <p className="text-[11px] uppercase tracking-[0.15em] text-muted-foreground font-medium mb-2">Dashboard gallery — click to enlarge</p>
+                    <div className="grid grid-cols-3 gap-2">
+                      {p.gallery.map((g) => (
+                        <Dialog key={g.src}>
+                          <DialogTrigger asChild>
+                            <button
+                              type="button"
+                              onClick={() => trackEvent("dashboard_view", { dashboard: g.title })}
+                              className="group/thumb relative aspect-[16/10] overflow-hidden rounded-lg border border-border bg-secondary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-smooth"
+                              aria-label={`Enlarge ${g.title}`}
+                            >
+                              <img src={g.src} alt={g.title} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover/thumb:scale-[1.04] transition-smooth" />
+                              <span className="absolute inset-0 bg-foreground/0 group-hover/thumb:bg-foreground/10 transition-smooth" />
+                            </button>
+                          </DialogTrigger>
+                          <DialogContent className="max-w-5xl p-0 overflow-hidden bg-card">
+                            <div className="p-4 border-b border-border">
+                              <DialogTitle className="font-display text-lg">{g.title}</DialogTitle>
+                              <DialogDescription className="text-xs text-muted-foreground mt-1">{g.desc}</DialogDescription>
+                            </div>
+                            <div className="bg-background">
+                              <img src={g.src} alt={g.title} className="w-full h-auto object-contain max-h-[75vh]" />
+                            </div>
+                          </DialogContent>
+                        </Dialog>
+                      ))}
+                    </div>
+                  </div>
+                )}
                 {p.href && (
                   <a
                     href={p.href}
