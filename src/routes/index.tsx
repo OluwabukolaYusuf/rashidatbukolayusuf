@@ -21,21 +21,43 @@ export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "Rashidat Yusuf — No-Code Developer, Data Analyst & AI Content Creator" },
+      { title: "Rashidat Yusuf — No-Code Dev & Data Analyst" },
       {
         name: "description",
         content:
-          "Rashidat Oluwabukola Yusuf — No-Code Developer, Data Analyst, AI Content Creator & Special Educator. Excel dashboards, AI workflows, websites & published author of Understanding ADHD.",
+          "No-code developer, data analyst and AI content creator. Excel dashboards, AI workflows, websites and author of Understanding ADHD.",
       },
-      { property: "og:title", content: "Rashidat Yusuf — No-Code Dev, Data & AI" },
+      { property: "og:title", content: "Rashidat Yusuf — No-Code Dev & Data Analyst" },
       {
         property: "og:description",
         content:
-          "Building websites, Excel dashboards, AI-powered content and automated workflows — with 10+ years of special education experience as a foundation.",
+          "No-code websites, Excel dashboards, AI content and automated workflows — grounded in 10+ years of special education experience.",
+      },
+      { property: "og:url", content: "https://bukolaportfolio.lovable.app/" },
+    ],
+    links: [
+      { rel: "canonical", href: "https://bukolaportfolio.lovable.app/" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: "Rashidat Oluwabukola Yusuf",
+          jobTitle: "No-Code Developer, Data Analyst & AI Content Creator",
+          description:
+            "Multi-disciplinary professional bridging education and technology — no-code development, data analysis, AI content and special-needs support.",
+          url: "https://bukolaportfolio.lovable.app/",
+          sameAs: [
+            "https://www.amazon.com/dp/B0DKN31DPS",
+          ],
+        }),
       },
     ],
   }),
 });
+
 
 const services = [
   { icon: Code2, title: "No-Code Web Development", desc: "Functional, polished websites and portfolios built with Lovable, Framer and GitHub Pages — shipped fast, without code." },
