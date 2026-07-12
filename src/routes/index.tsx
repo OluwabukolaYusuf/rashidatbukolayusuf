@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { submitContact } from "@/lib/contact.functions";
 import {
   HeartHandshake, GraduationCap, Sparkles, PenLine, Palette, Code2,
   Calendar, Mail, MapPin, Phone, ArrowRight, CheckCircle2, Star,
