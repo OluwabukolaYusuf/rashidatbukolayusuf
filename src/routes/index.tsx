@@ -616,8 +616,75 @@ function Testimonials() {
   );
 }
 
+const SERVICE_OPTIONS = [
+  "No-code website / portfolio",
+  "Excel dashboard / data analysis",
+  "AI content & automation",
+  "RAG / workflow integration",
+  "LinkedIn optimization",
+  "Special needs support / consultation",
+  "Hire / full-time role",
+] as const;
+
+type ContactErrors = Partial<Record<"name" | "email" | "company" | "service" | "message" | "form", string>>;
+
 function Contact() {
-  const [sent, setSent] = useState(false);
+  const submit = useServerFn(submitContact);
+  const renderedAtRef = useRef<number>(Date.now());
+  const [values, setValues] = useState({
+    name: "",
+    email: "",
+    company: "",
+    service: SERVICE_OPTIONS[0] as (typeof SERVICE_OPTIONS)[number],
+    message: "",
+    website: "", // honeypot
+  });
+  const [errors, setErrors] = useState<ContactErrors>({});
+  const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
+
+  useEffect(() => { renderedAtRef.current = Date.now(); }, []);
+
+  function validate(): ContactErrors {
+    const next: ContactErrors = {};
+    if (values.name.trim().length < 2) next.name = "Please enter your full name";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) next.email = "Please enter a valid email";
+    if (values.company.length > 150) next.company = "Company name is too long";
+    if (values.message.trim().length < 10) next.message = "Please share at least a sentence (10+ characters)";
+    if (values.message.length > 2000) next.message = "Message is too long (max 2000 characters)";
+    return next;
+  }
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const clientErrors = validate();
+    if (Object.keys(clientErrors).length > 0) {
+      setErrors(clientErrors);
+      return;
+    }
+    setErrors({});
+    setStatus("submitting");
+    try {
+      await submit({
+        data: {
+          name: values.name.trim(),
+          email: values.email.trim(),
+          company: values.company.trim(),
+          service: values.service,
+          message: values.message.trim(),
+          website: values.website,
+          renderedAt: renderedAtRef.current,
+        },
+      });
+      trackEvent("contact_form_submit", { location: "contact", outcome: "success" });
+      setStatus("success");
+    } catch (err) {
+      trackEvent("contact_form_submit", { location: "contact", outcome: "error" });
+      const message = err instanceof Error ? err.message : "Something went wrong. Please try again.";
+      setErrors({ form: message });
+      setStatus("idle");
+    }
+  }
+
   return (
     <section id="contact" className="py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 grid lg:grid-cols-12 gap-10">
@@ -640,50 +707,155 @@ function Contact() {
             </BookingButton>
           </div>
         </div>
-        <form
-          onSubmit={(e) => { e.preventDefault(); trackEvent("contact_form_submit", { location: "contact" }); setSent(true); }}
-          className="lg:col-span-7 rounded-3xl bg-card border border-border p-6 sm:p-8 shadow-soft space-y-5"
-        >
-          <div className="grid sm:grid-cols-2 gap-5">
-            <Field label="Full name" id="name" required />
-            <Field label="Email address" id="email" type="email" required />
-          </div>
-          <div className="grid sm:grid-cols-2 gap-5">
-            <Field label="Company / organization" id="company" />
-            <div>
-              <label htmlFor="service" className="text-xs font-medium text-muted-foreground">Service needed</label>
-              <select id="service" className="mt-2 w-full rounded-xl border border-input bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring">
-                <option>No-code website / portfolio</option>
-                <option>Excel dashboard / data analysis</option>
-                <option>AI content & automation</option>
-                <option>RAG / workflow integration</option>
-                <option>LinkedIn optimization</option>
-                <option>Special needs support / consultation</option>
-                <option>Hire / full-time role</option>
-              </select>
+
+        {status === "success" ? (
+          <div
+            role="status"
+            aria-live="polite"
+            className="lg:col-span-7 rounded-3xl bg-card border border-border p-8 shadow-soft flex flex-col items-start gap-4"
+          >
+            <div className="inline-flex items-center justify-center h-12 w-12 rounded-full bg-accent/10 text-accent">
+              <CheckCircle2 className="h-6 w-6" />
+            </div>
+            <h3 className="font-display text-2xl">Message received — thank you!</h3>
+            <p className="text-sm text-muted-foreground">
+              I've got your note and will reply to <span className="text-foreground font-medium">{values.email}</span> within 24 hours. In the meantime, feel free to book a call.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <BookingButton location="contact_success" className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-5 py-3 text-sm font-medium">
+                <Calendar className="h-4 w-4" /> Schedule a call
+              </BookingButton>
+              <button
+                type="button"
+                onClick={() => {
+                  setValues({ name: "", email: "", company: "", service: SERVICE_OPTIONS[0], message: "", website: "" });
+                  renderedAtRef.current = Date.now();
+                  setStatus("idle");
+                }}
+                className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm font-medium hover:bg-muted transition-smooth"
+              >
+                Send another message
+              </button>
             </div>
           </div>
-          <div>
-            <label htmlFor="message" className="text-xs font-medium text-muted-foreground">Message</label>
-            <textarea id="message" rows={5} required className="mt-2 w-full rounded-xl border border-input bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring resize-none" placeholder="Tell me a little about what you need…" />
-          </div>
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-            <p className="text-xs text-muted-foreground">I respond within 24 hours.</p>
-            <button type="submit" className="inline-flex items-center gap-2 rounded-full bg-accent-gradient text-accent-foreground px-6 py-3 text-sm font-medium shadow-glow">
-              {sent ? "Thank you — I'll be in touch" : "Send message"} <ArrowRight className="h-4 w-4" />
-            </button>
-          </div>
-        </form>
+        ) : (
+          <form
+            onSubmit={handleSubmit}
+            noValidate
+            aria-busy={status === "submitting"}
+            className="lg:col-span-7 rounded-3xl bg-card border border-border p-6 sm:p-8 shadow-soft space-y-5"
+          >
+            {/* Honeypot — hidden from real users, tempting for bots */}
+            <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+              <label htmlFor="website">Website</label>
+              <input
+                id="website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={values.website}
+                onChange={(e) => setValues((v) => ({ ...v, website: e.target.value }))}
+              />
+            </div>
+
+            {errors.form && (
+              <div role="alert" className="flex items-start gap-2 rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive">
+                <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" />
+                <span>{errors.form}</span>
+              </div>
+            )}
+
+            <div className="grid sm:grid-cols-2 gap-5">
+              <Field label="Full name" id="name" required value={values.name} onChange={(v) => setValues((s) => ({ ...s, name: v }))} error={errors.name} />
+              <Field label="Email address" id="email" type="email" required value={values.email} onChange={(v) => setValues((s) => ({ ...s, email: v }))} error={errors.email} />
+            </div>
+            <div className="grid sm:grid-cols-2 gap-5">
+              <Field label="Company / organization" id="company" value={values.company} onChange={(v) => setValues((s) => ({ ...s, company: v }))} error={errors.company} />
+              <div>
+                <label htmlFor="service" className="text-xs font-medium text-muted-foreground">Service needed</label>
+                <select
+                  id="service"
+                  value={values.service}
+                  onChange={(e) => setValues((s) => ({ ...s, service: e.target.value as (typeof SERVICE_OPTIONS)[number] }))}
+                  className="mt-2 w-full rounded-xl border border-input bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                >
+                  {SERVICE_OPTIONS.map((s) => <option key={s} value={s}>{s}</option>)}
+                </select>
+              </div>
+            </div>
+            <div>
+              <label htmlFor="message" className="text-xs font-medium text-muted-foreground">
+                Message <span className="text-muted-foreground/60">({values.message.length}/2000)</span>
+              </label>
+              <textarea
+                id="message"
+                rows={5}
+                required
+                value={values.message}
+                onChange={(e) => setValues((s) => ({ ...s, message: e.target.value }))}
+                maxLength={2000}
+                aria-invalid={!!errors.message}
+                aria-describedby={errors.message ? "message-error" : undefined}
+                className={`mt-2 w-full rounded-xl border bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring resize-none ${errors.message ? "border-destructive" : "border-input"}`}
+                placeholder="Tell me a little about what you need…"
+              />
+              {errors.message && (
+                <p id="message-error" className="mt-1.5 text-xs text-destructive flex items-center gap-1">
+                  <AlertCircle className="h-3 w-3" /> {errors.message}
+                </p>
+              )}
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <p className="text-xs text-muted-foreground">I respond within 24 hours.</p>
+              <button
+                type="submit"
+                disabled={status === "submitting"}
+                className="inline-flex items-center gap-2 rounded-full bg-accent-gradient text-accent-foreground px-6 py-3 text-sm font-medium shadow-glow disabled:opacity-70 disabled:cursor-not-allowed"
+              >
+                {status === "submitting" ? (
+                  <><Loader2 className="h-4 w-4 animate-spin" /> Sending…</>
+                ) : (
+                  <>Send message <ArrowRight className="h-4 w-4" /></>
+                )}
+              </button>
+            </div>
+          </form>
+        )}
       </div>
     </section>
   );
 }
 
-function Field({ label, id, type = "text", required = false }: { label: string; id: string; type?: string; required?: boolean }) {
+function Field({
+  label, id, type = "text", required = false, value, onChange, error,
+}: {
+  label: string;
+  id: string;
+  type?: string;
+  required?: boolean;
+  value: string;
+  onChange: (v: string) => void;
+  error?: string;
+}) {
   return (
     <div>
       <label htmlFor={id} className="text-xs font-medium text-muted-foreground">{label}</label>
-      <input id={id} type={type} required={required} className="mt-2 w-full rounded-xl border border-input bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring" />
+      <input
+        id={id}
+        type={type}
+        required={required}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        aria-invalid={!!error}
+        aria-describedby={error ? `${id}-error` : undefined}
+        className={`mt-2 w-full rounded-xl border bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring ${error ? "border-destructive" : "border-input"}`}
+      />
+      {error && (
+        <p id={`${id}-error`} className="mt-1.5 text-xs text-destructive flex items-center gap-1">
+          <AlertCircle className="h-3 w-3" /> {error}
+        </p>
+      )}
     </div>
   );
 }
