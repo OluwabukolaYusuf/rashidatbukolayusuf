@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { getRequest } from "@tanstack/react-start/server";
 import { z } from "zod";
 
 const SERVICES = [
@@ -30,16 +31,25 @@ const ContactSchema = z.object({
   website: z.string().max(0, "Spam detected").optional().or(z.literal("")),
   // Time the form was rendered (ms epoch). Submissions faster than ~2s are bots.
   renderedAt: z.number().int().positive(),
+  // Where on the site the form was submitted from (e.g. "contact_section", "/pricing").
+  source: z.string().trim().max(100).optional().or(z.literal("")),
 });
 
 export type ContactInput = z.input<typeof ContactSchema>;
+
+async function hashIp(ip: string): Promise<string> {
+  const data = new TextEncoder().encode(`contact-lead:${ip}`);
+  const digest = await crypto.subtle.digest("SHA-256", data);
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
 
 export const submitContact = createServerFn({ method: "POST" })
   .inputValidator((raw: unknown) => ContactSchema.parse(raw))
   .handler(async ({ data }) => {
     const elapsed = Date.now() - data.renderedAt;
     if (elapsed < 2000) {
-      // Too fast to be human.
       throw new Error("Submission rejected. Please try again.");
     }
     if (elapsed > 1000 * 60 * 60 * 6) {
@@ -51,14 +61,48 @@ export const submitContact = createServerFn({ method: "POST" })
       throw new Error("Your message was flagged as spam. Please rephrase.");
     }
 
-    // Log the lead server-side. Wire an email provider here when available.
+    // Capture request metadata server-side.
+    const request = getRequest();
+    const headers = request?.headers;
+    const referrer = headers?.get("referer") ?? null;
+    const userAgent = headers?.get("user-agent") ?? null;
+    const rawIp =
+      headers?.get("cf-connecting-ip") ??
+      headers?.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+      headers?.get("x-real-ip") ??
+      null;
+    const ipHash = rawIp ? await hashIp(rawIp) : null;
+
+    // Persist the lead. Load the admin client inside the handler — the
+    // client.server module must never ship to the browser bundle.
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: inserted, error } = await supabaseAdmin
+      .from("contact_leads")
+      .insert({
+        name: data.name,
+        email: data.email,
+        company: data.company || null,
+        service: data.service,
+        message: data.message,
+        source: data.source?.trim() || "contact_section",
+        referrer: referrer?.slice(0, 500) ?? null,
+        user_agent: userAgent?.slice(0, 500) ?? null,
+        ip_hash: ipHash,
+      })
+      .select("id, created_at")
+      .single();
+
+    if (error) {
+      console.error("[contact] failed to store lead", error);
+      throw new Error("We couldn't save your message. Please try again.");
+    }
+
     console.log("[contact] new lead", {
-      name: data.name,
+      id: inserted.id,
       email: data.email,
-      company: data.company || null,
       service: data.service,
-      messagePreview: data.message.slice(0, 200),
+      source: data.source || "contact_section",
     });
 
-    return { ok: true as const, receivedAt: new Date().toISOString() };
+    return { ok: true as const, id: inserted.id, receivedAt: inserted.created_at };
   });
