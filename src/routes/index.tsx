@@ -673,6 +673,10 @@ function Contact() {
           message: values.message.trim(),
           website: values.website,
           renderedAt: renderedAtRef.current,
+          source:
+            typeof window !== "undefined"
+              ? `contact_section${window.location.pathname}`
+              : "contact_section",
         },
       });
       trackEvent("contact_form_submit", { location: "contact", outcome: "success" });
