@@ -225,7 +225,25 @@ function Hero() {
             <a
               href="/Rashidat-Oluwabukola-Yusuf-CV.pdf"
               download="Rashidat-Oluwabukola-Yusuf-CV.pdf"
-              onClick={() => trackEvent("cta_click", { cta: "download_cv", location: "hero" })}
+              onClick={() => {
+                const params = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : new URLSearchParams();
+                const referrer = typeof document !== "undefined" ? document.referrer : "";
+                let referrerHost = "direct";
+                try { if (referrer) referrerHost = new URL(referrer).hostname; } catch { /* noop */ }
+                const source = params.get("utm_source") ?? referrerHost;
+                const meta = {
+                  location: "hero",
+                  file: "Rashidat-Oluwabukola-Yusuf-CV.pdf",
+                  source,
+                  referrer: referrer || "direct",
+                  utm_source: params.get("utm_source") ?? undefined,
+                  utm_medium: params.get("utm_medium") ?? undefined,
+                  utm_campaign: params.get("utm_campaign") ?? undefined,
+                  landing_path: typeof window !== "undefined" ? window.location.pathname : undefined,
+                };
+                trackEvent("cta_click", { cta: "download_cv", ...meta });
+                trackEvent("download_cv", meta);
+              }}
               className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-medium hover:bg-secondary transition-smooth"
             >
               Download CV <Download className="h-4 w-4" />
