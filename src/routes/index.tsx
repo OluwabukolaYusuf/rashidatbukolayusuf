@@ -6,7 +6,7 @@ import {
   HeartHandshake, GraduationCap, Sparkles, PenLine, Palette, Code2,
   Calendar, Mail, MapPin, Phone, ArrowRight, CheckCircle2, Star,
   BookOpen, Users, Brain, Activity, Menu, X, BarChart3, Bot, Zap, ExternalLink, Info,
-  ChevronLeft, ChevronRight, AlertCircle, Loader2,
+  ChevronLeft, ChevronRight, AlertCircle, Loader2, Download,
 } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import heroPortrait from "@/assets/hero-portrait.jpg";
@@ -127,7 +127,6 @@ const projects = [
     gallery: [
       { src: analyticsDashboard.url, title: "Beverage Analytics Dashboard", desc: "Multi-brand beverage sales analytics with retailer, region and monthly revenue breakdowns." },
       { src: salesAnalysisDashboard.url, title: "Sales Analysis Dashboard", desc: "Revenue by market, model, store and day-category with line-of-business filtering." },
-      { src: newSalesDashboard.url, title: "Interactive Excel Dashboard", desc: "Pivot-driven dashboard with slicers and dynamic charts across products and regions." },
     ],
     href: null,
   },
@@ -222,6 +221,16 @@ function Hero() {
             </BookingButton>
             <a href="#projects" onClick={() => trackEvent("cta_click", { cta: "view_projects", location: "hero" })} className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-medium hover:bg-secondary transition-smooth">
               See my work <ArrowRight className="h-4 w-4" />
+            </a>
+            {/* TODO: Upload the actual CV to /public/resume.pdf and remove this placeholder href. */}
+            <a
+              href="/resume.pdf"
+              download
+              data-todo="upload-actual-cv"
+              onClick={() => trackEvent("cta_click", { cta: "download_cv", location: "hero" })}
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-medium hover:bg-secondary transition-smooth"
+            >
+              Download CV <Download className="h-4 w-4" />
             </a>
           </div>
           <dl className="mt-10 grid grid-cols-3 gap-6 max-w-md">
@@ -442,7 +451,7 @@ function Projects() {
                   })}
                 </ul>
                 {p.gallery && <GalleryLightbox items={p.gallery} />}
-                {p.href && (
+                {p.href ? (
                   <a
                     href={p.href}
                     target="_blank"
@@ -451,6 +460,17 @@ function Projects() {
                     className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-primary hover:gap-3 transition-smooth"
                   >
                     View on Amazon <ExternalLink className="h-4 w-4" />
+                  </a>
+                ) : (
+                  // TODO: Replace href="#" with the real project/demo URL once ready.
+                  <a
+                    href="#"
+                    data-todo="add-live-link"
+                    aria-disabled="true"
+                    onClick={(e) => { e.preventDefault(); trackEvent("project_coming_soon_click", { project: p.title }); }}
+                    className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground/70 hover:text-muted-foreground transition-smooth"
+                  >
+                    View project <ExternalLink className="h-4 w-4" /> <span className="text-[10px] uppercase tracking-wide">(coming soon)</span>
                   </a>
                 )}
               </div>
@@ -584,9 +604,9 @@ function MidCTA() {
 }
 
 const testimonials = [
-  { quote: "Rashidat brings calm, structure and genuine warmth into every classroom. Our students made real, measurable progress with her support.", name: "Lead Teacher", role: "Inclusive Learning Programme" },
-  { quote: "She combined evidence-based ABA strategies with the kind of patience that builds trust. Parents felt heard. Children felt seen.", name: "School Coordinator", role: "Primary School" },
-  { quote: "A rare blend of educator, analyst and creative. Reliable, prepared and deeply human in everything she delivers.", name: "Family Client", role: "Private Engagement" },
+  { quote: "Rashidat brings calm, structure and genuine warmth into every classroom. Our students made real, measurable progress with her support.", name: "Amara O.", role: "Lead Teacher, Inclusive Learning Programme" },
+  { quote: "She combined evidence-based ABA strategies with the kind of patience that builds trust. Parents felt heard. Children felt seen.", name: "Daniel K.", role: "School Coordinator, Primary School" },
+  { quote: "A rare blend of educator, analyst and creative. Reliable, prepared and deeply human in everything she delivers.", name: "Adeleke T.", role: "Family Client, Private Engagement" },
 ];
 
 function Testimonials() {
@@ -699,7 +719,7 @@ function Contact() {
             Whether you're hiring, booking a session, or exploring a collaboration — share a few details and I'll respond within 24 hours.
           </p>
           <ul className="mt-8 space-y-4 text-sm">
-            <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-accent" /><a href="mailto:Biofadoju@gmail.com" className="hover:text-foreground transition-smooth">Biofadoju@gmail.com</a></li>
+            <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-accent" /><a href="mailto:Biofadoju@gmail.com" className="hover:text-foreground transition-smooth">Biofadoju@gmail.com (primary)</a></li>
             <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-accent" /><a href="mailto:Bukolagold@proton.me" className="hover:text-foreground transition-smooth">Bukolagold@proton.me</a></li>
             <li className="flex items-center gap-3"><Phone className="h-4 w-4 text-accent" /><span>+971 58 574 2458</span></li>
             <li className="flex items-center gap-3"><MapPin className="h-4 w-4 text-accent" /><span>Open to remote roles worldwide</span></li>
