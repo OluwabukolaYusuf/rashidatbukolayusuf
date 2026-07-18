@@ -441,7 +441,7 @@ function Projects() {
                   })}
                 </ul>
                 {p.gallery && <GalleryLightbox items={p.gallery} />}
-                {p.href && (
+                {p.href ? (
                   <a
                     href={p.href}
                     target="_blank"
@@ -450,6 +450,17 @@ function Projects() {
                     className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-primary hover:gap-3 transition-smooth"
                   >
                     View on Amazon <ExternalLink className="h-4 w-4" />
+                  </a>
+                ) : (
+                  // TODO: Replace href="#" with the real project/demo URL once ready.
+                  <a
+                    href="#"
+                    data-todo="add-live-link"
+                    aria-disabled="true"
+                    onClick={(e) => { e.preventDefault(); trackEvent("project_coming_soon_click", { project: p.title }); }}
+                    className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground/70 hover:text-muted-foreground transition-smooth"
+                  >
+                    View project <ExternalLink className="h-4 w-4" /> <span className="text-[10px] uppercase tracking-wide">(coming soon)</span>
                   </a>
                 )}
               </div>
@@ -698,7 +709,7 @@ function Contact() {
             Whether you're hiring, booking a session, or exploring a collaboration — share a few details and I'll respond within 24 hours.
           </p>
           <ul className="mt-8 space-y-4 text-sm">
-            <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-accent" /><a href="mailto:Biofadoju@gmail.com" className="hover:text-foreground transition-smooth">Biofadoju@gmail.com</a></li>
+            <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-accent" /><a href="mailto:Biofadoju@gmail.com" className="hover:text-foreground transition-smooth">Biofadoju@gmail.com (primary)</a></li>
             <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-accent" /><a href="mailto:Bukolagold@proton.me" className="hover:text-foreground transition-smooth">Bukolagold@proton.me</a></li>
             <li className="flex items-center gap-3"><Phone className="h-4 w-4 text-accent" /><span>+971 58 574 2458</span></li>
             <li className="flex items-center gap-3"><MapPin className="h-4 w-4 text-accent" /><span>Open to remote roles worldwide</span></li>
