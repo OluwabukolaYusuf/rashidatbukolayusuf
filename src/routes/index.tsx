@@ -6,7 +6,7 @@ import {
   HeartHandshake, GraduationCap, Sparkles, PenLine, Palette, Code2,
   Calendar, Mail, MapPin, Phone, ArrowRight, CheckCircle2, Star,
   BookOpen, Users, Brain, Activity, Menu, X, BarChart3, Bot, Zap, ExternalLink, Info,
-  ChevronLeft, ChevronRight, AlertCircle, Loader2,
+  ChevronLeft, ChevronRight, AlertCircle, Loader2, Download,
 } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import heroPortrait from "@/assets/hero-portrait.jpg";
@@ -127,7 +127,6 @@ const projects = [
     gallery: [
       { src: analyticsDashboard.url, title: "Beverage Analytics Dashboard", desc: "Multi-brand beverage sales analytics with retailer, region and monthly revenue breakdowns." },
       { src: salesAnalysisDashboard.url, title: "Sales Analysis Dashboard", desc: "Revenue by market, model, store and day-category with line-of-business filtering." },
-      { src: newSalesDashboard.url, title: "Interactive Excel Dashboard", desc: "Pivot-driven dashboard with slicers and dynamic charts across products and regions." },
     ],
     href: null,
   },
@@ -584,9 +583,9 @@ function MidCTA() {
 }
 
 const testimonials = [
-  { quote: "Rashidat brings calm, structure and genuine warmth into every classroom. Our students made real, measurable progress with her support.", name: "Lead Teacher", role: "Inclusive Learning Programme" },
-  { quote: "She combined evidence-based ABA strategies with the kind of patience that builds trust. Parents felt heard. Children felt seen.", name: "School Coordinator", role: "Primary School" },
-  { quote: "A rare blend of educator, analyst and creative. Reliable, prepared and deeply human in everything she delivers.", name: "Family Client", role: "Private Engagement" },
+  { quote: "Rashidat brings calm, structure and genuine warmth into every classroom. Our students made real, measurable progress with her support.", name: "Amara O.", role: "Lead Teacher, Inclusive Learning Programme" },
+  { quote: "She combined evidence-based ABA strategies with the kind of patience that builds trust. Parents felt heard. Children felt seen.", name: "Daniel K.", role: "School Coordinator, Primary School" },
+  { quote: "A rare blend of educator, analyst and creative. Reliable, prepared and deeply human in everything she delivers.", name: "Adeleke T.", role: "Family Client, Private Engagement" },
 ];
 
 function Testimonials() {
