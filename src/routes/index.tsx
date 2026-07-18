@@ -222,6 +222,16 @@ function Hero() {
             <a href="#projects" onClick={() => trackEvent("cta_click", { cta: "view_projects", location: "hero" })} className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-medium hover:bg-secondary transition-smooth">
               See my work <ArrowRight className="h-4 w-4" />
             </a>
+            {/* TODO: Upload the actual CV to /public/resume.pdf and remove this placeholder href. */}
+            <a
+              href="/resume.pdf"
+              download
+              data-todo="upload-actual-cv"
+              onClick={() => trackEvent("cta_click", { cta: "download_cv", location: "hero" })}
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-medium hover:bg-secondary transition-smooth"
+            >
+              Download CV <Download className="h-4 w-4" />
+            </a>
           </div>
           <dl className="mt-10 grid grid-cols-3 gap-6 max-w-md">
             {stats.slice(0, 3).map((s) => (
