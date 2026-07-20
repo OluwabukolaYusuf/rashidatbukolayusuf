@@ -14,7 +14,7 @@ import newSalesDashboard from "@/assets/MY_dashboard.png.asset.json";
 import analyticsDashboard from "@/assets/analytics-dashboard.png.asset.json";
 import salesAnalysisDashboard from "@/assets/sales-analysis-dashboard.png.asset.json";
 import bookCover from "@/assets/book-cover.jpg.asset.json";
-import aiAnimatedStory from "@/assets/peach-suit.jpg.asset.json";
+import aiAnimatedStory from "@/assets/ai-animated-story.jpg.asset.json";
 import { Dialog, DialogContent, DialogTrigger, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { BookingProvider, BookingButton } from "@/components/booking";
 import { trackEvent } from "@/lib/analytics";
