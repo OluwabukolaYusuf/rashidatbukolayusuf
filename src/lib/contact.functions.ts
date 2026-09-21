@@ -3,13 +3,11 @@ import { getRequest } from "@tanstack/react-start/server";
 import { z } from "zod";
 
 const SERVICES = [
-  "No-code website / portfolio",
-  "Excel dashboard / data analysis",
-  "AI content & automation",
-  "RAG / workflow integration",
-  "LinkedIn optimization",
-  "Special needs support / consultation",
-  "Hire / full-time role",
+  "Excel dashboard design",
+  "Data cleaning and preparation",
+  "KPI reporting and visualization",
+  "Spreadsheet review and quality checks",
+  "Data analyst role or contract",
 ] as const;
 
 // Basic spam heuristics: too many links, suspicious keywords.

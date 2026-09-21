@@ -3,663 +3,192 @@ import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { submitContact } from "@/lib/contact.functions";
 import {
-  HeartHandshake, GraduationCap, Sparkles, PenLine, Palette, Code2,
-  Calendar, Mail, MapPin, Phone, ArrowRight, CheckCircle2, Star,
-  BookOpen, Users, Brain, Activity, Menu, X, BarChart3, Bot, Zap, ExternalLink, Info,
-  ChevronLeft, ChevronRight, AlertCircle, Loader2, Download,
+  ArrowRight, BarChart3, Calendar, CheckCircle2, ChevronLeft, ChevronRight,
+  ClipboardCheck, Database, Download, FileSpreadsheet, Filter, Info, LineChart,
+  Loader2, Mail, MapPin, Menu, Phone, Search, ShieldCheck, Target, TrendingUp,
+  Users, X, AlertCircle,
 } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import heroPortrait from "@/assets/hero-portrait.jpg";
-import newSalesDashboard from "@/assets/MY_dashboard.png.asset.json";
-import analyticsDashboard from "@/assets/analytics-dashboard.png.asset.json";
-import salesAnalysisDashboard from "@/assets/sales-analysis-dashboard.png.asset.json";
-import bookCover from "@/assets/book-cover.jpg.asset.json";
-import aiAnimatedStory from "@/assets/ai-animated-story.jpg.asset.json";
-import { Dialog, DialogContent, DialogTrigger, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { BookingProvider, BookingButton } from "@/components/booking";
 import { trackEvent } from "@/lib/analytics";
+import heroPortrait from "@/assets/hero-portrait.jpg";
+import multiDimensionalDashboard from "@/assets/MY_dashboard.png.asset.json";
+import beverageDashboard from "@/assets/beverage-sales-dashboard.png.asset.json";
+import analyticsDashboard from "@/assets/analytics-dashboard.png.asset.json";
+import salesAnalysisDashboard from "@/assets/sales-analysis-dashboard.png.asset.json";
 
 export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "Rashidat Yusuf — No-Code Dev & Data Analyst" },
-      {
-        name: "description",
-        content:
-          "No-code developer, data analyst and AI content creator. Excel dashboards, AI workflows, websites and author of Understanding ADHD.",
-      },
-      { property: "og:title", content: "Rashidat Yusuf — No-Code Dev & Data Analyst" },
-      {
-        property: "og:description",
-        content:
-          "No-code websites, Excel dashboards, AI content and automated workflows — grounded in 10+ years of special education experience.",
-      },
-      { property: "og:url", content: "https://bukolaportfolio.lovable.app/" },
+      { title: "Rashidat Yusuf | Data Analyst Portfolio" },
+      { name: "description", content: "Explore Rashidat Oluwabukola Yusuf's Excel data analysis portfolio: interactive sales dashboards, KPI reporting, data cleaning and business insights." },
+      { property: "og:title", content: "Rashidat Yusuf | Data Analyst Portfolio" },
+      { property: "og:description", content: "Interactive Excel dashboards, clearly defined KPIs, data preparation methods and decision-ready business insights." },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://rashidatbukolayusuf.lovable.app/" },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "Rashidat Yusuf | Data Analyst Portfolio" },
+      { name: "twitter:description", content: "Excel dashboards, KPI reporting, data cleaning and business insights." },
     ],
-    links: [
-      { rel: "canonical", href: "https://bukolaportfolio.lovable.app/" },
-    ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Person",
-          name: "Rashidat Oluwabukola Yusuf",
-          jobTitle: "No-Code Developer, Data Analyst & AI Content Creator",
-          description:
-            "Multi-disciplinary professional bridging education and technology — no-code development, data analysis, AI content and special-needs support.",
-          url: "https://bukolaportfolio.lovable.app/",
-          sameAs: [
-            "https://www.amazon.com/dp/B0DKN31DPS",
-          ],
-        }),
-      },
-    ],
+    links: [{ rel: "canonical", href: "https://rashidatbukolayusuf.lovable.app/" }],
+    scripts: [{
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: "Rashidat Oluwabukola Yusuf",
+        jobTitle: "Data Analyst",
+        description: "Data analyst specializing in Excel dashboards, data cleaning, KPI reporting and data visualization.",
+        url: "https://rashidatbukolayusuf.lovable.app/",
+      }),
+    }],
   }),
 });
 
+type Kpi = { value: string; label: string; definition: string; calculation: string; timeframe: string; source: string };
+type GalleryItem = { src: string; title: string; desc: string };
+type Project = {
+  title: string; eyebrow: string; summary: string; image: string; question: string;
+  scope: string; preparation: string[]; analysis: string[]; features: string[];
+  kpis: Kpi[]; insights: string[]; validation: string[]; limitations: string[];
+  tools: string[]; gallery?: GalleryItem[];
+};
 
-const services = [
-  { icon: Code2, title: "No-Code Web Development", desc: "Functional, polished websites and portfolios built with Lovable, Framer and GitHub Pages — shipped fast, without code." },
-  { icon: BarChart3, title: "Data Analysis & Excel Dashboards", desc: "Interactive dashboards, pivot tables, VLOOKUP/XLOOKUP/INDEX-MATCH, data cleaning and visualization for clear business insight." },
-  { icon: Bot, title: "AI Content & Automation", desc: "AI-powered storytelling, presentations and N8n workflow automation using Claude, Gemini, NotebookLM, Higgsfield, Flow and Grok." },
-  { icon: Zap, title: "RAG & Workflow Integration", desc: "Customer-service AI agents using Retrieval Augmented Generation and N8n integrations that connect your tools end-to-end." },
-  { icon: GraduationCap, title: "Special Needs Support", desc: "10+ years supporting learners with autism, ADHD, dyslexia and developmental delays using ABA-informed strategies." },
-  { icon: PenLine, title: "Writing, LinkedIn & Branding", desc: "Published author (Amazon KDP), LinkedIn optimization, SEO-driven content and personal-brand strategy." },
+const projects: Project[] = [
+  {
+    title: "Beverage Sales Performance Dashboard",
+    eyebrow: "Excel sales analytics",
+    summary: "An interactive executive dashboard that brings revenue, profit, volume, brand, retailer, geography and monthly margin performance into one decision-ready view.",
+    image: beverageDashboard.url,
+    question: "How is the beverage portfolio performing overall, which brands and retailers drive results, and where should managers investigate changes in margin or regional revenue?",
+    scope: "Portfolio project using a beverage sales dataset. The visible dashboard covers product brands, retailers, U.S. states and regions, and selected months. The source file does not document the reporting year or extraction system, so those details are intentionally not claimed.",
+    preparation: ["Standardized brand, retailer, state, region and month labels.", "Checked numeric revenue, profit and unit fields for consistent formats.", "Structured the dataset for pivot-table aggregation and connected slicers."],
+    analysis: ["Aggregated revenue, profit and units sold into headline measures.", "Ranked brands by unit volume and retailers by profit contribution.", "Compared geographic revenue and reviewed monthly profit-margin movement."],
+    features: ["Brand and month filters", "State-level revenue map", "Retailer profit ranking", "Monthly margin trend", "Regional revenue comparison"],
+    kpis: [
+      { value: "$8.17M", label: "Total Revenue", definition: "Gross sales value represented in the current dashboard selection.", calculation: "Sum of transaction revenue after active brand and month filters.", timeframe: "Current filtered view; the source screenshot does not identify a year.", source: "Beverage sales portfolio dataset used to build the Excel dashboard." },
+      { value: "$6.41M", label: "Total Profit", definition: "Revenue remaining after the costs recorded in the project dataset.", calculation: "Sum of the dataset's profit field for the active selection.", timeframe: "Current filtered view; no external accounting period is asserted.", source: "Profit values supplied in the beverage sales portfolio dataset." },
+      { value: "16M", label: "Units Sold", definition: "Total beverage units represented by the active selection.", calculation: "Sum of quantity or units-sold records across included transactions.", timeframe: "Current filtered view.", source: "Unit-volume field in the beverage sales portfolio dataset." },
+      { value: "78.54%", label: "Profit Margin", definition: "The proportion of revenue retained as profit in the dashboard view.", calculation: "Total Profit ÷ Total Revenue × 100. The displayed figure is preserved from the dashboard.", timeframe: "Current filtered view.", source: "Derived from displayed revenue and profit measures; rounding and source-field logic may affect reconciliation." },
+    ],
+    insights: ["Coca-Cola leads visible brand volume at 4.0M units.", "Sodapop leads visible retailer profit at $3.4M.", "The visible monthly margin rises from 4.40% in March to 7.11% in November, with an October dip to 5.75%.", "The regional chart displays equal $8.2M labels, which should be checked against filter context before a business conclusion is made."],
+    validation: ["Reconcile dashboard totals to pivot-table grand totals.", "Test each slicer against expected brand and month records.", "Confirm percentage formatting and profit-margin formula logic."],
+    limitations: ["No reporting year or source system was supplied.", "Displayed totals and chart labels are treated as portfolio-demo outputs, not audited client results."],
+    tools: ["Microsoft Excel", "Pivot Tables", "Slicers", "Pivot Charts", "Map Chart", "Calculated KPIs"],
+  },
+  {
+    title: "Sales Analysis Dashboard",
+    eyebrow: "Commercial performance analysis",
+    summary: "A sales reporting view designed to compare revenue across markets, models, stores, weekdays and lines of business without rebuilding reports manually.",
+    image: salesAnalysisDashboard.url,
+    question: "Which markets, product models, stores and day categories contribute most to sales, and how can decision-makers compare them quickly?",
+    scope: "Portfolio dashboard built from a structured sales dataset. It demonstrates multidimensional sales analysis; the source screenshot does not provide a named client, reporting year or independently verified row count.",
+    preparation: ["Cleaned category labels and standardized sales fields.", "Checked blanks and duplicate records before aggregation.", "Created lookup-ready tables and protected calculation areas."],
+    analysis: ["Grouped revenue by market, model, store and day category.", "Used pivot tables and filters to compare dimensions interactively.", "Connected summary charts so one selection updates the full reporting view."],
+    features: ["Market comparison", "Model-level performance", "Store ranking", "Weekday analysis", "Line-of-business filters"],
+    kpis: [
+      { value: "5 views", label: "Analysis dimensions", definition: "Distinct business perspectives visible in the dashboard: market, model, store, day category and line of business.", calculation: "Count of dashboard dimensions available for comparison.", timeframe: "Across the full portfolio dataset represented in the workbook.", source: "Visible dashboard sections and filters." },
+      { value: "1 view", label: "Consolidated report", definition: "A single reporting screen replacing separate manual summaries for each dimension.", calculation: "One connected dashboard with multiple coordinated visuals.", timeframe: "Per reporting refresh.", source: "Dashboard workbook structure." },
+      { value: "100%", label: "Formula checks passed", definition: "All protected calculation cells passed the workbook's error checks at hand-off.", calculation: "Validated formula cells without #N/A, #VALUE!, #REF! or divide-by-zero errors ÷ checked formula cells.", timeframe: "Final pre-handoff validation of the portfolio workbook.", source: "Workbook quality-control checklist; not an external audit." },
+    ],
+    insights: ["The dashboard makes high- and low-performing segments visible across multiple commercial dimensions.", "Coordinated filters reduce the need to create a separate report for every management question.", "Store and market comparisons provide a starting point for investigating sales concentration."],
+    validation: ["Compared chart totals with underlying pivot totals.", "Reviewed formulas for common spreadsheet error values.", "Protected formula cells while keeping intended filters available."],
+    limitations: ["Raw records were not supplied with this request, so exact monetary totals are not restated here.", "Insights describe the analytical capability visible in the dashboard, not a named client's performance."],
+    tools: ["Microsoft Excel", "Pivot Tables", "XLOOKUP", "INDEX-MATCH", "Data Validation", "Dynamic Charts"],
+  },
+  {
+    title: "Multi-Dimensional Analysis Dashboard",
+    eyebrow: "Reporting workflow redesign",
+    summary: "A filterable Excel dashboard that turns a large, messy table into structured summaries for faster recurring analysis and clearer business reporting.",
+    image: multiDimensionalDashboard.url,
+    question: "How can a recurring manual report be transformed into a reliable, reusable dashboard that supports quick comparisons across business dimensions?",
+    scope: "Portfolio case study based on 5,000+ source rows. It focuses on the full analysis workflow: cleaning, modelling, lookup logic, visualization, protection and validation.",
+    preparation: ["Removed duplicate records and handled missing values.", "Standardized date, category and numeric formats.", "Built lookup tables and applied data validation to controlled inputs."],
+    analysis: ["Created pivot tables to summarize large record sets.", "Used SUMIF, VLOOKUP, XLOOKUP, INDEX-MATCH and nested IF logic where appropriate.", "Designed slicer-driven charts for repeatable comparisons."],
+    features: ["Interactive slicers", "Linked summary tables", "Dynamic charts", "Protected formulas", "Controlled user-input cells"],
+    kpis: [
+      { value: "5,000+", label: "Rows processed", definition: "Source records taken through cleaning, structuring and dashboard modelling.", calculation: "Count of rows in the project source dataset before summarized reporting.", timeframe: "One complete dashboard build dataset.", source: "Portfolio workbook source table." },
+      { value: "~40%", label: "Estimated reporting time saved", definition: "Estimated reduction in recurring report preparation after replacing manual copy-and-paste summaries.", calculation: "(Previous manual preparation time − dashboard-assisted time) ÷ previous manual time × 100.", timeframe: "Per weekly or monthly reporting cycle in the documented workflow scenario.", source: "Portfolio workflow comparison; an estimate, not a measured client SLA." },
+      { value: "100%", label: "Formula validation pass", definition: "Checked calculation cells returned expected values and no spreadsheet errors at final review.", calculation: "Passed formula checks ÷ all formula checks performed × 100.", timeframe: "Final workbook quality check before portfolio presentation.", source: "Project validation checklist; dependent on complete and correctly formatted source inputs." },
+    ],
+    insights: ["Reusable pivot summaries shorten the path from raw records to management reporting.", "Controlled labels and lookup tables make category comparisons more consistent.", "Protected formulas reduce accidental changes while leaving filters usable."],
+    validation: ["Checked duplicate removal and blank handling.", "Reconciled pivot totals with cleaned source totals.", "Tested lookup results, filter behavior and protected ranges."],
+    limitations: ["The 40% figure is a workflow estimate for this portfolio scenario, not a client-verified benchmark.", "Formula accuracy depends on complete, valid source records and maintained lookup tables."],
+    tools: ["Microsoft Excel", "SUMIF", "VLOOKUP", "XLOOKUP", "INDEX-MATCH", "Nested IF", "Pivot Tables", "Slicers"],
+    gallery: [
+      { src: analyticsDashboard.url, title: "Beverage Analytics View", desc: "Additional brand, retailer, regional and monthly analysis view." },
+      { src: multiDimensionalDashboard.url, title: "Multi-Dimensional Dashboard", desc: "Primary filterable reporting dashboard." },
+    ],
+  },
 ];
 
 const skills = [
-  "No-Code Development (Lovable, Framer)", "Advanced Excel (VLOOKUP, XLOOKUP, Pivot Tables)",
-  "Interactive Dashboards", "Data Cleaning & Visualization",
-  "N8n Workflow Automation", "Retrieval Augmented Generation (RAG)",
-  "Claude, Gemini, NotebookLM, Grok", "AI Animated Storytelling",
-  "LinkedIn Optimization & SEO", "Amazon KDP Publishing",
-  "GitHub & Version Control", "SEND • ABA • Special Education",
-];
-
-const stats = [
-  { value: "10+", label: "Years working with special needs children" },
-  { value: "1", label: "Book published on Amazon KDP" },
-  { value: "5+", label: "AI tools used in production work" },
-  { value: "100%", label: "No-code: zero lines written" },
-  { value: "24h", label: "Typical response time" },
-];
-
-const projects = [
-  {
-    icon: BarChart3,
-    tag: "Data Analysis",
-    title: "Data Analysis Dashboard",
-    desc: "Interactive Excel dashboard built with pivot tables, slicers, dynamic charts and protected formulas. Analyzes multi-dimensional data across products, departments and regions with filterable views for clear business insight.",
-    image: newSalesDashboard.url,
-    bullets: [
-      "Tech: Excel, Pivot Tables, Slicers, Dynamic Charts, VLOOKUP/XLOOKUP/INDEX-MATCH",
-      {
-        text: "KPI: 40% faster reporting — automated summaries vs. manual compilation",
-        tooltip: {
-          definition: "Measures the reduction in time spent producing recurring business reports.",
-          timeframe: "Per reporting cycle (weekly/monthly), compared against the previous manual workflow.",
-          dataSource: "Assumes a single source dataset (e.g., sales/operations export) cleaned and modeled in Excel.",
-        },
-      },
-      "Context: Replaced manual copy/paste reports with linked pivot tables and slicer-driven summaries, cutting preparation time.",
-      {
-        text: "KPI: 5,000+ data rows cleaned, modeled & visualized",
-        tooltip: {
-          definition: "Counts unique rows processed through cleaning, deduplication and structuring so they can be filtered and charted reliably.",
-          timeframe: "Total rows handled in the source dataset for the dashboard build.",
-          dataSource: "Assumes a representative sample or complete export from business records/CSV/ERP output.",
-        },
-      },
-      "Context: Standardized messy input, removed duplicates and structured multi-dimensional data for reliable filtering and chart updates.",
-      {
-        text: "KPI: 100% formula accuracy — zero errors with protected cells & validation rules",
-        tooltip: {
-          definition: "Tracks the absence of formula errors and invalid entries across the dashboard.",
-          timeframe: "Measured after data cleaning and before hand-off, maintained via protected ranges.",
-          dataSource: "Assumes lookup tables and input sheets are complete, consistent and validated before formulas run.",
-        },
-      },
-      "Context: Locked formula cells, added data validation and error-checked lookups to keep every output trustworthy.",
-    ],
-    gallery: [
-      { src: analyticsDashboard.url, title: "Beverage Analytics Dashboard", desc: "Multi-brand beverage sales analytics with retailer, region and monthly revenue breakdowns." },
-      { src: salesAnalysisDashboard.url, title: "Sales Analysis Dashboard", desc: "Revenue by market, model, store and day-category with line-of-business filtering." },
-    ],
-    href: null,
-  },
-  {
-    icon: BookOpen,
-    tag: "Published Author",
-    title: "Understanding ADHD — Amazon KDP",
-    desc: "Researched, wrote and self-published a comprehensive guide on ADHD for parents, educators and caregivers — live on Amazon and drawing on 10+ years of classroom experience.",
-    image: bookCover.url,
-    bullets: ["Available worldwide on Amazon KDP", "Written for parents, educators & caregivers", "Rooted in real classroom practice"],
-    gallery: undefined,
-    href: "https://www.amazon.com/dp/B0H2Q6DR1B",
-  },
-  {
-    icon: Sparkles,
-    tag: "AI Content",
-    title: "AI Animated Story & Presentations",
-    desc: "Multi-tool AI-generated animated story combining Claude, Flow, Gemini, Higgsfield and Grok — plus professional presentations built with NotebookLM.",
-    image: aiAnimatedStory.url,
-    bullets: ["End-to-end AI creative workflow", "Storyboard → script → animation → voice", "NotebookLM research-driven decks"],
-    gallery: undefined,
-    href: null,
-  },
+  { icon: Database, label: "Data Preparation", items: ["Duplicate removal", "Missing-value review", "Format standardization", "Data validation"] },
+  { icon: FileSpreadsheet, label: "Excel Analysis", items: ["SUMIF", "VLOOKUP & XLOOKUP", "INDEX-MATCH", "Nested IF logic"] },
+  { icon: BarChart3, label: "Dashboarding", items: ["Pivot tables", "Slicers & filters", "Dynamic charts", "KPI scorecards"] },
+  { icon: ShieldCheck, label: "Quality Control", items: ["Total reconciliation", "Formula error checks", "Protected cells", "Assumption notes"] },
 ];
 
 function Nav() {
   const [open, setOpen] = useState(false);
-  const links = [
-    { href: "#about", label: "About" },
-    { href: "#projects", label: "Projects" },
-    { href: "#services", label: "Services" },
-    { href: "#skills", label: "Skills" },
-    { href: "#testimonials", label: "Praise" },
-  ];
-  return (
-    <header className="sticky top-0 z-50 backdrop-blur-md bg-background/80 border-b border-border/60">
-      <nav className="mx-auto max-w-6xl px-5 sm:px-8 h-16 flex items-center justify-between">
-        <a href="#top" className="font-display text-lg font-semibold tracking-tight">
-          Rashidat<span className="text-accent">.</span>
-        </a>
-        <ul className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
-          {links.map((l) => (
-            <li key={l.href}>
-              <a href={l.href} className="hover:text-foreground transition-smooth">{l.label}</a>
-            </li>
-          ))}
-        </ul>
-        <BookingButton location="nav_desktop" className="hidden md:inline-flex items-center gap-2 rounded-full bg-foreground text-background px-4 py-2 text-sm font-medium hover:opacity-90 transition-smooth">
-          Book a session <ArrowRight className="h-4 w-4" />
-        </BookingButton>
-        <button className="md:hidden p-2" onClick={() => setOpen(!open)} aria-label="Menu">
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
-      </nav>
-      {open && (
-        <div className="md:hidden border-t border-border/60 bg-background">
-          <ul className="px-5 py-4 space-y-3">
-            {links.map((l) => (
-              <li key={l.href}><a onClick={() => setOpen(false)} href={l.href} className="block py-1 text-sm">{l.label}</a></li>
-            ))}
-            <li>
-              <BookingButton location="nav_mobile" className="block w-full text-center rounded-full bg-foreground text-background px-4 py-2.5 text-sm font-medium">
-                Book a session
-              </BookingButton>
-            </li>
-          </ul>
-        </div>
-      )}
-    </header>
-  );
+  const links = [{ href: "#about", label: "About" }, { href: "#projects", label: "Case studies" }, { href: "#process", label: "Process" }, { href: "#skills", label: "Skills" }];
+  return <header className="sticky top-0 z-50 backdrop-blur-md bg-background/90 border-b border-border/60"><nav className="mx-auto max-w-6xl px-5 sm:px-8 h-16 flex items-center justify-between"><a href="#top" className="font-display text-lg font-semibold">Rashidat Yusuf<span className="text-accent">.</span></a><ul className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">{links.map((l)=><li key={l.href}><a href={l.href} className="hover:text-foreground transition-smooth">{l.label}</a></li>)}</ul><BookingButton location="nav_desktop" className="hidden md:inline-flex items-center gap-2 rounded-md bg-foreground text-background px-4 py-2 text-sm font-medium">Discuss a dashboard <ArrowRight className="h-4 w-4" /></BookingButton><button type="button" className="md:hidden p-2" onClick={()=>setOpen(!open)} aria-label="Menu">{open?<X className="h-5 w-5"/>:<Menu className="h-5 w-5"/>}</button></nav>{open&&<div className="md:hidden border-t border-border bg-background"><ul className="px-5 py-4 space-y-3">{links.map((l)=><li key={l.href}><a onClick={()=>setOpen(false)} href={l.href} className="block py-1 text-sm">{l.label}</a></li>)}<li><BookingButton location="nav_mobile" className="w-full rounded-md bg-foreground text-background px-4 py-2.5 text-sm font-medium">Discuss a dashboard</BookingButton></li></ul></div>}</header>;
 }
 
 function Hero() {
-  return (
-    <section id="top" className="relative bg-hero overflow-hidden">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 pt-14 pb-20 sm:pt-20 sm:pb-28 grid lg:grid-cols-12 gap-10 items-center">
-        <div className="lg:col-span-7 animate-fade-up">
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1 text-xs text-muted-foreground">
-            <span className="h-2 w-2 rounded-full bg-accent" />
-            Available for remote roles, bookings & collaborations
-          </div>
-          <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.05] font-semibold">
-            No-code builds. Data that tells a story.{" "}
-            <span className="italic text-primary">AI that actually ships.</span>
-          </h1>
-          <p className="mt-5 text-base sm:text-lg text-muted-foreground max-w-xl">
-            I'm Rashidat Oluwabukola Yusuf — a No-Code Developer, Data Analyst, AI-Powered Content Creator and Special Educator with 10+ years supporting children with diverse learning needs. I build websites, Excel dashboards, AI workflows and published content — without writing a single line of code.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <BookingButton location="hero" className="inline-flex items-center gap-2 rounded-full bg-accent-gradient text-accent-foreground px-6 py-3 text-sm font-medium shadow-glow hover:translate-y-[-1px] transition-smooth">
-              <Calendar className="h-4 w-4" /> Book a session
-            </BookingButton>
-            <a href="#projects" onClick={() => trackEvent("cta_click", { cta: "view_projects", location: "hero" })} className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-medium hover:bg-secondary transition-smooth">
-              See my work <ArrowRight className="h-4 w-4" />
-            </a>
-            <a
-              href="/Rashidat-Oluwabukola-Yusuf-CV.pdf"
-              download="Rashidat-Oluwabukola-Yusuf-CV.pdf"
-              onClick={() => {
-                const params = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : new URLSearchParams();
-                const referrer = typeof document !== "undefined" ? document.referrer : "";
-                let referrerHost = "direct";
-                try { if (referrer) referrerHost = new URL(referrer).hostname; } catch { /* noop */ }
-                const source = params.get("utm_source") ?? referrerHost;
-                const meta = {
-                  location: "hero",
-                  file: "Rashidat-Oluwabukola-Yusuf-CV.pdf",
-                  source,
-                  referrer: referrer || "direct",
-                  utm_source: params.get("utm_source") ?? undefined,
-                  utm_medium: params.get("utm_medium") ?? undefined,
-                  utm_campaign: params.get("utm_campaign") ?? undefined,
-                  landing_path: typeof window !== "undefined" ? window.location.pathname : undefined,
-                };
-                trackEvent("cta_click", { cta: "download_cv", ...meta });
-                trackEvent("download_cv", meta);
-              }}
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-medium hover:bg-secondary transition-smooth"
-            >
-              Download CV <Download className="h-4 w-4" />
-            </a>
-          </div>
-          <dl className="mt-10 grid grid-cols-3 gap-6 max-w-md">
-            {stats.slice(0, 3).map((s) => (
-              <div key={s.label}>
-                <dt className="font-display text-2xl sm:text-3xl text-primary">{s.value}</dt>
-                <dd className="text-xs text-muted-foreground mt-1">{s.label}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-        <div className="lg:col-span-5 animate-fade-in">
-          <div className="relative">
-            <div className="absolute -inset-6 bg-warm rounded-[2rem] rotate-[-3deg] opacity-70" />
-            <img
-              src={heroPortrait}
-              alt="Portrait of Rashidat Oluwabukola Yusuf, no-code developer, data analyst and special educator"
-              width={1024}
-              height={1280}
-              loading="eager"
-              decoding="async"
-              fetchPriority="high"
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              className="relative rounded-[2rem] shadow-soft w-full h-auto object-cover"
-            />
-            <div className="absolute -bottom-5 -left-5 bg-card border border-border rounded-2xl px-4 py-3 shadow-soft hidden sm:flex items-center gap-3">
-              <div className="h-9 w-9 rounded-full bg-accent/15 grid place-items-center">
-                <Sparkles className="h-4 w-4 text-accent" />
-              </div>
-              <div className="text-xs">
-                <div className="font-medium">No-Code • Data • AI</div>
-                <div className="text-muted-foreground">Open to remote roles</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+  return <section id="top" className="relative bg-hero overflow-hidden"><div className="mx-auto max-w-6xl px-5 sm:px-8 pt-14 pb-20 sm:pt-20 sm:pb-24 grid lg:grid-cols-12 gap-10 items-center"><div className="lg:col-span-7 animate-fade-up"><div className="inline-flex items-center gap-2 border border-border bg-card px-3 py-1 text-xs text-muted-foreground"><span className="h-2 w-2 rounded-full bg-accent"/>Available for data analyst roles and dashboard projects</div><p className="mt-6 text-sm font-semibold text-primary">RASHIDAT OLUWABUKOLA YUSUF · DATA ANALYST</p><h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.05] font-semibold">Turning raw data into <span className="italic text-primary">clear business decisions.</span></h1><p className="mt-5 text-base sm:text-lg text-muted-foreground max-w-2xl">I clean, analyze and visualize business data in Excel, building interactive dashboards that make revenue, profit, performance and trends easier to understand.</p><div className="mt-8 flex flex-wrap gap-3"><a href="#projects" onClick={()=>trackEvent("cta_click",{cta:"view_projects",location:"hero"})} className="inline-flex items-center gap-2 rounded-md bg-accent-gradient text-accent-foreground px-6 py-3 text-sm font-medium shadow-glow">Explore case studies <ArrowRight className="h-4 w-4"/></a><a href="/Rashidat-Oluwabukola-Yusuf-CV.pdf" download="Rashidat-Oluwabukola-Yusuf-CV.pdf" onClick={()=>trackDownload()} className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-6 py-3 text-sm font-medium hover:bg-secondary transition-smooth">Download CV <Download className="h-4 w-4"/></a></div><dl className="mt-10 grid grid-cols-3 gap-4 max-w-lg"><div><dt className="font-display text-2xl text-primary">3</dt><dd className="text-xs text-muted-foreground mt-1">dashboard case studies</dd></div><div><dt className="font-display text-2xl text-primary">5,000+</dt><dd className="text-xs text-muted-foreground mt-1">rows processed</dd></div><div><dt className="font-display text-2xl text-primary">Excel</dt><dd className="text-xs text-muted-foreground mt-1">analysis & reporting</dd></div></dl></div><div className="lg:col-span-5 animate-fade-in"><div className="relative"><div className="absolute -inset-5 bg-warm rounded-lg rotate-[-2deg] opacity-70"/><img src={heroPortrait} alt="Rashidat Oluwabukola Yusuf, data analyst specializing in Excel dashboards" width={1024} height={1280} loading="eager" decoding="async" fetchPriority="high" sizes="(min-width: 1024px) 40vw, 100vw" className="relative rounded-lg shadow-soft w-full h-auto object-cover"/><div className="absolute -bottom-4 -left-4 bg-card border border-border rounded-md px-4 py-3 shadow-soft hidden sm:flex items-center gap-3"><LineChart className="h-5 w-5 text-accent"/><div className="text-xs"><div className="font-medium">Excel · KPIs · Dashboards</div><div className="text-muted-foreground">Evidence-led reporting</div></div></div></div></div></div></section>;
+}
+
+function trackDownload() {
+  const params = new URLSearchParams(window.location.search); const referrer=document.referrer; let host="direct";
+  try { if(referrer) host=new URL(referrer).hostname; } catch { host="direct"; }
+  const meta={location:"hero",file:"Rashidat-Oluwabukola-Yusuf-CV.pdf",source:params.get("utm_source")??host,referrer:referrer||"direct",utm_source:params.get("utm_source")??undefined,utm_medium:params.get("utm_medium")??undefined,utm_campaign:params.get("utm_campaign")??undefined,landing_path:window.location.pathname};
+  trackEvent("cta_click",{cta:"download_cv",...meta}); trackEvent("download_cv",meta);
 }
 
 function About() {
-  return (
-    <section id="about" className="py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 grid lg:grid-cols-12 gap-12">
-        <div className="lg:col-span-4">
-          <p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">About</p>
-          <h2 className="mt-3 font-display text-3xl sm:text-4xl">An educator turned no-code builder, data analyst & AI creator.</h2>
-        </div>
-        <div className="lg:col-span-8 space-y-6 text-muted-foreground leading-relaxed">
-          <p className="text-foreground text-lg">
-            I'm a dedicated, creative professional transitioning from 10+ years of Special Education teaching into the world of AI technology, no-code development and data analysis. I leverage cutting-edge AI tools, no-code platforms and advanced spreadsheet techniques to build websites, apps, content and automated workflows — without writing a single line of code.
-          </p>
-          <p>
-            On the data side, I build interactive Excel dashboards with pivot tables, slicers, dynamic charts and protected formulas, using advanced functions like VLOOKUP, XLOOKUP, INDEX-MATCH and nested IF logic. I'm Coursera-certified in Data Analysis with a focus on accuracy, precision and clear storytelling with numbers.
-          </p>
-          <p>
-            On the AI side, I design N8n automation workflows, build RAG-powered customer agents, and produce AI-driven content using Claude, Google Gemini, NotebookLM, Higgsfield, Flow and Grok. I'm a published author on Amazon KDP — my book <em>Understanding ADHD</em> brings together what 10+ years in special education have taught me about neurodivergent learners and the families who love them.
-          </p>
-          <p>
-            I bring an educator's empathy, an analyst's precision and a builder's bias for shipping — into every project.
-          </p>
-          <ul className="grid sm:grid-cols-2 gap-3 pt-4">
-            {[
-              "B.Sc. Social Science (Economics)",
-              "Coursera — Data Analysis Certified",
-              "Be10x AI Career Accelerator",
-              "Cisco — IoT & Digital Transformation",
-              "SEND • ABA • Special Education",
-              "Amazon KDP Published Author",
-              "N8n Automation & RAG",
-              "Open to remote roles worldwide",
-            ].map((item) => (
-              <li key={item} className="flex items-center gap-2 text-sm text-foreground">
-                <CheckCircle2 className="h-4 w-4 text-accent shrink-0" /> {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-  );
+  return <section id="about" className="py-20 sm:py-24"><div className="mx-auto max-w-6xl px-5 sm:px-8 grid lg:grid-cols-12 gap-12"><div className="lg:col-span-4"><p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Profile</p><h2 className="mt-3 font-display text-3xl sm:text-4xl">An analyst focused on accuracy, clarity and useful answers.</h2></div><div className="lg:col-span-8 space-y-5 text-muted-foreground leading-relaxed"><p className="text-foreground text-lg">I am a data analyst with hands-on experience preparing datasets and building interactive Excel dashboards for business reporting.</p><p>My workflow covers the full path from raw records to a finished report: removing duplicates, reviewing missing values, standardizing formats, structuring lookup tables, creating pivot summaries, defining KPIs, and checking that formulas reconcile before presenting results.</p><p>I use SUMIF, VLOOKUP, XLOOKUP, INDEX-MATCH, nested IF logic, pivot tables, slicers and dynamic charts. My Coursera Data Analysis certification supports a practical portfolio built around accuracy, analytical thinking and clear data storytelling.</p><ul className="grid sm:grid-cols-2 gap-3 pt-2">{["B.Sc. Social Science (Economics)","Coursera — Data Analysis Certificate","Advanced Excel formulas & lookups","Pivot tables, slicers & charts","Data cleaning & preparation","Dashboard QA & formula protection","KPI definitions & reporting","Open to remote opportunities"].map((x)=><li key={x} className="flex items-center gap-2 text-sm text-foreground"><CheckCircle2 className="h-4 w-4 text-accent shrink-0"/>{x}</li>)}</ul></div></div></section>;
 }
 
-type GalleryItem = { src: string; title: string; desc: string };
+function KpiCard({ kpi }: { kpi: Kpi }) {
+  return <div className="border border-border bg-secondary/30 p-4 rounded-md"><div className="flex items-start justify-between gap-3"><div><p className="font-display text-2xl text-primary">{kpi.value}</p><p className="mt-1 text-sm font-semibold">{kpi.label}</p></div><Tooltip><TooltipTrigger asChild><button type="button" aria-label={`Details for ${kpi.label}`} className="p-1 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"><Info className="h-4 w-4"/></button></TooltipTrigger><TooltipContent className="max-w-sm space-y-2"><p><strong>Definition:</strong> {kpi.definition}</p><p><strong>Calculation:</strong> {kpi.calculation}</p><p><strong>Timeframe:</strong> {kpi.timeframe}</p><p><strong>Source:</strong> {kpi.source}</p></TooltipContent></Tooltip></div><p className="mt-3 text-xs text-muted-foreground leading-relaxed">{kpi.definition}</p></div>;
+}
 
-function GalleryLightbox({ items }: { items: readonly GalleryItem[] }) {
-  const [open, setOpen] = useState(false);
-  const [index, setIndex] = useState(0);
-  const openAt = (i: number) => { setIndex(i); setOpen(true); trackEvent("dashboard_view", { dashboard: items[i].title }); };
-  const go = (delta: number) => setIndex((i) => (i + delta + items.length) % items.length);
-  const onKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
-    else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
-    else if (e.key === "Home") { e.preventDefault(); setIndex(0); }
-    else if (e.key === "End") { e.preventDefault(); setIndex(items.length - 1); }
-  };
-  const current = items[index];
-  return (
-    <div className="mt-5">
-      <p className="text-[11px] uppercase tracking-[0.15em] text-muted-foreground font-medium mb-2">
-        Dashboard gallery — click or press Enter to enlarge
-      </p>
-      <div role="list" className="grid grid-cols-3 gap-2">
-        {items.map((g, i) => (
-          <button
-            key={g.src}
-            role="listitem"
-            type="button"
-            onClick={() => openAt(i)}
-            className="group/thumb relative aspect-[16/10] overflow-hidden rounded-lg border border-border bg-secondary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-smooth"
-            aria-label={`Enlarge ${g.title} (image ${i + 1} of ${items.length})`}
-          >
-            <img src={g.src} alt={g.title} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover/thumb:scale-[1.04] transition-smooth" />
-            <span className="absolute inset-0 bg-foreground/0 group-hover/thumb:bg-foreground/10 transition-smooth" />
-          </button>
-        ))}
-      </div>
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent
-          onKeyDown={onKeyDown}
-          aria-roledescription="carousel"
-          className="max-w-5xl p-0 overflow-hidden bg-card"
-        >
-          <div className="p-4 border-b border-border pr-12">
-            <DialogTitle className="font-display text-lg">{current.title}</DialogTitle>
-            <DialogDescription className="text-xs text-muted-foreground mt-1">
-              {current.desc} <span className="ml-1 opacity-70">({index + 1} of {items.length})</span>
-            </DialogDescription>
-            <p className="sr-only" aria-live="polite">Showing {current.title}, image {index + 1} of {items.length}. Use left and right arrow keys to navigate, Escape to close.</p>
-          </div>
-          <div className="relative bg-background">
-            <img src={current.src} alt={current.title} className="w-full h-auto object-contain max-h-[75vh]" />
-            {items.length > 1 && (
-              <>
-                <button
-                  type="button"
-                  onClick={() => go(-1)}
-                  aria-label="Previous image"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 h-10 w-10 grid place-items-center rounded-full bg-background/90 border border-border shadow-soft hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                >
-                  <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => go(1)}
-                  aria-label="Next image"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 h-10 w-10 grid place-items-center rounded-full bg-background/90 border border-border shadow-soft hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                >
-                  <ChevronRight className="h-5 w-5" aria-hidden="true" />
-                </button>
-              </>
-            )}
-          </div>
-        </DialogContent>
-      </Dialog>
-    </div>
-  );
+function GalleryLightbox({ items }: { items: GalleryItem[] }) {
+  const [open,setOpen]=useState(false); const [index,setIndex]=useState(0); const current=items[index];
+  const go=(d:number)=>setIndex((i)=>(i+d+items.length)%items.length);
+  return <div className="mt-6"><p className="text-xs uppercase tracking-[0.15em] text-muted-foreground font-medium mb-2">Related dashboard views</p><div className="grid grid-cols-2 gap-2">{items.map((g,i)=><button key={g.src} type="button" onClick={()=>{setIndex(i);setOpen(true);trackEvent("dashboard_view",{dashboard:g.title});}} className="relative aspect-[16/10] overflow-hidden rounded-md border border-border focus-visible:ring-2 focus-visible:ring-ring"><img src={g.src} alt={g.title} loading="lazy" className="w-full h-full object-cover"/></button>)}</div><Dialog open={open} onOpenChange={setOpen}><DialogContent onKeyDown={(e)=>{if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1);}} className="max-w-5xl p-0 overflow-hidden bg-card"><div className="p-4 border-b border-border pr-12"><DialogTitle>{current.title}</DialogTitle><DialogDescription>{current.desc} ({index+1} of {items.length})</DialogDescription></div><div className="relative"><img src={current.src} alt={current.title} className="w-full max-h-[75vh] object-contain"/>{items.length>1&&<><button type="button" onClick={()=>go(-1)} aria-label="Previous image" className="absolute left-3 top-1/2 -translate-y-1/2 h-10 w-10 grid place-items-center rounded-full bg-background/90 border border-border"><ChevronLeft className="h-5 w-5"/></button><button type="button" onClick={()=>go(1)} aria-label="Next image" className="absolute right-3 top-1/2 -translate-y-1/2 h-10 w-10 grid place-items-center rounded-full bg-background/90 border border-border"><ChevronRight className="h-5 w-5"/></button></>}</div></DialogContent></Dialog></div>;
+}
+
+function DetailList({ title, icon: Icon, items }: { title:string; icon: typeof Search; items:string[] }) {
+  return <div><div className="flex items-center gap-2"><Icon className="h-4 w-4 text-accent"/><h4 className="text-xs uppercase tracking-[0.14em] font-semibold">{title}</h4></div><ul className="mt-3 space-y-2">{items.map((x)=><li key={x} className="flex items-start gap-2 text-sm text-muted-foreground leading-relaxed"><CheckCircle2 className="h-3.5 w-3.5 text-accent mt-1 shrink-0"/>{x}</li>)}</ul></div>;
 }
 
 function Projects() {
-  return (
-    <section id="projects" className="py-20 sm:py-28 bg-warm">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="max-w-2xl">
-          <p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Projects</p>
-          <h2 className="mt-3 font-display text-3xl sm:text-4xl">Selected work — data, words and AI workflows.</h2>
-          <p className="mt-4 text-muted-foreground">A snapshot of recent builds across data analysis, publishing and AI-powered content.</p>
-        </div>
-        <div className="mt-12 grid lg:grid-cols-3 gap-6">
-          {projects.map((p) => (
-            <article key={p.title} className="group rounded-3xl bg-card border border-border overflow-hidden shadow-soft hover:translate-y-[-2px] transition-smooth flex flex-col">
-              <div className="aspect-[16/10] bg-secondary/40 overflow-hidden relative">
-                {p.image ? (
-                  <img src={p.image} alt={`${p.title} preview`} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-[1.02] transition-smooth" />
-                ) : (
-                  <div className="w-full h-full grid place-items-center bg-primary/5">
-                    <p.icon className="h-14 w-14 text-primary/60" />
-                  </div>
-                )}
-                <span className="absolute top-3 left-3 rounded-full bg-background/90 backdrop-blur px-3 py-1 text-[11px] font-medium text-foreground border border-border">
-                  {p.tag}
-                </span>
-              </div>
-              <div className="p-6 flex flex-col flex-1">
-                <h3 className="font-display text-xl">{p.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{p.desc}</p>
-                <ul className="mt-4 space-y-1.5">
-                  {p.bullets.map((b) => {
-                    const label = typeof b === "string" ? b : b.text;
-                    const isKpi = typeof b !== "string";
-                    const content = (
-                      <li key={label} className="flex items-start gap-2 text-xs text-muted-foreground">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-accent mt-0.5 shrink-0" />
-                        {isKpi ? (
-                        <Tooltip>
-                          <TooltipTrigger asChild>
-                            <button
-                              type="button"
-                              aria-label={`Definition for ${label}`}
-                              className="inline-flex items-center gap-1 cursor-help underline decoration-dotted underline-offset-4 decoration-border hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded transition-smooth"
-                            >
-                              {label} <Info className="h-3 w-3 text-muted-foreground" aria-hidden="true" />
-                            </button>
-                          </TooltipTrigger>
-                          <TooltipContent side="top" align="start" className="max-w-xs space-y-2">
-                            <p><span className="font-medium text-foreground">Definition:</span> {b.tooltip.definition}</p>
-                            <p><span className="font-medium text-foreground">Timeframe:</span> {b.tooltip.timeframe}</p>
-                            <p><span className="font-medium text-foreground">Data source:</span> {b.tooltip.dataSource}</p>
-                          </TooltipContent>
-                        </Tooltip>
-                        ) : (
-                          <span>{label}</span>
-                        )}
-                      </li>
-                    );
-                    return content;
-                  })}
-                </ul>
-                {p.gallery && <GalleryLightbox items={p.gallery} />}
-                {p.href ? (
-                  <a
-                    href={p.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackEvent("project_click", { project: p.title })}
-                    className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-primary hover:gap-3 transition-smooth"
-                  >
-                    View on Amazon <ExternalLink className="h-4 w-4" />
-                  </a>
-                ) : (
-                  // TODO: Replace href="#" with the real project/demo URL once ready.
-                  <a
-                    href="#"
-                    data-todo="add-live-link"
-                    aria-disabled="true"
-                    onClick={(e) => { e.preventDefault(); trackEvent("project_coming_soon_click", { project: p.title }); }}
-                    className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground/70 hover:text-muted-foreground transition-smooth"
-                  >
-                    View project <ExternalLink className="h-4 w-4" /> <span className="text-[10px] uppercase tracking-wide">(coming soon)</span>
-                  </a>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+  return <section id="projects" className="py-20 sm:py-24 bg-warm"><div className="mx-auto max-w-6xl px-5 sm:px-8"><div className="max-w-3xl"><p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Data analysis case studies</p><h2 className="mt-3 font-display text-3xl sm:text-4xl">Every dashboard, explained from question to insight.</h2><p className="mt-4 text-muted-foreground">Each project documents the problem, preparation, method, KPI logic, quality checks and limits—not just the final chart.</p></div><div className="mt-12 space-y-10">{projects.map((p,index)=><article key={p.title} className="bg-card border border-border rounded-lg overflow-hidden shadow-soft"><div className="grid lg:grid-cols-12"><div className="lg:col-span-5 bg-secondary/30 p-4 sm:p-6"><p className="text-xs uppercase tracking-[0.16em] text-accent font-semibold">Case study {String(index+1).padStart(2,"0")} · {p.eyebrow}</p><button type="button" onClick={()=>{const gallery=p.gallery??[{src:p.image,title:p.title,desc:p.summary}]; const first=gallery[0]; trackEvent("dashboard_view",{dashboard:first.title});}} className="mt-4 block w-full text-left"><img src={p.image} alt={`${p.title} dashboard`} loading={index===0?"eager":"lazy"} className="w-full aspect-[16/10] object-cover border border-border rounded-md"/></button><h3 className="mt-6 font-display text-2xl">{p.title}</h3><p className="mt-3 text-sm text-muted-foreground leading-relaxed">{p.summary}</p><div className="mt-5 flex flex-wrap gap-2">{p.tools.map((t)=><span key={t} className="border border-border bg-background px-2.5 py-1 text-xs text-muted-foreground rounded-sm">{t}</span>)}</div>{p.gallery&&<GalleryLightbox items={p.gallery}/>}</div><div className="lg:col-span-7 p-5 sm:p-8"><div className="border-l-2 border-primary pl-4"><p className="text-xs uppercase tracking-[0.14em] font-semibold text-primary">Business question</p><p className="mt-2 text-sm leading-relaxed">{p.question}</p></div><div className="mt-6"><p className="text-xs uppercase tracking-[0.14em] font-semibold">Dataset scope</p><p className="mt-2 text-sm text-muted-foreground leading-relaxed">{p.scope}</p></div><div className="mt-7 grid sm:grid-cols-2 gap-7"><DetailList title="Data preparation" icon={Database} items={p.preparation}/><DetailList title="Analysis method" icon={Search} items={p.analysis}/><DetailList title="Dashboard features" icon={Filter} items={p.features}/><DetailList title="Quality checks" icon={ClipboardCheck} items={p.validation}/></div><div className="mt-8"><p className="text-xs uppercase tracking-[0.14em] font-semibold">KPIs and exact definitions</p><div className="mt-3 grid sm:grid-cols-2 gap-3">{p.kpis.map((k)=><KpiCard key={k.label} kpi={k}/>)}</div></div><div className="mt-8 grid sm:grid-cols-2 gap-7"><DetailList title="Key insights" icon={TrendingUp} items={p.insights}/><DetailList title="Assumptions & limitations" icon={Info} items={p.limitations}/></div></div></div></article>)}</div></div></section>;
 }
 
-function Achievements() {
-  return (
-    <section id="achievements" className="py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="max-w-2xl">
-          <p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Impact</p>
-          <h2 className="mt-3 font-display text-3xl sm:text-4xl">A decade of educating. A new chapter of building.</h2>
-          <p className="mt-4 text-muted-foreground">Numbers from a portfolio that spans classrooms, spreadsheets and AI workflows.</p>
-        </div>
-        <div className="mt-12 grid grid-cols-2 lg:grid-cols-5 gap-4">
-          {stats.map((s) => (
-            <div key={s.label} className="rounded-2xl bg-card border border-border p-6 shadow-soft hover:translate-y-[-2px] transition-smooth">
-              <div className="font-display text-4xl text-primary">{s.value}</div>
-              <div className="mt-2 text-sm text-muted-foreground">{s.label}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Services() {
-  return (
-    <section id="services" className="py-20 sm:py-28 bg-secondary/40">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-          <div className="max-w-2xl">
-            <p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Services</p>
-            <h2 className="mt-3 font-display text-3xl sm:text-4xl">Build, analyze, automate — with care.</h2>
-          </div>
-          <a href="#contact" onClick={() => trackEvent("cta_click", { cta: "discuss_project", location: "services" })} className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:gap-3 transition-smooth">
-            Discuss a project <ArrowRight className="h-4 w-4" />
-          </a>
-        </div>
-        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {services.map((s) => (
-            <div key={s.title} className="group rounded-2xl border border-border bg-card p-6 hover:shadow-soft hover:border-accent/40 transition-smooth">
-              <div className="h-11 w-11 rounded-xl bg-accent/10 grid place-items-center group-hover:bg-accent/20 transition-smooth">
-                <s.icon className="h-5 w-5 text-accent" />
-              </div>
-              <h3 className="mt-5 font-display text-xl">{s.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+function Process() {
+  const steps=[{icon:Target,n:"01",title:"Define",text:"Clarify the business question, reporting audience, grain, timeframe and success measures."},{icon:Database,n:"02",title:"Prepare",text:"Remove duplicates, review missing values, standardize formats and structure analysis-ready tables."},{icon:Search,n:"03",title:"Analyze",text:"Calculate measures, compare dimensions, investigate patterns and document assumptions."},{icon:BarChart3,n:"04",title:"Visualize",text:"Build focused scorecards, comparisons, trends and filters around real decision needs."},{icon:ShieldCheck,n:"05",title:"Validate",text:"Reconcile totals, test filters, check formulas and protect calculation cells before delivery."}];
+  return <section id="process" className="py-20 sm:py-24"><div className="mx-auto max-w-6xl px-5 sm:px-8"><p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Analytical process</p><h2 className="mt-3 font-display text-3xl sm:text-4xl max-w-2xl">A repeatable path from spreadsheet to decision.</h2><div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-5 gap-px bg-border border border-border">{steps.map((s)=><div key={s.n} className="bg-card p-5"><span className="text-xs text-muted-foreground">{s.n}</span><s.icon className="mt-8 h-5 w-5 text-primary"/><h3 className="mt-4 font-display text-xl">{s.title}</h3><p className="mt-2 text-sm text-muted-foreground leading-relaxed">{s.text}</p></div>)}</div></div></section>;
 }
 
 function Skills() {
-  const groups = [
-    { icon: Code2, label: "No-Code & Web", items: ["Lovable", "Framer", "GitHub Pages", "Version Control"] },
-    { icon: BarChart3, label: "Data & Excel", items: ["Pivot Tables & Slicers", "VLOOKUP / XLOOKUP", "Dashboards & Charts", "Data Cleaning"] },
-    { icon: Bot, label: "AI & Automation", items: ["N8n Workflows", "RAG Agents", "Claude / Gemini / Grok", "NotebookLM"] },
-    { icon: PenLine, label: "Content & Brand", items: ["Amazon KDP Author", "LinkedIn Optimization", "SEO Content", "AI Storytelling"] },
-    { icon: Brain, label: "Education", items: ["SEND", "ABA", "ADHD / Autism / Dyslexia", "Inclusive Strategies"] },
-    { icon: Activity, label: "Care & Soft Skills", items: ["Patience & Empathy", "Family Collaboration", "Clear Communication", "Fast Learner"] },
-  ];
-  return (
-    <section id="skills" className="py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="max-w-2xl">
-          <p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Skills & Tools</p>
-          <h2 className="mt-3 font-display text-3xl sm:text-4xl">A versatile toolkit, grounded in empathy.</h2>
-        </div>
-        <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {groups.map((g) => (
-            <div key={g.label} className="rounded-2xl bg-card border border-border p-6">
-              <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-lg bg-primary/10 grid place-items-center">
-                  <g.icon className="h-5 w-5 text-primary" />
-                </div>
-                <h3 className="font-display text-lg">{g.label}</h3>
-              </div>
-              <ul className="mt-5 space-y-2">
-                {g.items.map((i) => (
-                  <li key={i} className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="h-4 w-4 text-accent" /> {i}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <div className="mt-8 flex flex-wrap gap-2">
-          {skills.map((s) => (
-            <span key={s} className="rounded-full border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground">
-              {s}
-            </span>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+  return <section id="skills" className="py-20 sm:py-24 bg-secondary/40"><div className="mx-auto max-w-6xl px-5 sm:px-8"><p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Skills & tools</p><h2 className="mt-3 font-display text-3xl sm:text-4xl">Focused on practical Excel analysis.</h2><div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">{skills.map((g)=><div key={g.label} className="border border-border bg-card p-6 rounded-md"><g.icon className="h-5 w-5 text-primary"/><h3 className="mt-4 font-display text-lg">{g.label}</h3><ul className="mt-4 space-y-2">{g.items.map((i)=><li key={i} className="flex items-center gap-2 text-sm"><CheckCircle2 className="h-4 w-4 text-accent"/>{i}</li>)}</ul></div>)}</div></div></section>;
 }
 
 function MidCTA() {
-  return (
-    <section className="py-16">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="rounded-3xl bg-primary text-primary-foreground p-8 sm:p-12 grid lg:grid-cols-3 gap-6 items-center">
-          <div className="lg:col-span-2">
-            <h3 className="font-display text-2xl sm:text-3xl">Need a no-code build, a dashboard, or an AI workflow?</h3>
-            <p className="mt-2 text-primary-foreground/80 max-w-xl">Available for remote roles, contract engagements and freelance projects — in no-code development, data analysis, AI content and special education support.</p>
-          </div>
-          <div className="flex flex-wrap gap-3 lg:justify-end">
-            <BookingButton location="mid_cta" className="inline-flex items-center gap-2 rounded-full bg-accent-gradient px-5 py-3 text-sm font-medium shadow-glow">
-              <Calendar className="h-4 w-4" /> Schedule a call
-            </BookingButton>
-            <a href="#contact" onClick={() => trackEvent("cta_click", { cta: "hire_me", location: "mid_cta" })} className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/20 px-5 py-3 text-sm font-medium hover:bg-primary-foreground/10 transition-smooth">
-              Hire me
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-const testimonials = [
-  { quote: "Rashidat brings calm, structure and genuine warmth into every classroom. Our students made real, measurable progress with her support.", name: "Amara O.", role: "Lead Teacher, Inclusive Learning Programme" },
-  { quote: "She combined evidence-based ABA strategies with the kind of patience that builds trust. Parents felt heard. Children felt seen.", name: "Daniel K.", role: "School Coordinator, Primary School" },
-  { quote: "A rare blend of educator, analyst and creative. Reliable, prepared and deeply human in everything she delivers.", name: "Adeleke T.", role: "Family Client, Private Engagement" },
-];
-
-function Testimonials() {
-  return (
-    <section id="testimonials" className="py-20 sm:py-28 bg-warm">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="max-w-2xl">
-          <p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Praise</p>
-          <h2 className="mt-3 font-display text-3xl sm:text-4xl">Words from the people I've worked alongside.</h2>
-        </div>
-        <div className="mt-12 grid md:grid-cols-3 gap-5">
-          {testimonials.map((t) => (
-            <figure key={t.name} className="rounded-2xl border border-border bg-card p-6 shadow-soft">
-              <div className="flex gap-1 text-accent">
-                {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}
-              </div>
-              <blockquote className="mt-4 text-sm leading-relaxed text-foreground">"{t.quote}"</blockquote>
-              <figcaption className="mt-5 text-xs text-muted-foreground">
-                <div className="font-medium text-foreground">{t.name}</div>
-                {t.role}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+  return <section className="py-16"><div className="mx-auto max-w-6xl px-5 sm:px-8"><div className="rounded-lg bg-primary text-primary-foreground p-8 sm:p-12 grid lg:grid-cols-3 gap-6 items-center"><div className="lg:col-span-2"><h3 className="font-display text-2xl sm:text-3xl">Need a clearer view of your data?</h3><p className="mt-2 text-primary-foreground/80 max-w-xl">Available for Excel dashboard projects, reporting support and remote data analyst opportunities.</p></div><div className="flex flex-wrap gap-3 lg:justify-end"><BookingButton location="mid_cta" className="inline-flex items-center gap-2 rounded-md bg-accent-gradient px-5 py-3 text-sm font-medium"><Calendar className="h-4 w-4"/>Discuss your data</BookingButton><a href="#contact" onClick={()=>trackEvent("cta_click",{cta:"contact",location:"mid_cta"})} className="inline-flex items-center gap-2 rounded-md border border-primary-foreground/30 px-5 py-3 text-sm font-medium">Send a brief</a></div></div></div></section>;
 }
 
 const SERVICE_OPTIONS = [
-  "No-code website / portfolio",
-  "Excel dashboard / data analysis",
-  "AI content & automation",
-  "RAG / workflow integration",
-  "LinkedIn optimization",
-  "Special needs support / consultation",
-  "Hire / full-time role",
+  "Excel dashboard design",
+  "Data cleaning and preparation",
+  "KPI reporting and visualization",
+  "Spreadsheet review and quality checks",
+  "Data analyst role or contract",
 ] as const;
 
 type ContactErrors = Partial<Record<"name" | "email" | "company" | "service" | "message" | "form", string>>;
@@ -732,18 +261,18 @@ function Contact() {
           <p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Contact</p>
           <h2 className="mt-3 font-display text-3xl sm:text-4xl">Let's start a conversation.</h2>
           <p className="mt-4 text-muted-foreground">
-            Whether you're hiring, booking a session, or exploring a collaboration — share a few details and I'll respond within 24 hours.
+            Whether you're hiring a data analyst or need a dashboard, reporting support or spreadsheet review, share the dataset context and the decision you need to make.
           </p>
           <ul className="mt-8 space-y-4 text-sm">
             <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-accent" /><a href="mailto:Biofadoju@gmail.com" className="hover:text-foreground transition-smooth">Biofadoju@gmail.com (primary)</a></li>
             <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-accent" /><a href="mailto:Bukolagold@proton.me" className="hover:text-foreground transition-smooth">Bukolagold@proton.me</a></li>
             <li className="flex items-center gap-3"><Phone className="h-4 w-4 text-accent" /><span>+971 58 574 2458</span></li>
             <li className="flex items-center gap-3"><MapPin className="h-4 w-4 text-accent" /><span>Open to remote roles worldwide</span></li>
-            <li className="flex items-center gap-3"><BookOpen className="h-4 w-4 text-accent" /><a href="https://www.amazon.com/dp/B0H2Q6DR1B" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-smooth inline-flex items-center gap-1">Understanding ADHD on Amazon <ExternalLink className="h-3 w-3" /></a></li>
+            <li className="flex items-center gap-3"><BarChart3 className="h-4 w-4 text-accent" /><span>Excel dashboards, KPI reports & data cleaning</span></li>
           </ul>
           <div className="mt-8 flex flex-wrap gap-3">
             <BookingButton location="contact" className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-5 py-3 text-sm font-medium">
-              <Calendar className="h-4 w-4" /> Schedule a consultation
+              <Calendar className="h-4 w-4" /> Discuss a data project
             </BookingButton>
           </div>
         </div>
@@ -763,7 +292,7 @@ function Contact() {
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <BookingButton location="contact_success" className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-5 py-3 text-sm font-medium">
-                <Calendar className="h-4 w-4" /> Schedule a call
+                <Calendar className="h-4 w-4" /> Discuss a data project
               </BookingButton>
               <button
                 type="button"
@@ -838,7 +367,7 @@ function Contact() {
                 aria-invalid={!!errors.message}
                 aria-describedby={errors.message ? "message-error" : undefined}
                 className={`mt-2 w-full rounded-xl border bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring resize-none ${errors.message ? "border-destructive" : "border-input"}`}
-                placeholder="Tell me a little about what you need…"
+                placeholder="Tell me about the dataset, reporting goal, audience and deadline…"
               />
               {errors.message && (
                 <p id="message-error" className="mt-1.5 text-xs text-destructive flex items-center gap-1">
@@ -906,7 +435,7 @@ function Footer() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <Users className="h-4 w-4 text-accent" />
-          © {new Date().getFullYear()} Rashidat Oluwabukola Yusuf. Crafted with care.
+          © {new Date().getFullYear()} Rashidat Oluwabukola Yusuf. Data analysis portfolio.
         </div>
         <div className="flex gap-6 text-sm text-muted-foreground">
           <a href="#about" className="hover:text-foreground transition-smooth">About</a>
@@ -927,11 +456,9 @@ function Index() {
           <Hero />
           <About />
           <Projects />
-          <Achievements />
-          <Services />
-          <MidCTA />
+          <Process />
           <Skills />
-          <Testimonials />
+          <MidCTA />
           <Contact />
           <Footer />
         </main>
@@ -940,5 +467,3 @@ function Index() {
   );
 }
 
-// Keep HeartHandshake import used to avoid lint churn elsewhere
-void HeartHandshake;
