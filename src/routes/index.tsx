@@ -127,7 +127,12 @@ const projects: Project[] = [
     insights: ["Reusable pivot summaries shorten the path from raw records to management reporting.", "Controlled labels and lookup tables make category comparisons more consistent.", "Protected formulas reduce accidental changes while leaving filters usable."],
     validation: ["Checked duplicate removal and blank handling.", "Reconciled pivot totals with cleaned source totals.", "Tested lookup results, filter behavior and protected ranges."],
     limitations: ["The 40% figure is a workflow estimate for this portfolio scenario, not a client-verified benchmark.", "Formula accuracy depends on complete, valid source records and maintained lookup tables."],
-    tools: ["Microsoft Excel", "SUMIF", "VLOOKUP", "XLOOKUP", "INDEX-MATCH", "Nested IF", "Pivot Tables", "Slicers"],
+    tools: ["Microsoft Excel", "SUMIF", "VLOOKUP", "XLOOKUP", "INDEX-MATCH", "Nested IF", "Pivot Tables", "Slicers", "Power BI (visual exploration)"],
+    audience: "Report owners who repeat the same manual summary every reporting cycle.",
+    role: "Sole analyst: end-to-end cleaning, modelling, dashboard build, protection and documentation.",
+    duration: "One full build cycle covering 5,000+ source rows, plus validation.",
+    outcome: ["A messy 5,000+ row table became a reusable, filter-driven reporting dashboard.", "Recurring preparation time was cut by an estimated 40% in this workflow scenario.", "Protected formulas keep the workbook safe for non-technical users."],
+    nextSteps: ["Automate the refresh step so new records flow in without manual pasting.", "Rebuild the same model in Power BI for wider sharing.", "Add documented data-dictionary notes alongside each summary table."],
     gallery: [
       { src: analyticsDashboard.url, title: "Beverage Analytics View", desc: "Additional brand, retailer, regional and monthly analysis view." },
       { src: multiDimensionalDashboard.url, title: "Multi-Dimensional Dashboard", desc: "Primary filterable reporting dashboard." },
