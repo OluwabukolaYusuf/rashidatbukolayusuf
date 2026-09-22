@@ -6,7 +6,7 @@ import {
   ArrowRight, BarChart3, Calendar, CheckCircle2, ChevronLeft, ChevronRight,
   ClipboardCheck, Database, Download, FileSpreadsheet, Filter, Info, LineChart,
   Loader2, Mail, MapPin, Menu, Phone, Search, ShieldCheck, Target, TrendingUp,
-  Users, X, AlertCircle,
+  Users, X, AlertCircle, Sparkles, Workflow, Code2,
 } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -54,6 +54,7 @@ type Project = {
   scope: string; preparation: string[]; analysis: string[]; features: string[];
   kpis: Kpi[]; insights: string[]; validation: string[]; limitations: string[];
   tools: string[]; gallery?: GalleryItem[];
+  audience: string; role: string; duration: string; outcome: string[]; nextSteps: string[];
 };
 
 const projects: Project[] = [
@@ -76,7 +77,12 @@ const projects: Project[] = [
     insights: ["Coca-Cola leads visible brand volume at 4.0M units.", "Sodapop leads visible retailer profit at $3.4M.", "The visible monthly margin rises from 4.40% in March to 7.11% in November, with an October dip to 5.75%.", "The regional chart displays equal $8.2M labels, which should be checked against filter context before a business conclusion is made."],
     validation: ["Reconcile dashboard totals to pivot-table grand totals.", "Test each slicer against expected brand and month records.", "Confirm percentage formatting and profit-margin formula logic."],
     limitations: ["No reporting year or source system was supplied.", "Displayed totals and chart labels are treated as portfolio-demo outputs, not audited client results."],
-    tools: ["Microsoft Excel", "Pivot Tables", "Slicers", "Pivot Charts", "Map Chart", "Calculated KPIs"],
+    tools: ["Microsoft Excel", "Pivot Tables", "Slicers", "Pivot Charts", "Map Chart", "Calculated KPIs", "ChatGPT (formula review)"],
+    audience: "Commercial and brand managers who need one executive summary instead of separate brand, retailer and region reports.",
+    role: "Sole analyst: dataset structuring, KPI logic, dashboard layout, validation and documentation.",
+    duration: "Self-directed portfolio build completed over a short project cycle.",
+    outcome: ["A single screen answers revenue, profit, volume and margin questions without rebuilding pivots.", "Brand and retailer rankings make contribution gaps immediately visible.", "Monthly margin trend gives a clear starting point for seasonality questions."],
+    nextSteps: ["Add year and source-system fields so the reporting period can be stated explicitly.", "Break the regional chart down by state to resolve the identical $8.2M labels.", "Introduce prior-period comparison for growth and variance analysis."],
   },
   {
     title: "Sales Analysis Dashboard",
@@ -96,7 +102,12 @@ const projects: Project[] = [
     insights: ["The dashboard makes high- and low-performing segments visible across multiple commercial dimensions.", "Coordinated filters reduce the need to create a separate report for every management question.", "Store and market comparisons provide a starting point for investigating sales concentration."],
     validation: ["Compared chart totals with underlying pivot totals.", "Reviewed formulas for common spreadsheet error values.", "Protected formula cells while keeping intended filters available."],
     limitations: ["Raw records were not supplied with this request, so exact monetary totals are not restated here.", "Insights describe the analytical capability visible in the dashboard, not a named client's performance."],
-    tools: ["Microsoft Excel", "Pivot Tables", "XLOOKUP", "INDEX-MATCH", "Data Validation", "Dynamic Charts"],
+    tools: ["Microsoft Excel", "Pivot Tables", "XLOOKUP", "INDEX-MATCH", "Data Validation", "Dynamic Charts", "SQL (query practice)"],
+    audience: "Sales leads and store managers comparing performance across markets, models and weekdays.",
+    role: "Sole analyst: data cleaning, dimension modelling, chart design and formula validation.",
+    duration: "Portfolio build; refreshed as the underlying sales table is updated.",
+    outcome: ["Five commercial views are answered from one connected reporting screen.", "Filter selections update every visual at once, removing repeated manual summaries.", "Formula checks passed at hand-off, so numbers stay consistent between charts and pivots."],
+    nextSteps: ["Add period-over-period comparison for each dimension.", "Layer target vs. actual bars so gaps are visible without mental arithmetic.", "Move the underlying table to a SQL source for larger volumes."],
   },
   {
     title: "Multi-Dimensional Analysis Dashboard",
@@ -116,7 +127,12 @@ const projects: Project[] = [
     insights: ["Reusable pivot summaries shorten the path from raw records to management reporting.", "Controlled labels and lookup tables make category comparisons more consistent.", "Protected formulas reduce accidental changes while leaving filters usable."],
     validation: ["Checked duplicate removal and blank handling.", "Reconciled pivot totals with cleaned source totals.", "Tested lookup results, filter behavior and protected ranges."],
     limitations: ["The 40% figure is a workflow estimate for this portfolio scenario, not a client-verified benchmark.", "Formula accuracy depends on complete, valid source records and maintained lookup tables."],
-    tools: ["Microsoft Excel", "SUMIF", "VLOOKUP", "XLOOKUP", "INDEX-MATCH", "Nested IF", "Pivot Tables", "Slicers"],
+    tools: ["Microsoft Excel", "SUMIF", "VLOOKUP", "XLOOKUP", "INDEX-MATCH", "Nested IF", "Pivot Tables", "Slicers", "Power BI (visual exploration)"],
+    audience: "Report owners who repeat the same manual summary every reporting cycle.",
+    role: "Sole analyst: end-to-end cleaning, modelling, dashboard build, protection and documentation.",
+    duration: "One full build cycle covering 5,000+ source rows, plus validation.",
+    outcome: ["A messy 5,000+ row table became a reusable, filter-driven reporting dashboard.", "Recurring preparation time was cut by an estimated 40% in this workflow scenario.", "Protected formulas keep the workbook safe for non-technical users."],
+    nextSteps: ["Automate the refresh step so new records flow in without manual pasting.", "Rebuild the same model in Power BI for wider sharing.", "Add documented data-dictionary notes alongside each summary table."],
     gallery: [
       { src: analyticsDashboard.url, title: "Beverage Analytics View", desc: "Additional brand, retailer, regional and monthly analysis view." },
       { src: multiDimensionalDashboard.url, title: "Multi-Dimensional Dashboard", desc: "Primary filterable reporting dashboard." },
@@ -131,9 +147,16 @@ const skills = [
   { icon: ShieldCheck, label: "Quality Control", items: ["Total reconciliation", "Formula error checks", "Protected cells", "Assumption notes"] },
 ];
 
+const toolkit = [
+  { icon: FileSpreadsheet, label: "Spreadsheets & BI", items: ["Microsoft Excel", "Power BI", "Google Sheets", "Pivot tables & Power Query"] },
+  { icon: Database, label: "Data & querying", items: ["SQL (SELECT, JOIN, GROUP BY)", "Python (Pandas, basic analysis)", "CSV & Excel data sources", "Data cleaning workflows"] },
+  { icon: Sparkles, label: "AI assistants", items: ["ChatGPT", "Claude", "NotebookLM", "Gemini"] },
+  { icon: Workflow, label: "Automation & delivery", items: ["n8n workflow automation", "AI content & presentation tools", "Lovable (no-code app building)", "Canva & reporting decks"] },
+];
+
 function Nav() {
   const [open, setOpen] = useState(false);
-  const links = [{ href: "#about", label: "About" }, { href: "#projects", label: "Case studies" }, { href: "#process", label: "Process" }, { href: "#skills", label: "Skills" }];
+  const links = [{ href: "#about", label: "About" }, { href: "#projects", label: "Case studies" }, { href: "#process", label: "Process" }, { href: "#skills", label: "Skills" }, { href: "#toolkit", label: "Tools" }];
   return <header className="sticky top-0 z-50 backdrop-blur-md bg-background/90 border-b border-border/60"><nav className="mx-auto max-w-6xl px-5 sm:px-8 h-16 flex items-center justify-between"><a href="#top" className="font-display text-lg font-semibold">Rashidat Yusuf<span className="text-accent">.</span></a><ul className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">{links.map((l)=><li key={l.href}><a href={l.href} className="hover:text-foreground transition-smooth">{l.label}</a></li>)}</ul><BookingButton location="nav_desktop" className="hidden md:inline-flex items-center gap-2 rounded-md bg-foreground text-background px-4 py-2 text-sm font-medium">Discuss a dashboard <ArrowRight className="h-4 w-4" /></BookingButton><button type="button" className="md:hidden p-2" onClick={()=>setOpen(!open)} aria-label="Menu">{open?<X className="h-5 w-5"/>:<Menu className="h-5 w-5"/>}</button></nav>{open&&<div className="md:hidden border-t border-border bg-background"><ul className="px-5 py-4 space-y-3">{links.map((l)=><li key={l.href}><a onClick={()=>setOpen(false)} href={l.href} className="block py-1 text-sm">{l.label}</a></li>)}<li><BookingButton location="nav_mobile" className="w-full rounded-md bg-foreground text-background px-4 py-2.5 text-sm font-medium">Discuss a dashboard</BookingButton></li></ul></div>}</header>;
 }
 
@@ -162,12 +185,16 @@ function GalleryLightbox({ items }: { items: GalleryItem[] }) {
   return <div className="mt-6"><p className="text-xs uppercase tracking-[0.15em] text-muted-foreground font-medium mb-2">Related dashboard views</p><div className="grid grid-cols-2 gap-2">{items.map((g,i)=><button key={g.src} type="button" onClick={()=>{setIndex(i);setOpen(true);trackEvent("dashboard_view",{dashboard:g.title});}} className="relative aspect-[16/10] overflow-hidden rounded-md border border-border focus-visible:ring-2 focus-visible:ring-ring"><img src={g.src} alt={g.title} loading="lazy" className="w-full h-full object-cover"/></button>)}</div><Dialog open={open} onOpenChange={setOpen}><DialogContent onKeyDown={(e)=>{if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1);}} className="max-w-5xl p-0 overflow-hidden bg-card"><div className="p-4 border-b border-border pr-12"><DialogTitle>{current.title}</DialogTitle><DialogDescription>{current.desc} ({index+1} of {items.length})</DialogDescription></div><div className="relative"><img src={current.src} alt={current.title} className="w-full max-h-[75vh] object-contain"/>{items.length>1&&<><button type="button" onClick={()=>go(-1)} aria-label="Previous image" className="absolute left-3 top-1/2 -translate-y-1/2 h-10 w-10 grid place-items-center rounded-full bg-background/90 border border-border"><ChevronLeft className="h-5 w-5"/></button><button type="button" onClick={()=>go(1)} aria-label="Next image" className="absolute right-3 top-1/2 -translate-y-1/2 h-10 w-10 grid place-items-center rounded-full bg-background/90 border border-border"><ChevronRight className="h-5 w-5"/></button></>}</div></DialogContent></Dialog></div>;
 }
 
+function MetaCell({ label, value }: { label:string; value:string }) {
+  return <div className="min-w-0 rounded-md border border-border bg-secondary/30 p-3"><p className="text-[11px] uppercase tracking-[0.14em] font-semibold text-muted-foreground">{label}</p><p className="mt-1 text-sm leading-relaxed break-words">{value}</p></div>;
+}
+
 function DetailList({ title, icon: Icon, items }: { title:string; icon: typeof Search; items:string[] }) {
   return <div><div className="flex items-center gap-2"><Icon className="h-4 w-4 text-accent"/><h4 className="text-xs uppercase tracking-[0.14em] font-semibold">{title}</h4></div><ul className="mt-3 space-y-2">{items.map((x)=><li key={x} className="flex items-start gap-2 text-sm text-muted-foreground leading-relaxed"><CheckCircle2 className="h-3.5 w-3.5 text-accent mt-1 shrink-0"/>{x}</li>)}</ul></div>;
 }
 
 function Projects() {
-  return <section id="projects" className="py-20 sm:py-24 bg-warm"><div className="mx-auto max-w-6xl px-5 sm:px-8"><div className="max-w-3xl"><p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Data analysis case studies</p><h2 className="mt-3 font-display text-3xl sm:text-4xl">Every dashboard, explained from question to insight.</h2><p className="mt-4 text-muted-foreground">Each project documents the problem, preparation, method, KPI logic, quality checks and limits—not just the final chart.</p></div><div className="mt-12 space-y-10">{projects.map((p,index)=><article key={p.title} className="bg-card border border-border rounded-lg overflow-hidden shadow-soft"><div className="grid lg:grid-cols-12"><div className="lg:col-span-5 bg-secondary/30 p-4 sm:p-6"><p className="text-xs uppercase tracking-[0.16em] text-accent font-semibold">Case study {String(index+1).padStart(2,"0")} · {p.eyebrow}</p><button type="button" onClick={()=>{const gallery=p.gallery??[{src:p.image,title:p.title,desc:p.summary}]; const first=gallery[0]; trackEvent("dashboard_view",{dashboard:first.title});}} className="mt-4 block w-full text-left"><img src={p.image} alt={`${p.title} dashboard`} loading={index===0?"eager":"lazy"} className="w-full aspect-[16/10] object-cover border border-border rounded-md"/></button><h3 className="mt-6 font-display text-2xl">{p.title}</h3><p className="mt-3 text-sm text-muted-foreground leading-relaxed">{p.summary}</p><div className="mt-5 flex flex-wrap gap-2">{p.tools.map((t)=><span key={t} className="border border-border bg-background px-2.5 py-1 text-xs text-muted-foreground rounded-sm">{t}</span>)}</div>{p.gallery&&<GalleryLightbox items={p.gallery}/>}</div><div className="lg:col-span-7 p-5 sm:p-8"><div className="border-l-2 border-primary pl-4"><p className="text-xs uppercase tracking-[0.14em] font-semibold text-primary">Business question</p><p className="mt-2 text-sm leading-relaxed">{p.question}</p></div><div className="mt-6"><p className="text-xs uppercase tracking-[0.14em] font-semibold">Dataset scope</p><p className="mt-2 text-sm text-muted-foreground leading-relaxed">{p.scope}</p></div><div className="mt-7 grid sm:grid-cols-2 gap-7"><DetailList title="Data preparation" icon={Database} items={p.preparation}/><DetailList title="Analysis method" icon={Search} items={p.analysis}/><DetailList title="Dashboard features" icon={Filter} items={p.features}/><DetailList title="Quality checks" icon={ClipboardCheck} items={p.validation}/></div><div className="mt-8"><p className="text-xs uppercase tracking-[0.14em] font-semibold">KPIs and exact definitions</p><div className="mt-3 grid sm:grid-cols-2 gap-3">{p.kpis.map((k)=><KpiCard key={k.label} kpi={k}/>)}</div></div><div className="mt-8 grid sm:grid-cols-2 gap-7"><DetailList title="Key insights" icon={TrendingUp} items={p.insights}/><DetailList title="Assumptions & limitations" icon={Info} items={p.limitations}/></div></div></div></article>)}</div></div></section>;
+  return <section id="projects" className="py-20 sm:py-24 bg-warm"><div className="mx-auto max-w-6xl px-5 sm:px-8"><div className="max-w-3xl"><p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Data analysis case studies</p><h2 className="mt-3 font-display text-3xl sm:text-4xl">Every dashboard, explained from question to insight.</h2><p className="mt-4 text-muted-foreground">Each project documents the problem, preparation, method, KPI logic, quality checks and limits—not just the final chart.</p></div><div className="mt-12 space-y-10">{projects.map((p,index)=><article key={p.title} className="bg-card border border-border rounded-lg overflow-hidden shadow-soft"><div className="grid lg:grid-cols-12"><div className="lg:col-span-5 bg-secondary/30 p-4 sm:p-6"><p className="text-xs uppercase tracking-[0.16em] text-accent font-semibold">Case study {String(index+1).padStart(2,"0")} · {p.eyebrow}</p><button type="button" onClick={()=>{const gallery=p.gallery??[{src:p.image,title:p.title,desc:p.summary}]; const first=gallery[0]; trackEvent("dashboard_view",{dashboard:first.title});}} className="mt-4 block w-full text-left"><img src={p.image} alt={`${p.title} dashboard`} loading={index===0?"eager":"lazy"} className="w-full aspect-[16/10] object-cover border border-border rounded-md"/></button><h3 className="mt-6 font-display text-2xl">{p.title}</h3><p className="mt-3 text-sm text-muted-foreground leading-relaxed">{p.summary}</p><div className="mt-5 flex flex-wrap gap-2">{p.tools.map((t)=><span key={t} className="border border-border bg-background px-2.5 py-1 text-xs text-muted-foreground rounded-sm">{t}</span>)}</div>{p.gallery&&<GalleryLightbox items={p.gallery}/>}</div><div className="lg:col-span-7 p-5 sm:p-8"><div className="border-l-2 border-primary pl-4"><p className="text-xs uppercase tracking-[0.14em] font-semibold text-primary">Business question</p><p className="mt-2 text-sm leading-relaxed">{p.question}</p></div><div className="mt-6"><p className="text-xs uppercase tracking-[0.14em] font-semibold">Dataset scope</p><p className="mt-2 text-sm text-muted-foreground leading-relaxed">{p.scope}</p></div><div className="mt-6 grid gap-3 sm:grid-cols-3"><MetaCell label="Audience" value={p.audience}/><MetaCell label="My role" value={p.role}/><MetaCell label="Scale & timeline" value={p.duration}/></div><div className="mt-7 grid sm:grid-cols-2 gap-7"><DetailList title="Data preparation" icon={Database} items={p.preparation}/><DetailList title="Analysis method" icon={Search} items={p.analysis}/><DetailList title="Dashboard features" icon={Filter} items={p.features}/><DetailList title="Quality checks" icon={ClipboardCheck} items={p.validation}/></div><div className="mt-8"><p className="text-xs uppercase tracking-[0.14em] font-semibold">KPIs and exact definitions</p><div className="mt-3 grid sm:grid-cols-2 gap-3">{p.kpis.map((k)=><KpiCard key={k.label} kpi={k}/>)}</div></div><div className="mt-8 grid sm:grid-cols-2 gap-7"><DetailList title="Key insights" icon={TrendingUp} items={p.insights}/><DetailList title="Assumptions & limitations" icon={Info} items={p.limitations}/></div><div className="mt-8 grid sm:grid-cols-2 gap-7"><DetailList title="Outcome" icon={Target} items={p.outcome}/><DetailList title="Next iteration" icon={ArrowRight} items={p.nextSteps}/></div></div></div></article>)}</div></div></section>;
 }
 
 function Process() {
@@ -177,6 +204,10 @@ function Process() {
 
 function Skills() {
   return <section id="skills" className="py-20 sm:py-24 bg-secondary/40"><div className="mx-auto max-w-6xl px-5 sm:px-8"><p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Skills & tools</p><h2 className="mt-3 font-display text-3xl sm:text-4xl">Focused on practical Excel analysis.</h2><div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">{skills.map((g)=><div key={g.label} className="border border-border bg-card p-6 rounded-md"><g.icon className="h-5 w-5 text-primary"/><h3 className="mt-4 font-display text-lg">{g.label}</h3><ul className="mt-4 space-y-2">{g.items.map((i)=><li key={i} className="flex items-center gap-2 text-sm"><CheckCircle2 className="h-4 w-4 text-accent"/>{i}</li>)}</ul></div>)}</div></div></section>;
+}
+
+function Toolkit() {
+  return <section id="toolkit" className="py-20 sm:py-24"><div className="mx-auto max-w-6xl px-5 sm:px-8"><p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Tools I use</p><h2 className="mt-3 font-display text-3xl sm:text-4xl max-w-2xl">The analysis, BI and AI stack behind every project.</h2><p className="mt-4 max-w-2xl text-muted-foreground">Excel and Power BI for analysis and dashboards, SQL and Python for querying and cleaning, and AI tools to speed up research, documentation and repetitive steps.</p><div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{toolkit.map((g)=><div key={g.label} className="min-w-0 rounded-md border border-border bg-card p-6"><g.icon className="h-5 w-5 shrink-0 text-primary"/><h3 className="mt-4 font-display text-lg">{g.label}</h3><ul className="mt-4 space-y-2">{g.items.map((i)=><li key={i} className="flex items-start gap-2 text-sm"><CheckCircle2 className="h-4 w-4 shrink-0 text-accent mt-0.5"/><span className="min-w-0 break-words">{i}</span></li>)}</ul></div>)}</div><p className="mt-6 text-xs text-muted-foreground">AI tools support drafting, formula checks and documentation; all figures and logic are reviewed manually before publishing.</p></div></section>;
 }
 
 function MidCTA() {
@@ -458,6 +489,7 @@ function Index() {
           <Projects />
           <Process />
           <Skills />
+          <Toolkit />
           <MidCTA />
           <Contact />
           <Footer />
