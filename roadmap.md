@@ -1,6 +1,7 @@
 # Roadmap
 
-- [ ] Refocus the full portfolio exclusively on data analysis.
-- [ ] Expand every dashboard project with objectives, process, tools, KPIs, insights, and assumptions.
-- [ ] Add the uploaded beverage sales dashboard as a project visual and case study.
-- [ ] Verify the page on desktop and mobile.
+- [x] Refocus the full portfolio exclusively on data analysis.
+- [x] Expand every dashboard project with objectives, process, tools, KPIs, insights, and assumptions.
+- [x] Add the uploaded beverage sales dashboard as a project visual and case study.
+- [x] Add Upskill Digital Technologies internship (since April 2026) to the profile.
+- [x] Verify the page on desktop and mobile.
