@@ -54,6 +54,7 @@ type Project = {
   scope: string; preparation: string[]; analysis: string[]; features: string[];
   kpis: Kpi[]; insights: string[]; validation: string[]; limitations: string[];
   tools: string[]; gallery?: GalleryItem[];
+  audience: string; role: string; duration: string; outcome: string[]; nextSteps: string[];
 };
 
 const projects: Project[] = [
