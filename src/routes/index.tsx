@@ -102,7 +102,12 @@ const projects: Project[] = [
     insights: ["The dashboard makes high- and low-performing segments visible across multiple commercial dimensions.", "Coordinated filters reduce the need to create a separate report for every management question.", "Store and market comparisons provide a starting point for investigating sales concentration."],
     validation: ["Compared chart totals with underlying pivot totals.", "Reviewed formulas for common spreadsheet error values.", "Protected formula cells while keeping intended filters available."],
     limitations: ["Raw records were not supplied with this request, so exact monetary totals are not restated here.", "Insights describe the analytical capability visible in the dashboard, not a named client's performance."],
-    tools: ["Microsoft Excel", "Pivot Tables", "XLOOKUP", "INDEX-MATCH", "Data Validation", "Dynamic Charts"],
+    tools: ["Microsoft Excel", "Pivot Tables", "XLOOKUP", "INDEX-MATCH", "Data Validation", "Dynamic Charts", "SQL (query practice)"],
+    audience: "Sales leads and store managers comparing performance across markets, models and weekdays.",
+    role: "Sole analyst: data cleaning, dimension modelling, chart design and formula validation.",
+    duration: "Portfolio build; refreshed as the underlying sales table is updated.",
+    outcome: ["Five commercial views are answered from one connected reporting screen.", "Filter selections update every visual at once, removing repeated manual summaries.", "Formula checks passed at hand-off, so numbers stay consistent between charts and pivots."],
+    nextSteps: ["Add period-over-period comparison for each dimension.", "Layer target vs. actual bars so gaps are visible without mental arithmetic.", "Move the underlying table to a SQL source for larger volumes."],
   },
   {
     title: "Multi-Dimensional Analysis Dashboard",
