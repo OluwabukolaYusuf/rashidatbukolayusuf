@@ -77,7 +77,12 @@ const projects: Project[] = [
     insights: ["Coca-Cola leads visible brand volume at 4.0M units.", "Sodapop leads visible retailer profit at $3.4M.", "The visible monthly margin rises from 4.40% in March to 7.11% in November, with an October dip to 5.75%.", "The regional chart displays equal $8.2M labels, which should be checked against filter context before a business conclusion is made."],
     validation: ["Reconcile dashboard totals to pivot-table grand totals.", "Test each slicer against expected brand and month records.", "Confirm percentage formatting and profit-margin formula logic."],
     limitations: ["No reporting year or source system was supplied.", "Displayed totals and chart labels are treated as portfolio-demo outputs, not audited client results."],
-    tools: ["Microsoft Excel", "Pivot Tables", "Slicers", "Pivot Charts", "Map Chart", "Calculated KPIs"],
+    tools: ["Microsoft Excel", "Pivot Tables", "Slicers", "Pivot Charts", "Map Chart", "Calculated KPIs", "ChatGPT (formula review)"],
+    audience: "Commercial and brand managers who need one executive summary instead of separate brand, retailer and region reports.",
+    role: "Sole analyst: dataset structuring, KPI logic, dashboard layout, validation and documentation.",
+    duration: "Self-directed portfolio build completed over a short project cycle.",
+    outcome: ["A single screen answers revenue, profit, volume and margin questions without rebuilding pivots.", "Brand and retailer rankings make contribution gaps immediately visible.", "Monthly margin trend gives a clear starting point for seasonality questions."],
+    nextSteps: ["Add year and source-system fields so the reporting period can be stated explicitly.", "Break the regional chart down by state to resolve the identical $8.2M labels.", "Introduce prior-period comparison for growth and variance analysis."],
   },
   {
     title: "Sales Analysis Dashboard",
