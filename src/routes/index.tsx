@@ -6,7 +6,7 @@ import {
   ArrowRight, BarChart3, Calendar, CheckCircle2, ChevronLeft, ChevronRight,
   ClipboardCheck, Database, Download, FileSpreadsheet, Filter, Info, LineChart,
   Loader2, Mail, MapPin, Menu, Phone, Search, ShieldCheck, Target, TrendingUp,
-  Users, X, AlertCircle, Sparkles, Workflow, Code2,
+  Users, X, AlertCircle, Award, Github,
 } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -148,15 +148,30 @@ const skills = [
 ];
 
 const toolkit = [
-  { icon: FileSpreadsheet, label: "Spreadsheets & BI", items: ["Microsoft Excel", "Power BI", "Google Sheets", "Pivot tables & Power Query"] },
-  { icon: Database, label: "Data & querying", items: ["SQL (SELECT, JOIN, GROUP BY)", "Python (Pandas, basic analysis)", "CSV & Excel data sources", "Data cleaning workflows"] },
-  { icon: Sparkles, label: "AI assistants", items: ["ChatGPT", "Claude", "NotebookLM", "Gemini"] },
-  { icon: Workflow, label: "Automation & delivery", items: ["n8n workflow automation", "AI content & presentation tools", "Lovable (no-code app building)", "Canva & reporting decks"] },
+  { mark: "X", label: "Microsoft Excel", detail: "Cleaning, formulas, pivots and dashboards" },
+  { mark: "PBI", label: "Power BI", detail: "Data models and interactive reporting" },
+  { mark: "SQL", label: "SQL", detail: "SELECT, JOIN, filtering and aggregation" },
+  { mark: "Py", label: "Python", detail: "Pandas and foundational analysis" },
+  { mark: "GPT", label: "ChatGPT", detail: "Formula review, research and documentation" },
+  { mark: "C", label: "Claude", detail: "Research synthesis and drafting support" },
+  { mark: "NLM", label: "NotebookLM", detail: "Source-grounded research and summaries" },
+  { mark: "n8n", label: "n8n", detail: "Workflow and task automation" },
+  { mark: "G", label: "Gemini", detail: "AI-assisted research and ideation" },
+  { mark: "GS", label: "Google Sheets", detail: "Collaborative spreadsheet analysis" },
+  { mark: "PQ", label: "Power Query", detail: "Repeatable data transformation" },
+  { mark: "Cv", label: "Canva", detail: "Presentation and reporting decks" },
+];
+
+const certifications = [
+  { issuer: "Be10x", title: "AI Automation", detail: "Practical use of AI and automation to improve digital workflows." },
+  { issuer: "Be10x", title: "Data Analytics", detail: "Data preparation, analysis, interpretation and business reporting." },
+  { issuer: "Be10x", title: "Microsoft Excel", detail: "Spreadsheet analysis, formulas, data organization and reporting." },
+  { issuer: "Professional Certificate", title: "Virtual Assistant", detail: "Administrative support, communication, organization and digital productivity." },
 ];
 
 function Nav() {
   const [open, setOpen] = useState(false);
-  const links = [{ href: "#about", label: "About" }, { href: "#projects", label: "Case studies" }, { href: "#process", label: "Process" }, { href: "#skills", label: "Skills" }, { href: "#toolkit", label: "Tools" }];
+  const links = [{ href: "#about", label: "About" }, { href: "#projects", label: "Case studies" }, { href: "#process", label: "Process" }, { href: "#skills", label: "Skills" }, { href: "#toolkit", label: "Tools" }, { href: "#certifications", label: "Certificates" }];
   return <header className="sticky top-0 z-50 backdrop-blur-md bg-background/90 border-b border-border/60"><nav className="mx-auto max-w-6xl px-5 sm:px-8 h-16 flex items-center justify-between"><a href="#top" className="font-display text-lg font-semibold">Rashidat Yusuf<span className="text-accent">.</span></a><ul className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">{links.map((l)=><li key={l.href}><a href={l.href} className="hover:text-foreground transition-smooth">{l.label}</a></li>)}</ul><BookingButton location="nav_desktop" className="hidden md:inline-flex items-center gap-2 rounded-md bg-foreground text-background px-4 py-2 text-sm font-medium">Discuss a dashboard <ArrowRight className="h-4 w-4" /></BookingButton><button type="button" className="md:hidden p-2" onClick={()=>setOpen(!open)} aria-label="Menu">{open?<X className="h-5 w-5"/>:<Menu className="h-5 w-5"/>}</button></nav>{open&&<div className="md:hidden border-t border-border bg-background"><ul className="px-5 py-4 space-y-3">{links.map((l)=><li key={l.href}><a onClick={()=>setOpen(false)} href={l.href} className="block py-1 text-sm">{l.label}</a></li>)}<li><BookingButton location="nav_mobile" className="w-full rounded-md bg-foreground text-background px-4 py-2.5 text-sm font-medium">Discuss a dashboard</BookingButton></li></ul></div>}</header>;
 }
 
@@ -194,7 +209,7 @@ function DetailList({ title, icon: Icon, items }: { title:string; icon: typeof S
 }
 
 function Projects() {
-  return <section id="projects" className="py-20 sm:py-24 bg-warm"><div className="mx-auto max-w-6xl px-5 sm:px-8"><div className="max-w-3xl"><p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Data analysis case studies</p><h2 className="mt-3 font-display text-3xl sm:text-4xl">Every dashboard, explained from question to insight.</h2><p className="mt-4 text-muted-foreground">Each project documents the problem, preparation, method, KPI logic, quality checks and limits—not just the final chart.</p></div><div className="mt-12 space-y-10">{projects.map((p,index)=><article key={p.title} className="bg-card border border-border rounded-lg overflow-hidden shadow-soft"><div className="grid lg:grid-cols-12"><div className="lg:col-span-5 bg-secondary/30 p-4 sm:p-6"><p className="text-xs uppercase tracking-[0.16em] text-accent font-semibold">Case study {String(index+1).padStart(2,"0")} · {p.eyebrow}</p><button type="button" onClick={()=>{const gallery=p.gallery??[{src:p.image,title:p.title,desc:p.summary}]; const first=gallery[0]; trackEvent("dashboard_view",{dashboard:first.title});}} className="mt-4 block w-full text-left"><img src={p.image} alt={`${p.title} dashboard`} loading={index===0?"eager":"lazy"} className="w-full aspect-[16/10] object-cover border border-border rounded-md"/></button><h3 className="mt-6 font-display text-2xl">{p.title}</h3><p className="mt-3 text-sm text-muted-foreground leading-relaxed">{p.summary}</p><div className="mt-5 flex flex-wrap gap-2">{p.tools.map((t)=><span key={t} className="border border-border bg-background px-2.5 py-1 text-xs text-muted-foreground rounded-sm">{t}</span>)}</div>{p.gallery&&<GalleryLightbox items={p.gallery}/>}</div><div className="lg:col-span-7 p-5 sm:p-8"><div className="border-l-2 border-primary pl-4"><p className="text-xs uppercase tracking-[0.14em] font-semibold text-primary">Business question</p><p className="mt-2 text-sm leading-relaxed">{p.question}</p></div><div className="mt-6"><p className="text-xs uppercase tracking-[0.14em] font-semibold">Dataset scope</p><p className="mt-2 text-sm text-muted-foreground leading-relaxed">{p.scope}</p></div><div className="mt-6 grid gap-3 sm:grid-cols-3"><MetaCell label="Audience" value={p.audience}/><MetaCell label="My role" value={p.role}/><MetaCell label="Scale & timeline" value={p.duration}/></div><div className="mt-7 grid sm:grid-cols-2 gap-7"><DetailList title="Data preparation" icon={Database} items={p.preparation}/><DetailList title="Analysis method" icon={Search} items={p.analysis}/><DetailList title="Dashboard features" icon={Filter} items={p.features}/><DetailList title="Quality checks" icon={ClipboardCheck} items={p.validation}/></div><div className="mt-8"><p className="text-xs uppercase tracking-[0.14em] font-semibold">KPIs and exact definitions</p><div className="mt-3 grid sm:grid-cols-2 gap-3">{p.kpis.map((k)=><KpiCard key={k.label} kpi={k}/>)}</div></div><div className="mt-8 grid sm:grid-cols-2 gap-7"><DetailList title="Key insights" icon={TrendingUp} items={p.insights}/><DetailList title="Assumptions & limitations" icon={Info} items={p.limitations}/></div><div className="mt-8 grid sm:grid-cols-2 gap-7"><DetailList title="Outcome" icon={Target} items={p.outcome}/><DetailList title="Next iteration" icon={ArrowRight} items={p.nextSteps}/></div></div></div></article>)}</div></div></section>;
+  return <section id="projects" className="py-20 sm:py-24 bg-warm"><div className="mx-auto max-w-6xl px-5 sm:px-8"><div className="max-w-3xl"><p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Data analysis case studies</p><h2 className="mt-3 font-display text-3xl sm:text-4xl">Every dashboard, explained from question to insight.</h2><p className="mt-4 text-muted-foreground">Each project documents the problem, data source, tools, methodology, KPI logic, findings and measurable impact—not just the final chart.</p></div><div className="mt-12 space-y-10">{projects.map((p,index)=><article key={p.title} className="bg-card border border-border rounded-lg overflow-hidden shadow-soft"><div className="grid lg:grid-cols-12"><div className="min-w-0 lg:col-span-5 bg-secondary/30 p-4 sm:p-6"><p className="text-xs uppercase tracking-[0.16em] text-accent font-semibold">Case study {String(index+1).padStart(2,"0")} · {p.eyebrow}</p><div className="mt-4 w-full"><img src={p.image} alt={`${p.title} dashboard`} loading={index===0?"eager":"lazy"} className="w-full aspect-[16/10] object-cover border border-border rounded-md"/></div><h3 className="mt-6 font-display text-2xl">{p.title}</h3><p className="mt-3 text-sm text-muted-foreground leading-relaxed">{p.summary}</p><div className="mt-5 flex flex-wrap gap-2" aria-label="Tools used">{p.tools.map((t)=><span key={t} className="border border-border bg-background px-2.5 py-1 text-xs text-muted-foreground rounded-sm">{t}</span>)}</div>{p.gallery&&<GalleryLightbox items={p.gallery}/>}</div><div className="min-w-0 lg:col-span-7 p-5 sm:p-8"><div className="border-l-2 border-primary pl-4"><p className="text-xs uppercase tracking-[0.14em] font-semibold text-primary">Business problem</p><p className="mt-2 text-sm leading-relaxed">{p.question}</p></div><div className="mt-6"><p className="text-xs uppercase tracking-[0.14em] font-semibold">Data sources & scope</p><p className="mt-2 text-sm text-muted-foreground leading-relaxed">{p.scope}</p></div><div className="mt-6 grid gap-3 sm:grid-cols-3"><MetaCell label="Audience" value={p.audience}/><MetaCell label="My role" value={p.role}/><MetaCell label="Scale & timeline" value={p.duration}/></div><div className="mt-7 grid sm:grid-cols-2 gap-7"><DetailList title="Data preparation" icon={Database} items={p.preparation}/><DetailList title="Methodology" icon={Search} items={p.analysis}/><DetailList title="Dashboard features" icon={Filter} items={p.features}/><DetailList title="Quality checks" icon={ClipboardCheck} items={p.validation}/></div><div className="mt-8"><p className="text-xs uppercase tracking-[0.14em] font-semibold">KPIs and exact definitions</p><div className="mt-3 grid sm:grid-cols-2 gap-3">{p.kpis.map((k)=><KpiCard key={k.label} kpi={k}/>)}</div></div><div className="mt-8 grid sm:grid-cols-2 gap-7"><DetailList title="Key findings" icon={TrendingUp} items={p.insights}/><DetailList title="Assumptions & limitations" icon={Info} items={p.limitations}/></div><div className="mt-8 grid sm:grid-cols-2 gap-7"><DetailList title="Measurable impact" icon={Target} items={p.outcome}/><DetailList title="Next iteration" icon={ArrowRight} items={p.nextSteps}/></div></div></div></article>)}</div></div></section>;
 }
 
 function Process() {
@@ -207,7 +222,11 @@ function Skills() {
 }
 
 function Toolkit() {
-  return <section id="toolkit" className="py-20 sm:py-24"><div className="mx-auto max-w-6xl px-5 sm:px-8"><p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Tools I use</p><h2 className="mt-3 font-display text-3xl sm:text-4xl max-w-2xl">The analysis, BI and AI stack behind every project.</h2><p className="mt-4 max-w-2xl text-muted-foreground">Excel and Power BI for analysis and dashboards, SQL and Python for querying and cleaning, and AI tools to speed up research, documentation and repetitive steps.</p><div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{toolkit.map((g)=><div key={g.label} className="min-w-0 rounded-md border border-border bg-card p-6"><g.icon className="h-5 w-5 shrink-0 text-primary"/><h3 className="mt-4 font-display text-lg">{g.label}</h3><ul className="mt-4 space-y-2">{g.items.map((i)=><li key={i} className="flex items-start gap-2 text-sm"><CheckCircle2 className="h-4 w-4 shrink-0 text-accent mt-0.5"/><span className="min-w-0 break-words">{i}</span></li>)}</ul></div>)}</div><p className="mt-6 text-xs text-muted-foreground">AI tools support drafting, formula checks and documentation; all figures and logic are reviewed manually before publishing.</p></div></section>;
+  return <section id="toolkit" className="py-20 sm:py-24"><div className="mx-auto max-w-6xl px-5 sm:px-8"><p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Tools I use</p><h2 className="mt-3 font-display text-3xl sm:text-4xl max-w-2xl">The analysis, BI and AI stack behind every project.</h2><p className="mt-4 max-w-2xl text-muted-foreground">Excel and Power BI for dashboards, SQL and Python for querying and cleaning, and AI tools for research, documentation and automation.</p><div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">{toolkit.map((tool)=><div key={tool.label} className="min-w-0 rounded-md border border-border bg-card p-4 sm:p-5"><div aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-primary text-xs font-bold text-primary-foreground">{tool.mark}</div><h3 className="mt-3 font-display text-base sm:text-lg break-words">{tool.label}</h3><p className="mt-1 text-xs sm:text-sm leading-relaxed text-muted-foreground">{tool.detail}</p></div>)}</div><p className="mt-6 text-xs text-muted-foreground">AI tools support drafting, formula checks and documentation; all figures and logic are reviewed manually before publishing.</p></div></section>;
+}
+
+function Certifications() {
+  return <section id="certifications" className="bg-secondary/40 py-20 sm:py-24"><div className="mx-auto max-w-6xl px-5 sm:px-8"><p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Professional development</p><h2 className="mt-3 max-w-2xl font-display text-3xl sm:text-4xl">Certifications that support my analytical practice.</h2><div className="mt-10 grid gap-4 sm:grid-cols-2">{certifications.map((certificate)=><article key={`${certificate.issuer}-${certificate.title}`} className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] gap-4 rounded-md border border-border bg-card p-5"><div className="grid h-11 w-11 shrink-0 place-items-center rounded-md bg-secondary"><Award className="h-5 w-5 text-primary" aria-hidden="true"/></div><div className="min-w-0"><p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">{certificate.issuer}</p><h3 className="mt-1 font-display text-xl break-words">{certificate.title}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{certificate.detail}</p></div></article>)}</div></div></section>;
 }
 
 function MidCTA() {
@@ -468,7 +487,8 @@ function Footer() {
           <Users className="h-4 w-4 text-accent" />
           © {new Date().getFullYear()} Rashidat Oluwabukola Yusuf. Data analysis portfolio.
         </div>
-        <div className="flex gap-6 text-sm text-muted-foreground">
+        <div className="flex flex-wrap justify-center gap-5 text-sm text-muted-foreground">
+          <a href="https://github.com/OluwabukolaYusuf/Rashidat-Oluwabukola-Yusuf" target="_blank" rel="noreferrer" onClick={()=>trackEvent("cta_click",{cta:"github",location:"footer"})} className="inline-flex items-center gap-2 hover:text-foreground transition-smooth"><Github className="h-4 w-4" aria-hidden="true"/>GitHub<span className="sr-only"> (opens in a new tab)</span></a>
           <a href="#about" className="hover:text-foreground transition-smooth">About</a>
           <a href="#projects" className="hover:text-foreground transition-smooth">Projects</a>
           <a href="#contact" className="hover:text-foreground transition-smooth">Contact</a>
@@ -490,6 +510,7 @@ function Index() {
           <Process />
           <Skills />
           <Toolkit />
+          <Certifications />
           <MidCTA />
           <Contact />
           <Footer />
