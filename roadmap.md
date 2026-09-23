@@ -5,3 +5,7 @@
 - [x] Add the uploaded beverage sales dashboard as a project visual and case study.
 - [x] Add Upskill Digital Technologies internship (since April 2026) to the profile.
 - [x] Verify the page on desktop and mobile.
+- [ ] Expand each case study with explicit data sources, methodology, findings, and measurable impact.
+- [ ] Add Be10x AI Automation, Data Analytics, Microsoft Excel, and Virtual Assistant certifications.
+- [ ] Add recognizable tool symbols and the GitHub profile link.
+- [ ] Verify and fix mobile, tablet, desktop layout and accessibility.
