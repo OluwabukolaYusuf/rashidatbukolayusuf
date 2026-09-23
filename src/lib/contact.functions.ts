@@ -31,6 +31,13 @@ const ContactSchema = z.object({
   renderedAt: z.number().int().positive(),
   // Where on the site the form was submitted from (e.g. "contact_section", "/pricing").
   source: z.string().trim().max(100).optional().or(z.literal("")),
+  // Preferred session date (YYYY-MM-DD), optional.
+  preferredDate: z
+    .string()
+    .trim()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Please choose a valid date")
+    .optional()
+    .or(z.literal("")),
 });
 
 export type ContactInput = z.input<typeof ContactSchema>;
