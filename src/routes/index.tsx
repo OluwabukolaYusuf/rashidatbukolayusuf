@@ -55,6 +55,7 @@ type Project = {
   kpis: Kpi[]; insights: string[]; validation: string[]; limitations: string[];
   tools: string[]; gallery?: GalleryItem[];
   audience: string; role: string; duration: string; outcome: string[]; nextSteps: string[];
+  domain: string; projectType: string; kpiFocus: string[];
 };
 
 const projects: Project[] = [
@@ -82,6 +83,7 @@ const projects: Project[] = [
     role: "Sole analyst: dataset structuring, KPI logic, dashboard layout, validation and documentation.",
     duration: "Self-directed portfolio build completed over a short project cycle.",
     outcome: ["A single screen answers revenue, profit, volume and margin questions without rebuilding pivots.", "Brand and retailer rankings make contribution gaps immediately visible.", "Monthly margin trend gives a clear starting point for seasonality questions."],
+    domain: "Retail & FMCG", projectType: "Executive dashboard", kpiFocus: ["Revenue", "Profit", "Profit margin", "Units sold"],
     nextSteps: ["Add year and source-system fields so the reporting period can be stated explicitly.", "Break the regional chart down by state to resolve the identical $8.2M labels.", "Introduce prior-period comparison for growth and variance analysis."],
   },
   {
@@ -107,6 +109,7 @@ const projects: Project[] = [
     role: "Sole analyst: data cleaning, dimension modelling, chart design and formula validation.",
     duration: "Portfolio build; refreshed as the underlying sales table is updated.",
     outcome: ["Five commercial views are answered from one connected reporting screen.", "Filter selections update every visual at once, removing repeated manual summaries.", "Formula checks passed at hand-off, so numbers stay consistent between charts and pivots."],
+    domain: "Sales & Distribution", projectType: "Interactive report", kpiFocus: ["Revenue", "Store performance", "Data quality"],
     nextSteps: ["Add period-over-period comparison for each dimension.", "Layer target vs. actual bars so gaps are visible without mental arithmetic.", "Move the underlying table to a SQL source for larger volumes."],
   },
   {
@@ -132,6 +135,7 @@ const projects: Project[] = [
     role: "Sole analyst: end-to-end cleaning, modelling, dashboard build, protection and documentation.",
     duration: "One full build cycle covering 5,000+ source rows, plus validation.",
     outcome: ["A messy 5,000+ row table became a reusable, filter-driven reporting dashboard.", "Recurring preparation time was cut by an estimated 40% in this workflow scenario.", "Protected formulas keep the workbook safe for non-technical users."],
+    domain: "Operations & Reporting", projectType: "Reporting workflow redesign", kpiFocus: ["Time saved", "Data quality", "Volume processed"],
     nextSteps: ["Automate the refresh step so new records flow in without manual pasting.", "Rebuild the same model in Power BI for wider sharing.", "Add documented data-dictionary notes alongside each summary table."],
     gallery: [
       { src: analyticsDashboard.url, title: "Beverage Analytics View", desc: "Additional brand, retailer, regional and monthly analysis view." },
