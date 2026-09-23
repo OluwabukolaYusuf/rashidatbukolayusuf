@@ -23,6 +23,7 @@ export type Database = {
           ip_hash: string | null
           message: string
           name: string
+          preferred_date: string | null
           referrer: string | null
           service: string
           source: string | null
@@ -37,6 +38,7 @@ export type Database = {
           ip_hash?: string | null
           message: string
           name: string
+          preferred_date?: string | null
           referrer?: string | null
           service: string
           source?: string | null
@@ -51,6 +53,7 @@ export type Database = {
           ip_hash?: string | null
           message?: string
           name?: string
+          preferred_date?: string | null
           referrer?: string | null
           service?: string
           source?: string | null
