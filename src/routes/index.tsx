@@ -487,7 +487,8 @@ function Footer() {
           <Users className="h-4 w-4 text-accent" />
           © {new Date().getFullYear()} Rashidat Oluwabukola Yusuf. Data analysis portfolio.
         </div>
-        <div className="flex gap-6 text-sm text-muted-foreground">
+        <div className="flex flex-wrap justify-center gap-5 text-sm text-muted-foreground">
+          <a href="https://github.com/OluwabukolaYusuf/Rashidat-Oluwabukola-Yusuf" target="_blank" rel="noreferrer" onClick={()=>trackEvent("cta_click",{cta:"github",location:"footer"})} className="inline-flex items-center gap-2 hover:text-foreground transition-smooth"><Github className="h-4 w-4" aria-hidden="true"/>GitHub<span className="sr-only"> (opens in a new tab)</span></a>
           <a href="#about" className="hover:text-foreground transition-smooth">About</a>
           <a href="#projects" className="hover:text-foreground transition-smooth">Projects</a>
           <a href="#contact" className="hover:text-foreground transition-smooth">Contact</a>
@@ -509,6 +510,7 @@ function Index() {
           <Process />
           <Skills />
           <Toolkit />
+          <Certifications />
           <MidCTA />
           <Contact />
           <Footer />
