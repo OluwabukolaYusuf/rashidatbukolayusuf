@@ -88,6 +88,7 @@ export const submitContact = createServerFn({ method: "POST" })
         email: data.email,
         company: data.company || null,
         service: data.service,
+        preferred_date: data.preferredDate || null,
         message: data.message,
         source: data.source?.trim() || "contact_section",
         referrer: referrer?.slice(0, 500) ?? null,
