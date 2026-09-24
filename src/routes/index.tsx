@@ -277,13 +277,13 @@ function Book() {
         <div className="lg:col-span-5">
           <div className="relative">
             <img src={bookIllustration} alt="Illustration of an open book with colorful shapes and puzzle pieces rising from its pages" width={1216} height={832} loading="lazy" className="w-full rounded-lg border border-border shadow-soft" />
-            <img src={bookCover.url} alt="Cover of the book Understanding ADHD by Rashidat Oluwabukola Yusuf" loading="lazy" className="absolute -bottom-6 -right-4 w-28 sm:w-36 rounded-md border border-border shadow-soft rotate-3" />
+            <img src={bookCover.url} alt="Cover of the book ADHD in Teens by Rashidat Oluwabukola Yusuf" loading="lazy" className="absolute -bottom-6 -right-4 w-28 sm:w-36 rounded-md border border-border shadow-soft rotate-3" />
           </div>
         </div>
         <div className="lg:col-span-7">
           <p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Published book</p>
-          <h2 className="mt-3 font-display text-3xl sm:text-4xl">Understanding ADHD — a practical guide I wrote and published on Amazon KDP.</h2>
-          <p className="mt-4 text-muted-foreground leading-relaxed">Before moving deeper into data analysis, I spent years supporting special needs children as an educator and caregiver. That experience became <span className="text-foreground font-medium">Understanding ADHD</span>: a self-published book, written and sold through Amazon Kindle Direct Publishing, that helps families and teachers understand ADHD and support children with patience and structure.</p>
+          <h2 className="mt-3 font-display text-3xl sm:text-4xl">ADHD in Teens — a practical guide I wrote and published on Amazon KDP.</h2>
+          <p className="mt-4 text-muted-foreground leading-relaxed">Before moving deeper into data analysis, I spent years supporting special needs children as an educator and caregiver. That experience became <span className="text-foreground font-medium">ADHD in Teens</span>: a self-published book, written and sold through Amazon Kindle Direct Publishing, that helps families and teachers understand ADHD and support children with patience and structure.</p>
           <ul className="mt-6 space-y-3">
             {points.map((point) => (
               <li key={point} className="flex items-start gap-3 text-sm text-foreground">
