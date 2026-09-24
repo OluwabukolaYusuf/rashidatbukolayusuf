@@ -4,7 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { submitContact } from "@/lib/contact.functions";
 import {
   ArrowRight, BarChart3, Calendar, CheckCircle2, ChevronLeft, ChevronRight,
-  ClipboardCheck, Database, Download, FileSpreadsheet, Filter, Info, LineChart,
+  BookOpen, ClipboardCheck, Database, Download, FileSpreadsheet, Filter, Info, LineChart,
   Loader2, Mail, MapPin, Menu, Phone, Search, ShieldCheck, Target, TrendingUp,
   Users, X, AlertCircle, Award, Github,
 } from "lucide-react";
@@ -13,6 +13,8 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 import { BookingProvider, BookingButton } from "@/components/booking";
 import { trackEvent } from "@/lib/analytics";
 import heroPortrait from "@/assets/hero-portrait.jpg";
+import bookIllustration from "@/assets/book-illustration.jpg";
+import bookCover from "@/assets/book-cover.jpg.asset.json";
 import multiDimensionalDashboard from "@/assets/MY_dashboard.png.asset.json";
 import beverageDashboard from "@/assets/beverage-sales-dashboard.png.asset.json";
 import analyticsDashboard from "@/assets/analytics-dashboard.png.asset.json";
@@ -175,7 +177,7 @@ const certifications = [
 
 function Nav() {
   const [open, setOpen] = useState(false);
-  const links = [{ href: "#about", label: "About" }, { href: "#projects", label: "Case studies" }, { href: "#process", label: "Process" }, { href: "#skills", label: "Skills" }, { href: "#toolkit", label: "Tools" }, { href: "#certifications", label: "Certificates" }];
+  const links = [{ href: "#about", label: "About" }, { href: "#projects", label: "Case studies" }, { href: "#process", label: "Process" }, { href: "#skills", label: "Skills" }, { href: "#toolkit", label: "Tools" }, { href: "#certifications", label: "Certificates" }, { href: "#book", label: "My book" }];
   return <header className="sticky top-0 z-50 backdrop-blur-md bg-background/90 border-b border-border/60"><nav className="mx-auto max-w-6xl px-5 sm:px-8 h-16 flex items-center justify-between"><a href="#top" className="font-display text-lg font-semibold">Rashidat Yusuf<span className="text-accent">.</span></a><ul className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">{links.map((l)=><li key={l.href}><a href={l.href} className="hover:text-foreground transition-smooth">{l.label}</a></li>)}</ul><BookingButton location="nav_desktop" className="hidden md:inline-flex items-center gap-2 rounded-md bg-foreground text-background px-4 py-2 text-sm font-medium">Discuss a dashboard <ArrowRight className="h-4 w-4" /></BookingButton><button type="button" className="md:hidden p-2" onClick={()=>setOpen(!open)} aria-label="Menu">{open?<X className="h-5 w-5"/>:<Menu className="h-5 w-5"/>}</button></nav>{open&&<div className="md:hidden border-t border-border bg-background"><ul className="px-5 py-4 space-y-3">{links.map((l)=><li key={l.href}><a onClick={()=>setOpen(false)} href={l.href} className="block py-1 text-sm">{l.label}</a></li>)}<li><BookingButton location="nav_mobile" className="w-full rounded-md bg-foreground text-background px-4 py-2.5 text-sm font-medium">Discuss a dashboard</BookingButton></li></ul></div>}</header>;
 }
 
@@ -261,6 +263,46 @@ const SERVICE_OPTIONS = [
 ] as const;
 
 type ContactErrors = Partial<Record<"name" | "email" | "company" | "service" | "preferredDate" | "message" | "form", string>>;
+
+function Book() {
+  const points = [
+    "Written in plain, supportive language for parents, caregivers and educators",
+    "Explains what ADHD is, common signs in children, and how it affects learning and daily life",
+    "Shares practical strategies for routines, focus, emotional regulation and positive support at home and in the classroom",
+    "Draws on my years of hands-on experience working with special needs children",
+  ];
+  return (
+    <section id="book" className="py-20 sm:py-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 grid lg:grid-cols-12 gap-10 items-center">
+        <div className="lg:col-span-5">
+          <div className="relative">
+            <img src={bookIllustration} alt="Illustration of an open book with colorful shapes and puzzle pieces rising from its pages" width={1216} height={832} loading="lazy" className="w-full rounded-lg border border-border shadow-soft" />
+            <img src={bookCover.url} alt="Cover of the book ADHD in Teens by Rashidat Oluwabukola Yusuf" loading="lazy" className="absolute -bottom-6 -right-4 w-28 sm:w-36 rounded-md border border-border shadow-soft rotate-3" />
+          </div>
+        </div>
+        <div className="lg:col-span-7">
+          <p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Published book</p>
+          <h2 className="mt-3 font-display text-3xl sm:text-4xl">ADHD in Teens — a practical guide I wrote and published on Amazon KDP.</h2>
+          <p className="mt-4 text-muted-foreground leading-relaxed">Before moving deeper into data analysis, I spent years supporting special needs children as an educator and caregiver. That experience became <span className="text-foreground font-medium">ADHD in Teens</span>: a self-published book, written and sold through Amazon Kindle Direct Publishing, that helps families and teachers understand ADHD and support children with patience and structure.</p>
+          <ul className="mt-6 space-y-3">
+            {points.map((point) => (
+              <li key={point} className="flex items-start gap-3 text-sm text-foreground">
+                <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="https://www.amazon.com/dp/B0H2Q6DR1B" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("cta_click", { cta: "view_book_amazon", location: "book" })} className="inline-flex items-center gap-2 rounded-md bg-accent-gradient text-accent-foreground px-6 py-3 text-sm font-medium shadow-glow">
+              View on Amazon <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
+          <p className="mt-4 text-xs text-muted-foreground">Self-published via Amazon Kindle Direct Publishing (KDP). Available worldwide on Amazon.</p>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function Contact() {
   const submit = useServerFn(submitContact);
@@ -562,6 +604,7 @@ function Index() {
           <Skills />
           <Toolkit />
           <Certifications />
+          <Book />
           <MidCTA />
           <Contact />
           <Footer />
