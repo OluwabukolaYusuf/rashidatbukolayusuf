@@ -4,7 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { submitContact } from "@/lib/contact.functions";
 import {
   ArrowRight, BarChart3, Calendar, CheckCircle2, ChevronLeft, ChevronRight,
-  ClipboardCheck, Database, Download, FileSpreadsheet, Filter, Info, LineChart,
+  BookOpen, ClipboardCheck, Database, Download, FileSpreadsheet, Filter, Info, LineChart,
   Loader2, Mail, MapPin, Menu, Phone, Search, ShieldCheck, Target, TrendingUp,
   Users, X, AlertCircle, Award, Github,
 } from "lucide-react";
@@ -13,6 +13,8 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 import { BookingProvider, BookingButton } from "@/components/booking";
 import { trackEvent } from "@/lib/analytics";
 import heroPortrait from "@/assets/hero-portrait.jpg";
+import bookIllustration from "@/assets/book-illustration.jpg";
+import bookCover from "@/assets/book-cover.jpg.asset.json";
 import multiDimensionalDashboard from "@/assets/MY_dashboard.png.asset.json";
 import beverageDashboard from "@/assets/beverage-sales-dashboard.png.asset.json";
 import analyticsDashboard from "@/assets/analytics-dashboard.png.asset.json";
