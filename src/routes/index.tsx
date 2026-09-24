@@ -264,6 +264,46 @@ const SERVICE_OPTIONS = [
 
 type ContactErrors = Partial<Record<"name" | "email" | "company" | "service" | "preferredDate" | "message" | "form", string>>;
 
+function Book() {
+  const points = [
+    "Written in plain, supportive language for parents, caregivers and educators",
+    "Explains what ADHD is, common signs in children, and how it affects learning and daily life",
+    "Shares practical strategies for routines, focus, emotional regulation and positive support at home and in the classroom",
+    "Draws on my years of hands-on experience working with special needs children",
+  ];
+  return (
+    <section id="book" className="py-20 sm:py-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 grid lg:grid-cols-12 gap-10 items-center">
+        <div className="lg:col-span-5">
+          <div className="relative">
+            <img src={bookIllustration} alt="Illustration of an open book with colorful shapes and puzzle pieces rising from its pages" width={1216} height={832} loading="lazy" className="w-full rounded-lg border border-border shadow-soft" />
+            <img src={bookCover.url} alt="Cover of the book Understanding ADHD by Rashidat Oluwabukola Yusuf" loading="lazy" className="absolute -bottom-6 -right-4 w-28 sm:w-36 rounded-md border border-border shadow-soft rotate-3" />
+          </div>
+        </div>
+        <div className="lg:col-span-7">
+          <p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Published book</p>
+          <h2 className="mt-3 font-display text-3xl sm:text-4xl">Understanding ADHD — a practical guide I wrote and published on Amazon KDP.</h2>
+          <p className="mt-4 text-muted-foreground leading-relaxed">Before moving deeper into data analysis, I spent years supporting special needs children as an educator and caregiver. That experience became <span className="text-foreground font-medium">Understanding ADHD</span>: a self-published book, written and sold through Amazon Kindle Direct Publishing, that helps families and teachers understand ADHD and support children with patience and structure.</p>
+          <ul className="mt-6 space-y-3">
+            {points.map((point) => (
+              <li key={point} className="flex items-start gap-3 text-sm text-foreground">
+                <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="https://www.amazon.com/dp/B0H2Q6DR1B" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("cta_click", { cta: "view_book_amazon", location: "book" })} className="inline-flex items-center gap-2 rounded-md bg-accent-gradient text-accent-foreground px-6 py-3 text-sm font-medium shadow-glow">
+              View on Amazon <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
+          <p className="mt-4 text-xs text-muted-foreground">Self-published via Amazon Kindle Direct Publishing (KDP). Available worldwide on Amazon.</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Contact() {
   const submit = useServerFn(submitContact);
   const renderedAtRef = useRef<number>(Date.now());
@@ -564,6 +604,7 @@ function Index() {
           <Skills />
           <Toolkit />
           <Certifications />
+          <Book />
           <MidCTA />
           <Contact />
           <Footer />
