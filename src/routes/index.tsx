@@ -214,10 +214,10 @@ function DetailList({ title, icon: Icon, items }: { title:string; icon: typeof S
 
 const uniq = (xs: string[]) => Array.from(new Set(xs)).sort((a, b) => a.localeCompare(b));
 const FILTER_GROUPS = [
-  { key: "tool" as const, label: "Tool", options: uniq(projects.flatMap((p) => p.tools)) },
-  { key: "domain" as const, label: "Business domain", options: uniq(projects.map((p) => p.domain)) },
-  { key: "kpi" as const, label: "KPI focus", options: uniq(projects.flatMap((p) => p.kpiFocus)) },
-  { key: "type" as const, label: "Project type", options: uniq(projects.map((p) => p.projectType)) },
+  { key: "tool" as const, label: "Tool", allLabel: "All tools", options: uniq(projects.flatMap((p) => p.tools)) },
+  { key: "domain" as const, label: "Business domain", allLabel: "All domains", options: uniq(projects.map((p) => p.domain)) },
+  { key: "kpi" as const, label: "KPI focus", allLabel: "All KPIs", options: uniq(projects.flatMap((p) => p.kpiFocus)) },
+  { key: "type" as const, label: "Project type", allLabel: "All project types", options: uniq(projects.map((p) => p.projectType)) },
 ];
 
 function Projects() {
@@ -228,7 +228,7 @@ function Projects() {
     (filters.domain === "all" || p.domain === filters.domain) &&
     (filters.kpi === "all" || p.kpiFocus.includes(filters.kpi)) &&
     (filters.type === "all" || p.projectType === filters.type));
-  return <section id="projects" className="py-20 sm:py-24 bg-warm"><div className="mx-auto max-w-6xl px-5 sm:px-8"><div className="max-w-3xl"><p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Data analysis case studies</p><h2 className="mt-3 font-display text-3xl sm:text-4xl">Every dashboard, explained from question to insight.</h2><p className="mt-4 text-muted-foreground">Each project documents the problem, data source, tools, methodology, KPI logic, findings and measurable impact—not just the final chart.</p></div><div className="mt-10 rounded-lg border border-border bg-card p-4 sm:p-5"><div className="flex flex-wrap items-center justify-between gap-3"><div className="flex items-center gap-2"><Filter className="h-4 w-4 text-accent" aria-hidden="true"/><h3 className="text-xs uppercase tracking-[0.14em] font-semibold">Browse case studies</h3></div><p className="text-xs text-muted-foreground" role="status" aria-live="polite">{filtered.length} of {projects.length} case studies shown</p></div><div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">{FILTER_GROUPS.map((g)=><div key={g.key} className="min-w-0"><label htmlFor={`filter-${g.key}`} className="text-xs font-medium text-muted-foreground">{g.label}</label><select id={`filter-${g.key}`} value={filters[g.key]} onChange={(e)=>{const value=e.target.value;setFilters((f)=>({...f,[g.key]:value}));trackEvent("case_study_filter",{filter:g.key,value});}} className="mt-2 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring"><option value="all">All {g.label.toLowerCase()}s</option>{g.options.map((o)=><option key={o} value={o}>{o}</option>)}</select></div>)}</div>{active>0&&<button type="button" onClick={()=>setFilters({tool:"all",domain:"all",kpi:"all",type:"all"})} className="mt-4 inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-xs font-medium hover:bg-muted transition-smooth">Clear {active} filter{active>1?"s":""}</button>}</div>{filtered.length===0&&<p className="mt-8 rounded-md border border-border bg-card p-6 text-sm text-muted-foreground">No case study matches this combination yet. Try clearing a filter.</p>}<div className="mt-12 space-y-10">{filtered.map((p,index)=><article key={p.title} className="bg-card border border-border rounded-lg overflow-hidden shadow-soft"><div className="grid lg:grid-cols-12"><div className="min-w-0 lg:col-span-5 bg-secondary/30 p-4 sm:p-6"><p className="text-xs uppercase tracking-[0.16em] text-accent font-semibold">Case study {String(index+1).padStart(2,"0")} · {p.eyebrow}</p><div className="mt-4 w-full"><img src={p.image} alt={`${p.title} dashboard`} loading={index===0?"eager":"lazy"} className="w-full aspect-[16/10] object-cover border border-border rounded-md"/></div><h3 className="mt-6 font-display text-2xl">{p.title}</h3><p className="mt-3 text-sm text-muted-foreground leading-relaxed">{p.summary}</p><div className="mt-4 flex flex-wrap gap-2" aria-label="Case study tags">{[p.domain,p.projectType,...p.kpiFocus].map((t)=><span key={t} className="rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-foreground">{t}</span>)}</div><div className="mt-3 flex flex-wrap gap-2" aria-label="Tools used">{p.tools.map((t)=><span key={t} className="border border-border bg-background px-2.5 py-1 text-xs text-muted-foreground rounded-sm">{t}</span>)}</div>{p.gallery&&<GalleryLightbox items={p.gallery}/>}</div><div className="min-w-0 lg:col-span-7 p-5 sm:p-8"><div className="border-l-2 border-primary pl-4"><p className="text-xs uppercase tracking-[0.14em] font-semibold text-primary">Business problem</p><p className="mt-2 text-sm leading-relaxed">{p.question}</p></div><div className="mt-6"><p className="text-xs uppercase tracking-[0.14em] font-semibold">Data sources & scope</p><p className="mt-2 text-sm text-muted-foreground leading-relaxed">{p.scope}</p></div><div className="mt-6 grid gap-3 sm:grid-cols-3"><MetaCell label="Audience" value={p.audience}/><MetaCell label="My role" value={p.role}/><MetaCell label="Scale & timeline" value={p.duration}/></div><div className="mt-7 grid sm:grid-cols-2 gap-7"><DetailList title="Data preparation" icon={Database} items={p.preparation}/><DetailList title="Methodology" icon={Search} items={p.analysis}/><DetailList title="Dashboard features" icon={Filter} items={p.features}/><DetailList title="Quality checks" icon={ClipboardCheck} items={p.validation}/></div><div className="mt-8"><p className="text-xs uppercase tracking-[0.14em] font-semibold">KPIs and exact definitions</p><div className="mt-3 grid sm:grid-cols-2 gap-3">{p.kpis.map((k)=><KpiCard key={k.label} kpi={k}/>)}</div></div><div className="mt-8 grid sm:grid-cols-2 gap-7"><DetailList title="Key findings" icon={TrendingUp} items={p.insights}/><DetailList title="Assumptions & limitations" icon={Info} items={p.limitations}/></div><div className="mt-8 grid sm:grid-cols-2 gap-7"><DetailList title="Measurable impact" icon={Target} items={p.outcome}/><DetailList title="Next iteration" icon={ArrowRight} items={p.nextSteps}/></div></div></div></article>)}</div></div></section>;
+  return <section id="projects" className="py-20 sm:py-24 bg-warm"><div className="mx-auto max-w-6xl px-5 sm:px-8"><div className="max-w-3xl"><p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Data analysis case studies</p><h2 className="mt-3 font-display text-3xl sm:text-4xl">Every dashboard, explained from question to insight.</h2><p className="mt-4 text-muted-foreground">Each project documents the problem, data source, tools, methodology, KPI logic, findings and measurable impact—not just the final chart.</p></div><div className="mt-10 rounded-lg border border-border bg-card p-4 sm:p-5"><div className="flex flex-wrap items-center justify-between gap-3"><div className="flex items-center gap-2"><Filter className="h-4 w-4 text-accent" aria-hidden="true"/><h3 className="text-xs uppercase tracking-[0.14em] font-semibold">Browse case studies</h3></div><p className="text-xs text-muted-foreground" role="status" aria-live="polite">{filtered.length} of {projects.length} case studies shown</p></div><div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">{FILTER_GROUPS.map((g)=><div key={g.key} className="min-w-0"><label htmlFor={`filter-${g.key}`} className="text-xs font-medium text-muted-foreground">{g.label}</label><select id={`filter-${g.key}`} value={filters[g.key]} onChange={(e)=>{const value=e.target.value;setFilters((f)=>({...f,[g.key]:value}));trackEvent("case_study_filter",{filter:g.key,value});}} className="mt-2 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring"><option value="all">{g.allLabel}</option>{g.options.map((o)=><option key={o} value={o}>{o}</option>)}</select></div>)}</div>{active>0&&<button type="button" onClick={()=>setFilters({tool:"all",domain:"all",kpi:"all",type:"all"})} className="mt-4 inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-xs font-medium hover:bg-muted transition-smooth">Clear {active} filter{active>1?"s":""}</button>}</div>{filtered.length===0&&<p className="mt-8 rounded-md border border-border bg-card p-6 text-sm text-muted-foreground">No case study matches this combination yet. Try clearing a filter.</p>}<div className="mt-12 space-y-10">{filtered.map((p,index)=><article key={p.title} className="bg-card border border-border rounded-lg overflow-hidden shadow-soft"><div className="grid lg:grid-cols-12"><div className="min-w-0 lg:col-span-5 bg-secondary/30 p-4 sm:p-6"><p className="text-xs uppercase tracking-[0.16em] text-accent font-semibold">Case study {String(index+1).padStart(2,"0")} · {p.eyebrow}</p><div className="mt-4 w-full"><img src={p.image} alt={`${p.title} dashboard`} loading={index===0?"eager":"lazy"} className="w-full aspect-[16/10] object-cover border border-border rounded-md"/></div><h3 className="mt-6 font-display text-2xl">{p.title}</h3><p className="mt-3 text-sm text-muted-foreground leading-relaxed">{p.summary}</p><div className="mt-4 flex flex-wrap gap-2" aria-label="Case study tags">{[p.domain,p.projectType,...p.kpiFocus].map((t)=><span key={t} className="rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-foreground">{t}</span>)}</div><div className="mt-3 flex flex-wrap gap-2" aria-label="Tools used">{p.tools.map((t)=><span key={t} className="border border-border bg-background px-2.5 py-1 text-xs text-muted-foreground rounded-sm">{t}</span>)}</div>{p.gallery&&<GalleryLightbox items={p.gallery}/>}</div><div className="min-w-0 lg:col-span-7 p-5 sm:p-8"><div className="border-l-2 border-primary pl-4"><p className="text-xs uppercase tracking-[0.14em] font-semibold text-primary">Business problem</p><p className="mt-2 text-sm leading-relaxed">{p.question}</p></div><div className="mt-6"><p className="text-xs uppercase tracking-[0.14em] font-semibold">Data sources & scope</p><p className="mt-2 text-sm text-muted-foreground leading-relaxed">{p.scope}</p></div><div className="mt-6 grid gap-3 sm:grid-cols-3"><MetaCell label="Audience" value={p.audience}/><MetaCell label="My role" value={p.role}/><MetaCell label="Scale & timeline" value={p.duration}/></div><div className="mt-7 grid sm:grid-cols-2 gap-7"><DetailList title="Data preparation" icon={Database} items={p.preparation}/><DetailList title="Methodology" icon={Search} items={p.analysis}/><DetailList title="Dashboard features" icon={Filter} items={p.features}/><DetailList title="Quality checks" icon={ClipboardCheck} items={p.validation}/></div><div className="mt-8"><p className="text-xs uppercase tracking-[0.14em] font-semibold">KPIs and exact definitions</p><div className="mt-3 grid sm:grid-cols-2 gap-3">{p.kpis.map((k)=><KpiCard key={k.label} kpi={k}/>)}</div></div><div className="mt-8 grid sm:grid-cols-2 gap-7"><DetailList title="Key findings" icon={TrendingUp} items={p.insights}/><DetailList title="Assumptions & limitations" icon={Info} items={p.limitations}/></div><div className="mt-8 grid sm:grid-cols-2 gap-7"><DetailList title="Measurable impact" icon={Target} items={p.outcome}/><DetailList title="Next iteration" icon={ArrowRight} items={p.nextSteps}/></div></div></div></article>)}</div></div></section>;
 }
 
 function Process() {
@@ -260,7 +260,7 @@ const SERVICE_OPTIONS = [
   "Data analyst role or contract",
 ] as const;
 
-type ContactErrors = Partial<Record<"name" | "email" | "company" | "service" | "message" | "form", string>>;
+type ContactErrors = Partial<Record<"name" | "email" | "company" | "service" | "preferredDate" | "message" | "form", string>>;
 
 function Contact() {
   const submit = useServerFn(submitContact);
@@ -270,6 +270,7 @@ function Contact() {
     email: "",
     company: "",
     service: SERVICE_OPTIONS[0] as (typeof SERVICE_OPTIONS)[number],
+    preferredDate: "",
     message: "",
     website: "", // honeypot
   });
@@ -283,6 +284,12 @@ function Contact() {
     if (values.name.trim().length < 2) next.name = "Please enter your full name";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) next.email = "Please enter a valid email";
     if (values.company.length > 150) next.company = "Company name is too long";
+    if (values.preferredDate) {
+      const chosen = new Date(`${values.preferredDate}T00:00:00`);
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      if (Number.isNaN(chosen.getTime())) next.preferredDate = "Please choose a valid date";
+      else if (chosen < today) next.preferredDate = "Please choose today or a future date";
+    }
     if (values.message.trim().length < 10) next.message = "Please share at least a sentence (10+ characters)";
     if (values.message.length > 2000) next.message = "Message is too long (max 2000 characters)";
     return next;
@@ -304,6 +311,7 @@ function Contact() {
           email: values.email.trim(),
           company: values.company.trim(),
           service: values.service,
+          preferredDate: values.preferredDate,
           message: values.message.trim(),
           website: values.website,
           renderedAt: renderedAtRef.current,
@@ -357,7 +365,8 @@ function Contact() {
             </div>
             <h3 className="font-display text-2xl">Message received — thank you!</h3>
             <p className="text-sm text-muted-foreground">
-              I've got your note and will reply to <span className="text-foreground font-medium">{values.email}</span> within 24 hours. In the meantime, feel free to book a call.
+              I've got your note and will reply to <span className="text-foreground font-medium">{values.email}</span> within 24 hours about <span className="text-foreground font-medium">{values.service}</span>.
+              {values.preferredDate && <> I'll aim for your preferred date, <span className="text-foreground font-medium">{values.preferredDate}</span>.</>} In the meantime, feel free to book a call.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <BookingButton location="contact_success" className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-5 py-3 text-sm font-medium">
@@ -366,7 +375,7 @@ function Contact() {
               <button
                 type="button"
                 onClick={() => {
-                  setValues({ name: "", email: "", company: "", service: SERVICE_OPTIONS[0], message: "", website: "" });
+                  setValues({ name: "", email: "", company: "", service: SERVICE_OPTIONS[0], preferredDate: "", message: "", website: "" });
                   renderedAtRef.current = Date.now();
                   setStatus("idle");
                 }}
@@ -422,9 +431,32 @@ function Contact() {
                 </select>
               </div>
             </div>
+            <div className="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label htmlFor="preferredDate" className="text-xs font-medium text-muted-foreground">Preferred date <span className="text-muted-foreground/60">(optional)</span></label>
+                <input
+                  id="preferredDate"
+                  type="date"
+                  value={values.preferredDate}
+                  min={new Date().toISOString().slice(0, 10)}
+                  onChange={(e) => setValues((s) => ({ ...s, preferredDate: e.target.value }))}
+                  aria-invalid={!!errors.preferredDate}
+                  aria-describedby={errors.preferredDate ? "preferredDate-error" : undefined}
+                  className={`mt-2 w-full rounded-xl border bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring ${errors.preferredDate ? "border-destructive" : "border-input"}`}
+                />
+                {errors.preferredDate && (
+                  <p id="preferredDate-error" className="mt-1.5 text-xs text-destructive flex items-center gap-1">
+                    <AlertCircle className="h-3 w-3" /> {errors.preferredDate}
+                  </p>
+                )}
+              </div>
+              <div className="flex items-end">
+                <p className="text-xs text-muted-foreground">Prefer to pick a slot yourself? Use the booking button to see live availability.</p>
+              </div>
+            </div>
             <div>
               <label htmlFor="message" className="text-xs font-medium text-muted-foreground">
-                Message <span className="text-muted-foreground/60">({values.message.length}/2000)</span>
+                Project details <span className="text-muted-foreground/60">({values.message.length}/2000)</span>
               </label>
               <textarea
                 id="message"
