@@ -260,7 +260,7 @@ const SERVICE_OPTIONS = [
   "Data analyst role or contract",
 ] as const;
 
-type ContactErrors = Partial<Record<"name" | "email" | "company" | "service" | "message" | "form", string>>;
+type ContactErrors = Partial<Record<"name" | "email" | "company" | "service" | "preferredDate" | "message" | "form", string>>;
 
 function Contact() {
   const submit = useServerFn(submitContact);
@@ -270,6 +270,7 @@ function Contact() {
     email: "",
     company: "",
     service: SERVICE_OPTIONS[0] as (typeof SERVICE_OPTIONS)[number],
+    preferredDate: "",
     message: "",
     website: "", // honeypot
   });
@@ -283,6 +284,12 @@ function Contact() {
     if (values.name.trim().length < 2) next.name = "Please enter your full name";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) next.email = "Please enter a valid email";
     if (values.company.length > 150) next.company = "Company name is too long";
+    if (values.preferredDate) {
+      const chosen = new Date(`${values.preferredDate}T00:00:00`);
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      if (Number.isNaN(chosen.getTime())) next.preferredDate = "Please choose a valid date";
+      else if (chosen < today) next.preferredDate = "Please choose today or a future date";
+    }
     if (values.message.trim().length < 10) next.message = "Please share at least a sentence (10+ characters)";
     if (values.message.length > 2000) next.message = "Message is too long (max 2000 characters)";
     return next;
@@ -304,6 +311,7 @@ function Contact() {
           email: values.email.trim(),
           company: values.company.trim(),
           service: values.service,
+          preferredDate: values.preferredDate,
           message: values.message.trim(),
           website: values.website,
           renderedAt: renderedAtRef.current,
@@ -357,7 +365,8 @@ function Contact() {
             </div>
             <h3 className="font-display text-2xl">Message received — thank you!</h3>
             <p className="text-sm text-muted-foreground">
-              I've got your note and will reply to <span className="text-foreground font-medium">{values.email}</span> within 24 hours. In the meantime, feel free to book a call.
+              I've got your note and will reply to <span className="text-foreground font-medium">{values.email}</span> within 24 hours about <span className="text-foreground font-medium">{values.service}</span>.
+              {values.preferredDate && <> I'll aim for your preferred date, <span className="text-foreground font-medium">{values.preferredDate}</span>.</>} In the meantime, feel free to book a call.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <BookingButton location="contact_success" className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-5 py-3 text-sm font-medium">
@@ -366,7 +375,7 @@ function Contact() {
               <button
                 type="button"
                 onClick={() => {
-                  setValues({ name: "", email: "", company: "", service: SERVICE_OPTIONS[0], message: "", website: "" });
+                  setValues({ name: "", email: "", company: "", service: SERVICE_OPTIONS[0], preferredDate: "", message: "", website: "" });
                   renderedAtRef.current = Date.now();
                   setStatus("idle");
                 }}
@@ -420,6 +429,29 @@ function Contact() {
                 >
                   {SERVICE_OPTIONS.map((s) => <option key={s} value={s}>{s}</option>)}
                 </select>
+              </div>
+            </div>
+            <div className="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label htmlFor="preferredDate" className="text-xs font-medium text-muted-foreground">Preferred date <span className="text-muted-foreground/60">(optional)</span></label>
+                <input
+                  id="preferredDate"
+                  type="date"
+                  value={values.preferredDate}
+                  min={new Date().toISOString().slice(0, 10)}
+                  onChange={(e) => setValues((s) => ({ ...s, preferredDate: e.target.value }))}
+                  aria-invalid={!!errors.preferredDate}
+                  aria-describedby={errors.preferredDate ? "preferredDate-error" : undefined}
+                  className={`mt-2 w-full rounded-xl border bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring ${errors.preferredDate ? "border-destructive" : "border-input"}`}
+                />
+                {errors.preferredDate && (
+                  <p id="preferredDate-error" className="mt-1.5 text-xs text-destructive flex items-center gap-1">
+                    <AlertCircle className="h-3 w-3" /> {errors.preferredDate}
+                  </p>
+                )}
+              </div>
+              <div className="flex items-end">
+                <p className="text-xs text-muted-foreground">Prefer to pick a slot yourself? Use the booking button to see live availability.</p>
               </div>
             </div>
             <div>
