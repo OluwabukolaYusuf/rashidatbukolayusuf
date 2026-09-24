@@ -456,7 +456,7 @@ function Contact() {
             </div>
             <div>
               <label htmlFor="message" className="text-xs font-medium text-muted-foreground">
-                Message <span className="text-muted-foreground/60">({values.message.length}/2000)</span>
+                Project details <span className="text-muted-foreground/60">({values.message.length}/2000)</span>
               </label>
               <textarea
                 id="message"
