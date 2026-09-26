@@ -243,8 +243,24 @@ function Skills() {
   return <section id="skills" className="py-20 sm:py-24 bg-secondary/40"><div className="mx-auto max-w-6xl px-5 sm:px-8"><p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Skills & tools</p><h2 className="mt-3 font-display text-3xl sm:text-4xl">Focused on practical Excel analysis.</h2><div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">{skills.map((g)=><div key={g.label} className="border border-border bg-card p-6 rounded-md"><g.icon className="h-5 w-5 text-primary"/><h3 className="mt-4 font-display text-lg">{g.label}</h3><ul className="mt-4 space-y-2">{g.items.map((i)=><li key={i} className="flex items-center gap-2 text-sm"><CheckCircle2 className="h-4 w-4 text-accent"/>{i}</li>)}</ul></div>)}</div></div></section>;
 }
 
+function ToolLogoMark({ logo, icon: Icon }: { logo?: LogoKey; icon?: typeof Table }) {
+  if (logo) {
+    const { d, color } = LOGOS[logo];
+    return (
+      <div aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-md border border-border bg-background">
+        <svg viewBox="0 0 24 24" fill={color} className="h-6 w-6"><path d={d} /></svg>
+      </div>
+    );
+  }
+  return (
+    <div aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-md border border-border bg-background">
+      <Icon className="h-5 w-5 text-primary" />
+    </div>
+  );
+}
+
 function Toolkit() {
-  return <section id="toolkit" className="py-20 sm:py-24"><div className="mx-auto max-w-6xl px-5 sm:px-8"><p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Tools I use</p><h2 className="mt-3 font-display text-3xl sm:text-4xl max-w-2xl">The analysis, BI and AI stack behind every project.</h2><p className="mt-4 max-w-2xl text-muted-foreground">Excel and Power BI for dashboards, SQL and Python for querying and cleaning, and AI tools for research, documentation and automation.</p><div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">{toolkit.map((tool)=><div key={tool.label} className="min-w-0 rounded-md border border-border bg-card p-4 sm:p-5"><div aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-primary text-xs font-bold text-primary-foreground">{tool.mark}</div><h3 className="mt-3 font-display text-base sm:text-lg break-words">{tool.label}</h3><p className="mt-1 text-xs sm:text-sm leading-relaxed text-muted-foreground">{tool.detail}</p></div>)}</div><p className="mt-6 text-xs text-muted-foreground">AI tools support drafting, formula checks and documentation; all figures and logic are reviewed manually before publishing.</p></div></section>;
+  return <section id="toolkit" className="py-20 sm:py-24"><div className="mx-auto max-w-6xl px-5 sm:px-8"><p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Tools I use</p><h2 className="mt-3 font-display text-3xl sm:text-4xl max-w-2xl">The analysis, BI and AI stack behind every project.</h2><p className="mt-4 max-w-2xl text-muted-foreground">Excel and Power BI for dashboards, SQL and Python for querying and cleaning, and AI tools for research, documentation and automation.</p><div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">{toolkit.map((tool)=><div key={tool.label} className="min-w-0 rounded-md border border-border bg-card p-4 sm:p-5"><ToolLogoMark logo={"logo" in tool ? tool.logo : undefined} icon={"icon" in tool ? tool.icon : undefined} /><h3 className="mt-3 font-display text-base sm:text-lg break-words">{tool.label}</h3><p className="mt-1 text-xs sm:text-sm leading-relaxed text-muted-foreground">{tool.detail}</p></div>)}</div><p className="mt-6 text-xs text-muted-foreground">AI tools support drafting, formula checks and documentation; all figures and logic are reviewed manually before publishing.</p></div></section>;
 }
 
 function Certifications() {
