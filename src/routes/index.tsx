@@ -243,18 +243,14 @@ function Skills() {
   return <section id="skills" className="py-20 sm:py-24 bg-secondary/40"><div className="mx-auto max-w-6xl px-5 sm:px-8"><p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Skills & tools</p><h2 className="mt-3 font-display text-3xl sm:text-4xl">Focused on practical Excel analysis.</h2><div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">{skills.map((g)=><div key={g.label} className="border border-border bg-card p-6 rounded-md"><g.icon className="h-5 w-5 text-primary"/><h3 className="mt-4 font-display text-lg">{g.label}</h3><ul className="mt-4 space-y-2">{g.items.map((i)=><li key={i} className="flex items-center gap-2 text-sm"><CheckCircle2 className="h-4 w-4 text-accent"/>{i}</li>)}</ul></div>)}</div></div></section>;
 }
 
-function ToolLogoMark({ logo, icon: Icon }: { logo?: LogoKey; icon?: typeof Table }) {
-  if (logo) {
-    const { d, color } = LOGOS[logo];
-    return (
-      <div aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-md border border-border bg-background">
-        <svg viewBox="0 0 24 24" fill={color} className="h-6 w-6"><path d={d} /></svg>
-      </div>
-    );
-  }
+function ToolLogoMark({ logo, icon }: { logo?: LogoKey; icon?: typeof Table }) {
   return (
     <div aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-md border border-border bg-background">
-      <Icon className="h-5 w-5 text-primary" />
+      {logo ? (
+        <svg viewBox="0 0 24 24" fill={LOGOS[logo].color} className="h-6 w-6"><path d={LOGOS[logo].d} /></svg>
+      ) : icon ? (
+        <icon className="h-5 w-5 text-primary" />
+      ) : null}
     </div>
   );
 }
