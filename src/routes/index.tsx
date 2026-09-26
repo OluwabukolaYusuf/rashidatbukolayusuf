@@ -155,18 +155,18 @@ const skills = [
 ];
 
 const toolkit = [
-  { mark: "X", label: "Microsoft Excel", detail: "Cleaning, formulas, pivots and dashboards" },
-  { mark: "PBI", label: "Power BI", detail: "Data models and interactive reporting" },
-  { mark: "SQL", label: "SQL", detail: "SELECT, JOIN, filtering and aggregation" },
-  { mark: "Py", label: "Python", detail: "Pandas and foundational analysis" },
-  { mark: "GPT", label: "ChatGPT", detail: "Formula review, research and documentation" },
-  { mark: "C", label: "Claude", detail: "Research synthesis and drafting support" },
-  { mark: "NLM", label: "NotebookLM", detail: "Source-grounded research and summaries" },
-  { mark: "n8n", label: "n8n", detail: "Workflow and task automation" },
-  { mark: "G", label: "Gemini", detail: "AI-assisted research and ideation" },
-  { mark: "GS", label: "Google Sheets", detail: "Collaborative spreadsheet analysis" },
-  { mark: "PQ", label: "Power Query", detail: "Repeatable data transformation" },
-  { mark: "Cv", label: "Canva", detail: "Presentation and reporting decks" },
+  { logo: "microsoftexcel" as LogoKey, label: "Microsoft Excel", detail: "Cleaning, formulas, pivots and dashboards" },
+  { logo: "powerbi" as LogoKey, label: "Power BI", detail: "Data models and interactive reporting" },
+  { logo: "microsoftsqlserver" as LogoKey, label: "SQL", detail: "SELECT, JOIN, filtering and aggregation" },
+  { logo: "python" as LogoKey, label: "Python", detail: "Pandas and foundational analysis" },
+  { logo: "openai" as LogoKey, label: "ChatGPT", detail: "Formula review, research and documentation" },
+  { logo: "claude" as LogoKey, label: "Claude", detail: "Research synthesis and drafting support" },
+  { logo: "notebooklm" as LogoKey, label: "NotebookLM", detail: "Source-grounded research and summaries" },
+  { logo: "n8n" as LogoKey, label: "n8n", detail: "Workflow and task automation" },
+  { logo: "googlegemini" as LogoKey, label: "Gemini", detail: "AI-assisted research and ideation" },
+  { logo: "googlesheets" as LogoKey, label: "Google Sheets", detail: "Collaborative spreadsheet analysis" },
+  { icon: Table, label: "Power Query", detail: "Repeatable data transformation" },
+  { logo: "canva" as LogoKey, label: "Canva", detail: "Presentation and reporting decks" },
 ];
 
 const certifications = [
