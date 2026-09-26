@@ -244,12 +244,13 @@ function Skills() {
 }
 
 function ToolLogoMark({ logo, icon }: { logo?: LogoKey; icon?: typeof Table }) {
+  const Mark = icon;
   return (
     <div aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-md border border-border bg-background">
       {logo ? (
         <svg viewBox="0 0 24 24" fill={LOGOS[logo].color} className="h-6 w-6"><path d={LOGOS[logo].d} /></svg>
-      ) : icon ? (
-        <icon className="h-5 w-5 text-primary" />
+      ) : Mark ? (
+        <Mark className="h-5 w-5 text-primary" />
       ) : null}
     </div>
   );
