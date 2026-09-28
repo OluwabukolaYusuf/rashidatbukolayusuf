@@ -7,7 +7,7 @@ import {
   ArrowRight, BarChart3, Calendar, CheckCircle2, ChevronLeft, ChevronRight,
   BookOpen, ClipboardCheck, Database, Download, FileSpreadsheet, Filter, Info, LineChart,
   Loader2, Mail, MapPin, Menu, Phone, Search, ShieldCheck, Table, Target, TrendingUp,
-  Users, X, AlertCircle, Award, Github,
+  Users, X, AlertCircle, Award, Github, Play, FolderOpen,
 } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -147,6 +147,47 @@ const projects: Project[] = [
   },
 ];
 
+const PROJECT_FOLDER_URL =
+  "https://drive.google.com/drive/folders/13jv-8yKM0CAEFk1j_NHDVQF1ijFOEAZ8?usp=sharing";
+
+type Walkthrough = {
+  id: string;
+  title: string;
+  file: string;
+  project: string | null;
+  thumb?: string;
+};
+
+const walkthroughs: Walkthrough[] = [
+  {
+    id: "1TUPCrW2L1qPQGNULu3yBRpUI_9w6ye30",
+    title: "Beverage dashboard walkthrough",
+    file: "Beverage dashboard.mp4",
+    project: "Beverage Sales Performance Dashboard",
+    thumb: beverageDashboard.url,
+  },
+  {
+    id: "1TgJT3cBpnZZ5tZS0YTkji5sSxfqKIW4t",
+    title: "US Beverage Performance Dashboard walkthrough",
+    file: "US Beverage Performance Dashboard",
+    project: "Beverage Sales Performance Dashboard",
+    thumb: analyticsDashboard.url,
+  },
+  {
+    id: "1GelAnW6SEtLg2EamxiCuyIvT1up8drra",
+    title: "Nigeria sales performance walkthrough",
+    file: "Nigeria sales performance dash board.mp4",
+    project: "Sales Analysis Dashboard",
+    thumb: salesAnalysisDashboard.url,
+  },
+  {
+    id: "1ICqKTUIzNzYJ67H1dR0El9OehXDpyG7Q",
+    title: "Excel pivot-table reporting walkthrough",
+    file: "Excel Sales Dashboard {pivot tabe}.mp4",
+    project: null,
+  },
+];
+
 const skills = [
   { icon: Database, label: "Data Preparation", items: ["Duplicate removal", "Missing-value review", "Format standardization", "Data validation"] },
   { icon: FileSpreadsheet, label: "Excel Analysis", items: ["SUMIF", "VLOOKUP & XLOOKUP", "INDEX-MATCH", "Nested IF logic"] },
@@ -178,7 +219,7 @@ const certifications = [
 
 function Nav() {
   const [open, setOpen] = useState(false);
-  const links = [{ href: "#about", label: "About" }, { href: "#projects", label: "Case studies" }, { href: "#process", label: "Process" }, { href: "#skills", label: "Skills" }, { href: "#toolkit", label: "Tools" }, { href: "#certifications", label: "Certificates" }, { href: "#book", label: "My book" }];
+  const links = [{ href: "#about", label: "About" }, { href: "#projects", label: "Case studies" }, { href: "#videos", label: "Videos" }, { href: "#process", label: "Process" }, { href: "#skills", label: "Skills" }, { href: "#toolkit", label: "Tools" }, { href: "#certifications", label: "Certificates" }, { href: "#book", label: "My book" }];
   return <header className="sticky top-0 z-50 backdrop-blur-md bg-background/90 border-b border-border/60"><nav className="mx-auto max-w-6xl px-5 sm:px-8 h-16 flex items-center justify-between"><a href="#top" className="font-display text-lg font-semibold">Rashidat Yusuf<span className="text-accent">.</span></a><ul className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">{links.map((l)=><li key={l.href}><a href={l.href} className="hover:text-foreground transition-smooth">{l.label}</a></li>)}</ul><BookingButton location="nav_desktop" className="hidden md:inline-flex items-center gap-2 rounded-md bg-foreground text-background px-4 py-2 text-sm font-medium">Discuss a dashboard <ArrowRight className="h-4 w-4" /></BookingButton><button type="button" className="md:hidden p-2" onClick={()=>setOpen(!open)} aria-label="Menu">{open?<X className="h-5 w-5"/>:<Menu className="h-5 w-5"/>}</button></nav>{open&&<div className="md:hidden border-t border-border bg-background"><ul className="px-5 py-4 space-y-3">{links.map((l)=><li key={l.href}><a onClick={()=>setOpen(false)} href={l.href} className="block py-1 text-sm">{l.label}</a></li>)}<li><BookingButton location="nav_mobile" className="w-full rounded-md bg-foreground text-background px-4 py-2.5 text-sm font-medium">Discuss a dashboard</BookingButton></li></ul></div>}</header>;
 }
 
@@ -245,6 +286,14 @@ function Projects({ filters, onFilterChange }: { filters: Filters; onFilterChang
     (filters.kpi === "all" || p.kpiFocus.includes(filters.kpi)) &&
     (filters.type === "all" || p.projectType === filters.type));
   return <section id="projects" className="py-20 sm:py-24 bg-warm"><div className="mx-auto max-w-6xl px-5 sm:px-8"><div className="max-w-3xl"><p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Data analysis case studies</p><h2 className="mt-3 font-display text-3xl sm:text-4xl">Every dashboard, explained from question to insight.</h2><p className="mt-4 text-muted-foreground">Each project documents the problem, data source, tools, methodology, KPI logic, findings and measurable impact—not just the final chart.</p></div><div className="mt-10 rounded-lg border border-border bg-card p-4 sm:p-5"><div className="flex flex-wrap items-center justify-between gap-3"><div className="flex items-center gap-2"><Filter className="h-4 w-4 text-accent" aria-hidden="true"/><h3 className="text-xs uppercase tracking-[0.14em] font-semibold">Browse case studies</h3></div><p className="text-xs text-muted-foreground" role="status" aria-live="polite">{filtered.length} of {projects.length} case studies shown</p></div><div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">{FILTER_GROUPS.map((g)=><div key={g.key} className="min-w-0"><label htmlFor={`filter-${g.key}`} className="text-xs font-medium text-muted-foreground">{g.label}</label><select id={`filter-${g.key}`} value={filters[g.key]} onChange={(e)=>{const value=e.target.value;setFilters((f)=>({...f,[g.key]:value}));trackEvent("case_study_filter",{filter:g.key,value});}} className="mt-2 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring"><option value="all">{g.allLabel}</option>{g.options.map((o)=><option key={o} value={o}>{o}</option>)}</select></div>)}</div>{active>0&&<button type="button" onClick={()=>setFilters({tool:"all",domain:"all",kpi:"all",type:"all"})} className="mt-4 inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-xs font-medium hover:bg-muted transition-smooth">Clear {active} filter{active>1?"s":""}</button>}</div>{filtered.length===0&&<p className="mt-8 rounded-md border border-border bg-card p-6 text-sm text-muted-foreground">No case study matches this combination yet. Try clearing a filter.</p>}<div className="mt-12 space-y-10">{filtered.map((p,index)=><article key={p.title} className="bg-card border border-border rounded-lg overflow-hidden shadow-soft"><div className="grid lg:grid-cols-12"><div className="min-w-0 lg:col-span-5 bg-secondary/30 p-4 sm:p-6"><p className="text-xs uppercase tracking-[0.16em] text-accent font-semibold">Case study {String(index+1).padStart(2,"0")} · {p.eyebrow}</p><div className="mt-4 w-full"><img src={p.image} alt={`${p.title} dashboard`} loading={index===0?"eager":"lazy"} className="w-full aspect-[16/10] object-cover border border-border rounded-md"/></div><h3 className="mt-6 font-display text-2xl">{p.title}</h3><p className="mt-3 text-sm text-muted-foreground leading-relaxed">{p.summary}</p><div className="mt-4 flex flex-wrap gap-2" aria-label="Case study tags">{[p.domain,p.projectType,...p.kpiFocus].map((t)=><span key={t} className="rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-foreground">{t}</span>)}</div><div className="mt-3 flex flex-wrap gap-2" aria-label="Tools used">{p.tools.map((t)=><span key={t} className="border border-border bg-background px-2.5 py-1 text-xs text-muted-foreground rounded-sm">{t}</span>)}</div>{p.gallery&&<GalleryLightbox items={p.gallery}/>}</div><div className="min-w-0 lg:col-span-7 p-5 sm:p-8"><div className="border-l-2 border-primary pl-4"><p className="text-xs uppercase tracking-[0.14em] font-semibold text-primary">Business problem</p><p className="mt-2 text-sm leading-relaxed">{p.question}</p></div><div className="mt-6"><p className="text-xs uppercase tracking-[0.14em] font-semibold">Data sources & scope</p><p className="mt-2 text-sm text-muted-foreground leading-relaxed">{p.scope}</p></div><div className="mt-6 grid gap-3 sm:grid-cols-3"><MetaCell label="Audience" value={p.audience}/><MetaCell label="My role" value={p.role}/><MetaCell label="Scale & timeline" value={p.duration}/></div><div className="mt-7 grid sm:grid-cols-2 gap-7"><DetailList title="Data preparation" icon={Database} items={p.preparation}/><DetailList title="Methodology" icon={Search} items={p.analysis}/><DetailList title="Dashboard features" icon={Filter} items={p.features}/><DetailList title="Quality checks" icon={ClipboardCheck} items={p.validation}/></div><div className="mt-8"><p className="text-xs uppercase tracking-[0.14em] font-semibold">KPIs and exact definitions</p><div className="mt-3 grid sm:grid-cols-2 gap-3">{p.kpis.map((k)=><KpiCard key={k.label} kpi={k}/>)}</div></div><div className="mt-8 grid sm:grid-cols-2 gap-7"><DetailList title="Key findings" icon={TrendingUp} items={p.insights}/><DetailList title="Assumptions & limitations" icon={Info} items={p.limitations}/></div><div className="mt-8 grid sm:grid-cols-2 gap-7"><DetailList title="Measurable impact" icon={Target} items={p.outcome}/><DetailList title="Next iteration" icon={ArrowRight} items={p.nextSteps}/></div></div></div></article>)}</div></div></section>;
+}
+
+function ProjectVideos() {
+  const [active, setActive] = useState<Walkthrough | null>(null);
+  return <section id="videos" className="py-20 sm:py-24 bg-warm"><div className="mx-auto max-w-6xl px-5 sm:px-8"><div className="flex flex-wrap items-end justify-between gap-5"><div className="max-w-3xl"><p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Recorded walkthroughs</p><h2 className="mt-3 font-display text-3xl sm:text-4xl">See the dashboards in motion.</h2><p className="mt-4 text-muted-foreground">Screen recordings of the dashboards I built, stored in a public Google Drive folder. Play a video here, or open the folder to browse every file.</p></div><a href={PROJECT_FOLDER_URL} target="_blank" rel="noreferrer" onClick={()=>trackEvent("cta_click",{cta:"open_project_folder",location:"videos"})} className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-smooth hover:bg-primary/90"><FolderOpen className="h-4 w-4" aria-hidden="true"/>Open the project folder</a></div><div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{walkthroughs.map((w)=>{
+    const matches = w.project ? projects.filter((p)=>p.title===w.project).length : 0;
+    return <button key={w.id} type="button" onClick={()=>{setActive(w);trackEvent("video_view",{video:w.file,source:"videos_section"});}} aria-label={`Play the ${w.title} video`} className="group min-w-0 rounded-md border border-border bg-card p-3 text-left transition-smooth hover:border-accent/60 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><span className="relative block aspect-video w-full overflow-hidden rounded-sm bg-primary">{w.thumb?<img src={w.thumb} alt="" loading="lazy" className="h-full w-full object-cover"/>:<span className="absolute inset-x-0 top-2 text-center text-[11px] font-medium uppercase tracking-[0.16em] text-primary-foreground/80">Excel · Pivot tables</span>}<span className="absolute inset-0 grid place-items-center bg-foreground/35 transition-smooth group-hover:bg-foreground/50"><span className="grid h-11 w-11 place-items-center rounded-full bg-background/95 shadow-soft"><Play className="h-4 w-4 translate-x-px text-primary" aria-hidden="true"/></span></span></span><span className="mt-3 block font-display text-base leading-snug">{w.title}</span><span className="mt-1 block truncate text-xs text-muted-foreground">{w.file}</span><span className={`mt-2 inline-block rounded-full px-2.5 py-0.5 text-[11px] font-medium ${matches>0?"bg-accent/10 text-accent":"bg-secondary text-muted-foreground"}`}>{w.project ?? "Excel · Pivot table reporting"}</span></button>;
+  })}</div><p className="mt-4 text-xs text-muted-foreground">Videos play in an embedded Google Drive player. The folder also holds the dashboard screenshots shown in the case studies above.</p></div><Dialog open={!!active} onOpenChange={(v)=>{ if(!v) setActive(null); }}><DialogContent className="max-w-3xl"><DialogHeader><DialogTitle>{active?.title}</DialogTitle><DialogDescription>{active?.project ? `Recorded walkthrough of the ${active.project}.` : "Recorded walkthrough of a sales dashboard built with pivot tables in Excel."}</DialogDescription></DialogHeader>{active&&<div className="aspect-video w-full overflow-hidden rounded-md border border-border bg-black"><iframe key={active.id} title={`${active.title} video`} src={`https://drive.google.com/file/d/${active.id}/preview`} allow="autoplay; fullscreen" allowFullScreen className="h-full w-full"/></div>}<div className="flex flex-wrap items-center justify-between gap-3 pt-1"><p className="min-w-0 flex-1 truncate text-xs text-muted-foreground">File: {active?.file}</p><div className="flex flex-wrap gap-2">{active&&<a href={`https://drive.google.com/file/d/${active.id}/view`} target="_blank" rel="noreferrer" onClick={()=>trackEvent("cta_click",{cta:"open_video_drive",location:"videos_dialog"})} className="inline-flex items-center gap-2 rounded-md border border-border px-4 py-2 text-xs font-medium transition-smooth hover:bg-muted"><ExternalLink className="h-3.5 w-3.5" aria-hidden="true"/>Open in Google Drive</a>}<a href={PROJECT_FOLDER_URL} target="_blank" rel="noreferrer" onClick={()=>trackEvent("cta_click",{cta:"open_project_folder",location:"videos_dialog"})} className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-xs font-medium text-primary-foreground transition-smooth hover:bg-primary/90"><FolderOpen className="h-3.5 w-3.5" aria-hidden="true"/>Project folder</a></div></div></DialogContent></Dialog></section>;
 }
 
 function Process() {
@@ -644,6 +693,7 @@ function Index() {
           <Hero />
           <About />
           <Projects filters={filters} onFilterChange={setFilters} />
+          <ProjectVideos />
           <Process />
           <Skills />
           <Toolkit onSelectTool={handleSelectTool} note={toolkitNote} />
