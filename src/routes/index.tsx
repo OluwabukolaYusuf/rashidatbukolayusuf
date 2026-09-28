@@ -622,6 +622,20 @@ function Footer() {
 }
 
 function Index() {
+  const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
+  const [toolkitNote, setToolkitNote] = useState<string | null>(null);
+  const handleSelectTool = (label: string) => {
+    const target = TOOL_TO_FILTER[label] ?? label;
+    const matches = toolMatchCount(label);
+    trackEvent("case_study_filter", { filter: "tool", value: label, source: "toolkit" });
+    if (matches > 0) {
+      setToolkitNote(null);
+      setFilters({ ...DEFAULT_FILTERS, tool: target });
+      document.getElementById("projects")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      setToolkitNote(`No published case study uses ${label} yet — it's part of my toolkit for upcoming projects.`);
+    }
+  };
   return (
     <TooltipProvider delayDuration={150}>
       <BookingProvider>
@@ -629,10 +643,10 @@ function Index() {
           <Nav />
           <Hero />
           <About />
-          <Projects />
+          <Projects filters={filters} onFilterChange={setFilters} />
           <Process />
           <Skills />
-          <Toolkit />
+          <Toolkit onSelectTool={handleSelectTool} note={toolkitNote} />
           <Certifications />
           <Book />
           <MidCTA />
