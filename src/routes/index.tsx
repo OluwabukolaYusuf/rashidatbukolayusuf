@@ -223,8 +223,21 @@ const FILTER_GROUPS = [
   { key: "type" as const, label: "Project type", allLabel: "All project types", options: uniq(projects.map((p) => p.projectType)) },
 ];
 
-function Projects() {
-  const [filters, setFilters] = useState({ tool: "all", domain: "all", kpi: "all", type: "all" });
+type Filters = { tool: string; domain: string; kpi: string; type: string };
+const DEFAULT_FILTERS: Filters = { tool: "all", domain: "all", kpi: "all", type: "all" };
+const TOOL_TO_FILTER: Record<string, string> = {
+  "Microsoft Excel": "Microsoft Excel",
+  "Power BI": "Power BI (visual exploration)",
+  "SQL": "SQL (query practice)",
+  "ChatGPT": "ChatGPT (formula review)",
+};
+const toolMatchCount = (label: string) => {
+  const target = TOOL_TO_FILTER[label] ?? label;
+  return projects.filter((p) => p.tools.includes(target)).length;
+};
+
+function Projects({ filters, onFilterChange }: { filters: Filters; onFilterChange: (next: Filters | ((f: Filters) => Filters)) => void }) {
+  const setFilters = onFilterChange;
   const active = Object.values(filters).filter((v) => v !== "all").length;
   const filtered = projects.filter((p) =>
     (filters.tool === "all" || p.tools.includes(filters.tool)) &&
@@ -256,8 +269,11 @@ function ToolLogoMark({ logo, icon }: { logo?: LogoKey; icon?: typeof Table }) {
   );
 }
 
-function Toolkit() {
-  return <section id="toolkit" className="py-20 sm:py-24"><div className="mx-auto max-w-6xl px-5 sm:px-8"><p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Tools I use</p><h2 className="mt-3 font-display text-3xl sm:text-4xl max-w-2xl">The analysis, BI and AI stack behind every project.</h2><p className="mt-4 max-w-2xl text-muted-foreground">Excel and Power BI for dashboards, SQL and Python for querying and cleaning, and AI tools for research, documentation and automation.</p><div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">{toolkit.map((tool)=><div key={tool.label} className="min-w-0 rounded-md border border-border bg-card p-4 sm:p-5"><ToolLogoMark logo={"logo" in tool ? tool.logo : undefined} icon={"icon" in tool ? tool.icon : undefined} /><h3 className="mt-3 font-display text-base sm:text-lg break-words">{tool.label}</h3><p className="mt-1 text-xs sm:text-sm leading-relaxed text-muted-foreground">{tool.detail}</p></div>)}</div><p className="mt-6 text-xs text-muted-foreground">AI tools support drafting, formula checks and documentation; all figures and logic are reviewed manually before publishing.</p></div></section>;
+function Toolkit({ onSelectTool, note }: { onSelectTool: (label: string) => void; note: string | null }) {
+  return <section id="toolkit" className="py-20 sm:py-24"><div className="mx-auto max-w-6xl px-5 sm:px-8"><p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Tools I use</p><h2 className="mt-3 font-display text-3xl sm:text-4xl max-w-2xl">The analysis, BI and AI stack behind every project.</h2><p className="mt-4 max-w-2xl text-muted-foreground">Excel and Power BI for dashboards, SQL and Python for querying and cleaning, and AI tools for research, documentation and automation.</p><div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">{toolkit.map((tool)=>{
+    const matches = toolMatchCount(tool.label);
+    return <button key={tool.label} type="button" onClick={()=>onSelectTool(tool.label)} aria-label={`Show the case studies that use ${tool.label}`} className="group min-w-0 rounded-md border border-border bg-card p-4 sm:p-5 text-left transition-smooth hover:border-accent/60 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><div className="flex items-start justify-between gap-2"><ToolLogoMark logo={"logo" in tool ? tool.logo : undefined} icon={"icon" in tool ? tool.icon : undefined} /><span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium ${matches>0?"bg-accent/10 text-accent":"bg-secondary text-muted-foreground"}`}>{matches>0?`${matches} case stud${matches===1?"y":"ies"}`:"No case study yet"}</span></div><h3 className="mt-3 font-display text-base sm:text-lg break-words transition-smooth group-hover:text-primary">{tool.label}</h3><p className="mt-1 text-xs sm:text-sm leading-relaxed text-muted-foreground">{tool.detail}</p><span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-accent">View case studies <ArrowRight className="h-3 w-3" aria-hidden="true" /></span></button>;
+  })}</div><p role="status" aria-live="polite" className="mt-4 min-h-5 text-xs font-medium text-accent">{note}</p><p className="mt-2 text-xs text-muted-foreground">AI tools support drafting, formula checks and documentation; all figures and logic are reviewed manually before publishing.</p></div></section>;
 }
 
 function Certifications() {
@@ -606,6 +622,20 @@ function Footer() {
 }
 
 function Index() {
+  const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
+  const [toolkitNote, setToolkitNote] = useState<string | null>(null);
+  const handleSelectTool = (label: string) => {
+    const target = TOOL_TO_FILTER[label] ?? label;
+    const matches = toolMatchCount(label);
+    trackEvent("case_study_filter", { filter: "tool", value: label, source: "toolkit" });
+    if (matches > 0) {
+      setToolkitNote(null);
+      setFilters({ ...DEFAULT_FILTERS, tool: target });
+      document.getElementById("projects")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      setToolkitNote(`No published case study uses ${label} yet — it's part of my toolkit for upcoming projects.`);
+    }
+  };
   return (
     <TooltipProvider delayDuration={150}>
       <BookingProvider>
@@ -613,10 +643,10 @@ function Index() {
           <Nav />
           <Hero />
           <About />
-          <Projects />
+          <Projects filters={filters} onFilterChange={setFilters} />
           <Process />
           <Skills />
-          <Toolkit />
+          <Toolkit onSelectTool={handleSelectTool} note={toolkitNote} />
           <Certifications />
           <Book />
           <MidCTA />
