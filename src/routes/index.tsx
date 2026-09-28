@@ -147,6 +147,47 @@ const projects: Project[] = [
   },
 ];
 
+const PROJECT_FOLDER_URL =
+  "https://drive.google.com/drive/folders/13jv-8yKM0CAEFk1j_NHDVQF1ijFOEAZ8?usp=sharing";
+
+type Walkthrough = {
+  id: string;
+  title: string;
+  file: string;
+  project: string | null;
+  thumb?: string;
+};
+
+const walkthroughs: Walkthrough[] = [
+  {
+    id: "1TUPCrW2L1qPQGNULu3yBRpUI_9w6ye30",
+    title: "Beverage dashboard walkthrough",
+    file: "Beverage dashboard.mp4",
+    project: "Beverage Sales Performance Dashboard",
+    thumb: beverageDashboard.url,
+  },
+  {
+    id: "1TgJT3cBpnZZ5tZS0YTkji5sSxfqKIW4t",
+    title: "US Beverage Performance Dashboard walkthrough",
+    file: "US Beverage Performance Dashboard",
+    project: "Beverage Sales Performance Dashboard",
+    thumb: analyticsDashboard.url,
+  },
+  {
+    id: "1GelAnW6SEtLg2EamxiCuyIvT1up8drra",
+    title: "Nigeria sales performance walkthrough",
+    file: "Nigeria sales performance dash board.mp4",
+    project: "Sales Analysis Dashboard",
+    thumb: salesAnalysisDashboard.url,
+  },
+  {
+    id: "1ICqKTUIzNzYJ67H1dR0El9OehXDpyG7Q",
+    title: "Excel pivot-table reporting walkthrough",
+    file: "Excel Sales Dashboard {pivot tabe}.mp4",
+    project: null,
+  },
+];
+
 const skills = [
   { icon: Database, label: "Data Preparation", items: ["Duplicate removal", "Missing-value review", "Format standardization", "Data validation"] },
   { icon: FileSpreadsheet, label: "Excel Analysis", items: ["SUMIF", "VLOOKUP & XLOOKUP", "INDEX-MATCH", "Nested IF logic"] },
