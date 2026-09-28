@@ -7,7 +7,7 @@ import {
   ArrowRight, BarChart3, Calendar, CheckCircle2, ChevronLeft, ChevronRight,
   BookOpen, ClipboardCheck, Database, Download, FileSpreadsheet, Filter, Info, LineChart,
   Loader2, Mail, MapPin, Menu, Phone, Search, ShieldCheck, Table, Target, TrendingUp,
-  Users, X, AlertCircle, Award, Github,
+  Users, X, AlertCircle, Award, Github, Play, FolderOpen,
 } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -219,7 +219,7 @@ const certifications = [
 
 function Nav() {
   const [open, setOpen] = useState(false);
-  const links = [{ href: "#about", label: "About" }, { href: "#projects", label: "Case studies" }, { href: "#process", label: "Process" }, { href: "#skills", label: "Skills" }, { href: "#toolkit", label: "Tools" }, { href: "#certifications", label: "Certificates" }, { href: "#book", label: "My book" }];
+  const links = [{ href: "#about", label: "About" }, { href: "#projects", label: "Case studies" }, { href: "#videos", label: "Videos" }, { href: "#process", label: "Process" }, { href: "#skills", label: "Skills" }, { href: "#toolkit", label: "Tools" }, { href: "#certifications", label: "Certificates" }, { href: "#book", label: "My book" }];
   return <header className="sticky top-0 z-50 backdrop-blur-md bg-background/90 border-b border-border/60"><nav className="mx-auto max-w-6xl px-5 sm:px-8 h-16 flex items-center justify-between"><a href="#top" className="font-display text-lg font-semibold">Rashidat Yusuf<span className="text-accent">.</span></a><ul className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">{links.map((l)=><li key={l.href}><a href={l.href} className="hover:text-foreground transition-smooth">{l.label}</a></li>)}</ul><BookingButton location="nav_desktop" className="hidden md:inline-flex items-center gap-2 rounded-md bg-foreground text-background px-4 py-2 text-sm font-medium">Discuss a dashboard <ArrowRight className="h-4 w-4" /></BookingButton><button type="button" className="md:hidden p-2" onClick={()=>setOpen(!open)} aria-label="Menu">{open?<X className="h-5 w-5"/>:<Menu className="h-5 w-5"/>}</button></nav>{open&&<div className="md:hidden border-t border-border bg-background"><ul className="px-5 py-4 space-y-3">{links.map((l)=><li key={l.href}><a onClick={()=>setOpen(false)} href={l.href} className="block py-1 text-sm">{l.label}</a></li>)}<li><BookingButton location="nav_mobile" className="w-full rounded-md bg-foreground text-background px-4 py-2.5 text-sm font-medium">Discuss a dashboard</BookingButton></li></ul></div>}</header>;
 }
 
