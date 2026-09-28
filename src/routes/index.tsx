@@ -223,8 +223,21 @@ const FILTER_GROUPS = [
   { key: "type" as const, label: "Project type", allLabel: "All project types", options: uniq(projects.map((p) => p.projectType)) },
 ];
 
-function Projects() {
-  const [filters, setFilters] = useState({ tool: "all", domain: "all", kpi: "all", type: "all" });
+type Filters = { tool: string; domain: string; kpi: string; type: string };
+const DEFAULT_FILTERS: Filters = { tool: "all", domain: "all", kpi: "all", type: "all" };
+const TOOL_TO_FILTER: Record<string, string> = {
+  "Microsoft Excel": "Microsoft Excel",
+  "Power BI": "Power BI (visual exploration)",
+  "SQL": "SQL (query practice)",
+  "ChatGPT": "ChatGPT (formula review)",
+};
+const toolMatchCount = (label: string) => {
+  const target = TOOL_TO_FILTER[label] ?? label;
+  return projects.filter((p) => p.tools.includes(target)).length;
+};
+
+function Projects({ filters, onFilterChange }: { filters: Filters; onFilterChange: (next: Filters | ((f: Filters) => Filters)) => void }) {
+  const setFilters = onFilterChange;
   const active = Object.values(filters).filter((v) => v !== "all").length;
   const filtered = projects.filter((p) =>
     (filters.tool === "all" || p.tools.includes(filters.tool)) &&
