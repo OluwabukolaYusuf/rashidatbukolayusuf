@@ -6,7 +6,7 @@ import { LOGOS, type LogoKey } from "@/lib/tool-logos";
 import {
   ArrowRight, BarChart3, Calendar, CheckCircle2, ChevronLeft, ChevronRight,
   BookOpen, ClipboardCheck, Database, Download, FileSpreadsheet, Filter, Info, LineChart,
-  Loader2, Mail, MapPin, Menu, Phone, Search, ShieldCheck, Table, Target, TrendingUp,
+  Loader2, Mail, MapPin, Menu, Search, ShieldCheck, Table, Target, TrendingUp,
   Users, X, AlertCircle, Award, Github, Play, FolderOpen, ExternalLink,
 } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
@@ -100,18 +100,19 @@ const projects: Project[] = [
     analysis: ["Grouped revenue by market, model, store and day category.", "Used pivot tables and filters to compare dimensions interactively.", "Connected summary charts so one selection updates the full reporting view."],
     features: ["Market comparison", "Model-level performance", "Store ranking", "Weekday analysis", "Line-of-business filters"],
     kpis: [
-      { value: "5 views", label: "Analysis dimensions", definition: "Distinct business perspectives visible in the dashboard: market, model, store, day category and line of business.", calculation: "Count of dashboard dimensions available for comparison.", timeframe: "Across the full portfolio dataset represented in the workbook.", source: "Visible dashboard sections and filters." },
-      { value: "1 view", label: "Consolidated report", definition: "A single reporting screen replacing separate manual summaries for each dimension.", calculation: "One connected dashboard with multiple coordinated visuals.", timeframe: "Per reporting refresh.", source: "Dashboard workbook structure." },
-      { value: "100%", label: "Formula checks passed", definition: "All protected calculation cells passed the workbook's error checks at hand-off.", calculation: "Validated formula cells without #N/A, #VALUE!, #REF! or divide-by-zero errors ÷ checked formula cells.", timeframe: "Final pre-handoff validation of the portfolio workbook.", source: "Workbook quality-control checklist; not an external audit." },
+      { value: "₦8bn", label: "Total revenue", definition: "Sum of revenue for the records in the current dashboard selection (Line of Business = Parts).", calculation: "SUM(Revenue) for the filtered records.", timeframe: "Trade years 2014–2015 in the dataset.", source: "Dashboard KPI card (Nigeria sales dataset)." },
+      { value: "494K", label: "Units sold", definition: "Total units sold in the current selection.", calculation: "SUM(Units Sold).", timeframe: "Trade years 2014–2015.", source: "Dashboard KPI card." },
+      { value: "35.54", label: "Average units per sale", definition: "Average units recorded per transaction line.", calculation: "AVERAGE(Units Sold).", timeframe: "Trade years 2014–2015.", source: "Dashboard KPI card." },
+      { value: "₦3.7bn", label: "Top model (3002P)", definition: "Revenue from the best-selling model, roughly 46% of the selection's revenue.", calculation: "SUM(Revenue) where Model = 3002P.", timeframe: "Trade years 2014–2015.", source: "Revenue by Model chart." },
     ],
-    insights: ["The dashboard makes high- and low-performing segments visible across multiple commercial dimensions.", "Coordinated filters reduce the need to create a separate report for every management question.", "Store and market comparisons provide a starting point for investigating sales concentration."],
+    insights: ["Model 3002P generates about ₦3.7bn — nearly half of revenue and almost 3× the next model (3002C, ₦1.3bn).", "Ekiti is the leading market at ₦0.81bn, ahead of Abia (₦0.63bn) and Bayelsa (₦0.47bn); Ekiti South-West is also the top store (₦0.23bn).", "Workdays drive almost all revenue (₦2.6bn shown) while public holidays contribute only ~₦0.1bn, so promotions and staffing should target weekdays."],
     validation: ["Compared chart totals with underlying pivot totals.", "Reviewed formulas for common spreadsheet error values.", "Protected formula cells while keeping intended filters available."],
-    limitations: ["Raw records were not supplied with this request, so exact monetary totals are not restated here.", "Insights describe the analytical capability visible in the dashboard, not a named client's performance."],
-    tools: ["Microsoft Excel", "Pivot Tables", "XLOOKUP", "INDEX-MATCH", "Data Validation", "Dynamic Charts", "SQL (query practice)"],
+    limitations: ["Figures reflect the Parts line-of-business selection shown in the dashboard; other lines will change totals.", "Values are rounded to the dashboard's display precision (₦bn); this is a practice dataset, not a named client."],
+    tools: ["Microsoft Excel", "Pivot Tables", "XLOOKUP", "INDEX-MATCH", "Data Validation", "Dynamic Charts"],
     audience: "Sales leads and store managers comparing performance across markets, models and weekdays.",
     role: "Sole analyst: data cleaning, dimension modelling, chart design and formula validation.",
     duration: "Portfolio build; refreshed as the underlying sales table is updated.",
-    outcome: ["Five commercial views are answered from one connected reporting screen.", "Filter selections update every visual at once, removing repeated manual summaries.", "Formula checks passed at hand-off, so numbers stay consistent between charts and pivots."],
+    outcome: ["Revealed that one model (3002P) carries ~46% of ₦8bn revenue — a concentration risk worth managing.", "Identified Ekiti as the top market and Ekiti South-West as the top store for targeted follow-up.", "Showed weekday trading dominates revenue, guiding when to focus sales effort."],
     domain: "Sales & Distribution", projectType: "Interactive report", kpiFocus: ["Revenue", "Store performance", "Data quality"],
     nextSteps: ["Add period-over-period comparison for each dimension.", "Layer target vs. actual bars so gaps are visible without mental arithmetic.", "Move the underlying table to a SQL source for larger volumes."],
   },
@@ -196,25 +197,25 @@ const skills = [
 ];
 
 const toolkit = [
-  { logo: "microsoftexcel" as LogoKey, label: "Microsoft Excel", detail: "Cleaning, formulas, pivots and dashboards" },
-  { logo: "powerbi" as LogoKey, label: "Power BI", detail: "Data models and interactive reporting" },
-  { logo: "microsoftsqlserver" as LogoKey, label: "SQL", detail: "SELECT, JOIN, filtering and aggregation" },
-  { logo: "python" as LogoKey, label: "Python", detail: "Pandas and foundational analysis" },
-  { logo: "openai" as LogoKey, label: "ChatGPT", detail: "Formula review, research and documentation" },
-  { logo: "claude" as LogoKey, label: "Claude", detail: "Research synthesis and drafting support" },
-  { logo: "notebooklm" as LogoKey, label: "NotebookLM", detail: "Source-grounded research and summaries" },
-  { logo: "n8n" as LogoKey, label: "n8n", detail: "Workflow and task automation" },
-  { logo: "googlegemini" as LogoKey, label: "Gemini", detail: "AI-assisted research and ideation" },
-  { logo: "googlesheets" as LogoKey, label: "Google Sheets", detail: "Collaborative spreadsheet analysis" },
-  { icon: Table, label: "Power Query", detail: "Repeatable data transformation" },
-  { logo: "canva" as LogoKey, label: "Canva", detail: "Presentation and reporting decks" },
+  { logo: "microsoftexcel" as LogoKey, label: "Microsoft Excel", detail: "Cleaning, formulas, pivots and dashboards — used in every case study" },
+  { logo: "powerbi" as LogoKey, label: "Power BI", detail: "Visual exploration and interactive reporting" },
+  { logo: "openai" as LogoKey, label: "ChatGPT", detail: "Formula review and documentation support" },
 ];
 
 const certifications = [
-  { issuer: "Be10x", title: "AI Automation", detail: "Practical use of AI and automation to improve digital workflows." },
+  { issuer: "Microsoft", title: "Power BI Data Analyst Associate (PL-300)", detail: "Data modelling, DAX, visual reports and dashboards in Power BI." },
+  { issuer: "Microsoft", title: "MOS: Excel Associate (MO-200)", detail: "Core Excel skills: formulas, tables, charts and data management." },
+  { issuer: "Microsoft", title: "MOS: PowerPoint Associate (MO-310)", detail: "Building clear, professional presentations for reporting." },
+  { issuer: "Course certificate", title: "Basic to Advanced Tableau", detail: "Connecting data, building visualisations and Tableau dashboards." },
+  { issuer: "Course certificate", title: "Basic to Advanced – Power BI Dashboard Mastery", detail: "End-to-end Power BI dashboard design and storytelling." },
+  { issuer: "Course certificate", title: "Intermediate to Advanced – Excel Mastery", detail: "Advanced formulas, lookups, pivots and dashboard automation." },
+  { issuer: "Course certificate", title: "Basic to Intermediate Excel", detail: "Spreadsheet foundations, functions and data organisation." },
+  { issuer: "Course certificate", title: "Python for All", detail: "Python fundamentals for working with data." },
+  { issuer: "Course certificate", title: "Python Programming – AI-Powered Implementation", detail: "Applying Python with AI tools to automate analysis tasks." },
+  { issuer: "Course certificate", title: "Basic to Advanced – PowerPoint Mastery", detail: "Presenting insights with structured, visual slide decks." },
   { issuer: "Be10x", title: "Data Analytics", detail: "Data preparation, analysis, interpretation and business reporting." },
   { issuer: "Be10x", title: "Microsoft Excel", detail: "Spreadsheet analysis, formulas, data organization and reporting." },
-  { issuer: "Professional Certificate", title: "Virtual Assistant", detail: "Administrative support, communication, organization and digital productivity." },
+  { issuer: "Be10x", title: "AI Automation", detail: "Practical use of AI and automation to improve digital workflows." },
 ];
 
 function Nav() {
@@ -235,7 +236,7 @@ function trackDownload() {
 }
 
 function About() {
-  return <section id="about" className="py-20 sm:py-24"><div className="mx-auto max-w-6xl px-5 sm:px-8 grid lg:grid-cols-12 gap-12"><div className="lg:col-span-4"><p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Profile</p><h2 className="mt-3 font-display text-3xl sm:text-4xl">An analyst focused on accuracy, clarity and useful answers.</h2></div><div className="lg:col-span-8 space-y-5 text-muted-foreground leading-relaxed"><p className="text-foreground text-lg">I am a data analyst with hands-on experience preparing datasets and building interactive Excel dashboards for business reporting.</p><p>Since April 2026 I have been a Data Analysis Intern at <span className="text-foreground font-medium">Upskill Digital Technologies</span>, applying my dashboarding and reporting workflow in a professional team environment while continuing to build my portfolio case studies.</p><p>My workflow covers the full path from raw records to a finished report: removing duplicates, reviewing missing values, standardizing formats, structuring lookup tables, creating pivot summaries, defining KPIs, and checking that formulas reconcile before presenting results.</p><p>I use SUMIF, VLOOKUP, XLOOKUP, INDEX-MATCH, nested IF logic, pivot tables, slicers and dynamic charts. My Coursera Data Analysis certification supports a practical portfolio built around accuracy, analytical thinking and clear data storytelling.</p><ul className="grid sm:grid-cols-2 gap-3 pt-2">{["B.Sc. Social Science (Economics)","Coursera — Data Analysis Certificate","Data Analysis Intern — Upskill Digital Technologies (since April 2026)","Advanced Excel formulas & lookups","Pivot tables, slicers & charts","Data cleaning & preparation","Dashboard QA & formula protection","KPI definitions & reporting"].map((x)=><li key={x} className="flex items-center gap-2 text-sm text-foreground"><CheckCircle2 className="h-4 w-4 text-accent shrink-0"/>{x}</li>)}</ul></div></div></section>;
+  return <section id="about" className="py-20 sm:py-24"><div className="mx-auto max-w-6xl px-5 sm:px-8 grid lg:grid-cols-12 gap-12"><div className="lg:col-span-4"><p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Profile</p><h2 className="mt-3 font-display text-3xl sm:text-4xl">An analyst focused on accuracy, clarity and useful answers.</h2></div><div className="lg:col-span-8 space-y-5 text-muted-foreground leading-relaxed"><p className="text-foreground text-lg">I am a data analyst with hands-on experience preparing datasets and building interactive Excel dashboards for business reporting.</p><p>Since April 2026 I have been a Data Analysis Intern at <span className="text-foreground font-medium">Upskill Digital Technologies</span>, applying my dashboarding and reporting workflow in a professional team environment while continuing to build my portfolio case studies.</p><p>My workflow covers the full path from raw records to a finished report: removing duplicates, reviewing missing values, standardizing formats, structuring lookup tables, creating pivot summaries, defining KPIs, and checking that formulas reconcile before presenting results.</p><p>I use SUMIF, VLOOKUP, XLOOKUP, INDEX-MATCH, nested IF logic, pivot tables, slicers and dynamic charts. My Microsoft PL-300 (Power BI) and MO-200 (Excel) certifications support a practical portfolio built around accuracy, analytical thinking and clear data storytelling.</p><ul className="grid sm:grid-cols-2 gap-3 pt-2">{["B.Sc. Social Science (Economics)","Microsoft PL-300 & MO-200 certified","Data Analysis Intern — Upskill Digital Technologies (since April 2026)","Advanced Excel formulas & lookups","Pivot tables, slicers & charts","Data cleaning & preparation","Dashboard QA & formula protection","KPI definitions & reporting"].map((x)=><li key={x} className="flex items-center gap-2 text-sm text-foreground"><CheckCircle2 className="h-4 w-4 text-accent shrink-0"/>{x}</li>)}</ul></div></div></section>;
 }
 
 function KpiCard({ kpi }: { kpi: Kpi }) {
@@ -319,9 +320,9 @@ function ToolLogoMark({ logo, icon }: { logo?: LogoKey; icon?: typeof Table }) {
 }
 
 function Toolkit({ onSelectTool, note }: { onSelectTool: (label: string) => void; note: string | null }) {
-  return <section id="toolkit" className="py-20 sm:py-24"><div className="mx-auto max-w-6xl px-5 sm:px-8"><p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Tools I use</p><h2 className="mt-3 font-display text-3xl sm:text-4xl max-w-2xl">The analysis, BI and AI stack behind every project.</h2><p className="mt-4 max-w-2xl text-muted-foreground">Excel and Power BI for dashboards, SQL and Python for querying and cleaning, and AI tools for research, documentation and automation.</p><div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">{toolkit.map((tool)=>{
+  return <section id="toolkit" className="py-20 sm:py-24"><div className="mx-auto max-w-6xl px-5 sm:px-8"><p className="text-xs uppercase tracking-[0.2em] text-accent font-medium">Tools I use</p><h2 className="mt-3 font-display text-3xl sm:text-4xl max-w-2xl">The tools behind my case studies.</h2><p className="mt-4 max-w-2xl text-muted-foreground">Only tools demonstrated in the projects below: Excel for every dashboard, Power BI for visual exploration, and ChatGPT for formula review.</p><div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3">{toolkit.map((tool)=>{
     const matches = toolMatchCount(tool.label);
-    return <button key={tool.label} type="button" onClick={()=>onSelectTool(tool.label)} aria-label={`Show the case studies that use ${tool.label}`} className="group min-w-0 rounded-md border border-border bg-card p-4 sm:p-5 text-left transition-smooth hover:border-accent/60 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><div className="flex items-start justify-between gap-2"><ToolLogoMark logo={"logo" in tool ? tool.logo : undefined} icon={"icon" in tool ? tool.icon : undefined} /><span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium ${matches>0?"bg-accent/10 text-accent":"bg-secondary text-muted-foreground"}`}>{matches>0?`${matches} case stud${matches===1?"y":"ies"}`:"No case study yet"}</span></div><h3 className="mt-3 font-display text-base sm:text-lg break-words transition-smooth group-hover:text-primary">{tool.label}</h3><p className="mt-1 text-xs sm:text-sm leading-relaxed text-muted-foreground">{tool.detail}</p><span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-accent">View case studies <ArrowRight className="h-3 w-3" aria-hidden="true" /></span></button>;
+    return <button key={tool.label} type="button" onClick={()=>onSelectTool(tool.label)} aria-label={`Show the case studies that use ${tool.label}`} className="group min-w-0 rounded-md border border-border bg-card p-4 sm:p-5 text-left transition-smooth hover:border-accent/60 hover:shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><div className="flex items-start justify-between gap-2"><ToolLogoMark logo={"logo" in tool ? tool.logo : undefined} icon={undefined} /><span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium ${matches>0?"bg-accent/10 text-accent":"bg-secondary text-muted-foreground"}`}>{matches>0?`${matches} case stud${matches===1?"y":"ies"}`:"No case study yet"}</span></div><h3 className="mt-3 font-display text-base sm:text-lg break-words transition-smooth group-hover:text-primary">{tool.label}</h3><p className="mt-1 text-xs sm:text-sm leading-relaxed text-muted-foreground">{tool.detail}</p><span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-accent">View case studies <ArrowRight className="h-3 w-3" aria-hidden="true" /></span></button>;
   })}</div><p role="status" aria-live="polite" className="mt-4 min-h-5 text-xs font-medium text-accent">{note}</p><p className="mt-2 text-xs text-muted-foreground">AI tools support drafting, formula checks and documentation; all figures and logic are reviewed manually before publishing.</p></div></section>;
 }
 
@@ -462,9 +463,7 @@ function Contact() {
             Whether you're hiring a data analyst or need a dashboard, reporting support or spreadsheet review, share the dataset context and the decision you need to make.
           </p>
           <ul className="mt-8 space-y-4 text-sm">
-            <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-accent" /><a href="mailto:Biofadoju@gmail.com" className="hover:text-foreground transition-smooth">Biofadoju@gmail.com (primary)</a></li>
-            <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-accent" /><a href="mailto:Bukolagold@proton.me" className="hover:text-foreground transition-smooth">Bukolagold@proton.me</a></li>
-            <li className="flex items-center gap-3"><Phone className="h-4 w-4 text-accent" /><span>+971 58 574 2458</span></li>
+            <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-accent" /><a href="mailto:Biofadoju@gmail.com" className="hover:text-foreground transition-smooth">Biofadoju@gmail.com</a></li>
             <li className="flex items-center gap-3"><MapPin className="h-4 w-4 text-accent" /><span>Open to remote roles worldwide</span></li>
             <li className="flex items-center gap-3"><BarChart3 className="h-4 w-4 text-accent" /><span>Excel dashboards, KPI reports & data cleaning</span></li>
           </ul>
