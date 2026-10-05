@@ -6,7 +6,7 @@ import { LOGOS, type LogoKey } from "@/lib/tool-logos";
 import {
   ArrowRight, BarChart3, Calendar, CheckCircle2, ChevronLeft, ChevronRight,
   BookOpen, ClipboardCheck, Database, Download, FileSpreadsheet, Filter, Info, LineChart,
-  Loader2, Mail, MapPin, Menu, Phone, Search, ShieldCheck, Table, Target, TrendingUp,
+  Loader2, Mail, MapPin, Menu, Search, ShieldCheck, Table, Target, TrendingUp,
   Users, X, AlertCircle, Award, Github, Play, FolderOpen, ExternalLink,
 } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
