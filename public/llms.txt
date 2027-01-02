@@ -1,0 +1,18 @@
+# Rashidat Oluwabukola Yusuf | Data Analyst Portfolio
+
+> Dubai-based data analyst with experience in Excel analysis, dashboard development, financial reporting and data preparation.
+
+## Portfolio
+
+- [Portfolio](https://rashidatbukolayusuf.lovable.app/): Profile, dashboard case studies, project walkthroughs, tools, certificate evidence and downloadable CV.
+
+## Demonstrated work
+
+The portfolio documents Beverage Sales Performance, Nigeria Sales Analysis and Multi-Dimensional Analysis dashboards, with KPI definitions, methodology, findings and limitations. Monthly Sales Performance Analysis includes a Python notebook and Excel workbook on GitHub. Practice-data results are not verified client outcomes.
+
+Microsoft PL-300 and MO-200 qualifications are in view, not completed certifications. Current internship: LogicVeda Technologies, January–March 2027 (scheduled end). Upskill Digital Technologies internship: April–November 2026.
+
+## Public project files
+
+- [Monthly Sales Performance Analysis](https://github.com/OluwabukolaYusuf/monthly-sales-performance-analysis): Python, Pandas, Matplotlib and Excel analysis.
+- [Portfolio source](https://github.com/OluwabukolaYusuf/rashidatbukolayusuf): Public GitHub repository linked in the portfolio.

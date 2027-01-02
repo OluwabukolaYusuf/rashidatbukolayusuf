@@ -27,18 +27,19 @@ import aiAnalyticsCertificate from "@/assets/data-analytics-using-ai-certificate
 import dataAnalystCv from "@/assets/data-analyst-cv.pdf.asset.json";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   component: Index,
   head: () => ({
     meta: [
-      { title: "Rashidat Yusuf | Data Analyst Portfolio" },
-      { name: "description", content: "Explore Rashidat Oluwabukola Yusuf's Excel data analysis portfolio: interactive sales dashboards, KPI reporting, data cleaning and business insights." },
-      { property: "og:title", content: "Rashidat Yusuf | Data Analyst Portfolio" },
-      { property: "og:description", content: "Interactive Excel dashboards, clearly defined KPIs, data preparation methods and decision-ready business insights." },
+      { title: "Rashidat Oluwabukola Yusuf | Data Analyst Portfolio" },
+      { name: "description", content: "Dubai-based data analyst Rashidat Oluwabukola Yusuf. Explore Excel dashboards, Python sales analysis, Power BI projects, case studies and CV." },
+      { property: "og:title", content: "Rashidat Oluwabukola Yusuf | Data Analyst Portfolio" },
+      { property: "og:description", content: "Dubai-based data analyst Rashidat Oluwabukola Yusuf. Explore Excel dashboards, Python sales analysis, Power BI projects, case studies and CV." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://rashidatbukolayusuf.lovable.app/" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: "Rashidat Yusuf | Data Analyst Portfolio" },
-      { name: "twitter:description", content: "Excel dashboards, KPI reporting, data cleaning and business insights." },
+      { name: "twitter:title", content: "Rashidat Oluwabukola Yusuf | Data Analyst Portfolio" },
+      { name: "twitter:description", content: "Dubai-based data analyst Rashidat Oluwabukola Yusuf. Explore Excel dashboards, Python sales analysis, Power BI projects, case studies and CV." },
     ],
     links: [{ rel: "canonical", href: "https://rashidatbukolayusuf.lovable.app/" }],
     scripts: [{
@@ -46,8 +47,11 @@ export const Route = createFileRoute("/")({
       children: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "Person",
+        "@id": "https://rashidatbukolayusuf.lovable.app/#person",
         name: "Rashidat Oluwabukola Yusuf",
         jobTitle: "Data Analyst",
+        homeLocation: { "@type": "City", name: "Dubai" },
+        sameAs: ["https://github.com/OluwabukolaYusuf/rashidatbukolayusuf"],
         description: "Data analyst specializing in Excel dashboards, data cleaning, KPI reporting and data visualization.",
         url: "https://rashidatbukolayusuf.lovable.app/",
       }),

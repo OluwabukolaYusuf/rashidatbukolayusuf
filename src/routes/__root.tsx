@@ -69,23 +69,35 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Rashidat | Tech-Driven Storyteller & Educator" },
-      { name: "description", content: "Multi-disciplinary professional bridging the gap between education and technology. Explore my portfolio featuring UI/UX designs, storytelling projects, and more" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Rashidat | Tech-Driven Storyteller & Educator" },
-      { property: "og:description", content: "Multi-disciplinary professional bridging the gap between education and technology. Explore my portfolio featuring UI/UX designs, storytelling projects, and more" },
+      { title: "Rashidat Oluwabukola Yusuf | Data Analyst Portfolio" },
+      { name: "description", content: "Dubai-based data analyst Rashidat Oluwabukola Yusuf. Explore Excel dashboards, Python sales analysis, Power BI projects, case studies and CV." },
+      { name: "author", content: "Rashidat Oluwabukola Yusuf" },
+      { property: "og:title", content: "Rashidat Oluwabukola Yusuf | Data Analyst Portfolio" },
+      { property: "og:description", content: "Dubai-based data analyst Rashidat Oluwabukola Yusuf. Explore Excel dashboards, Python sales analysis, Power BI projects, case studies and CV." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
-      { name: "twitter:title", content: "Rashidat | Tech-Driven Storyteller & Educator" },
-      { name: "twitter:description", content: "Multi-disciplinary professional bridging the gap between education and technology. Explore my portfolio featuring UI/UX designs, storytelling projects, and more" },
+      { name: "twitter:title", content: "Rashidat Oluwabukola Yusuf | Data Analyst Portfolio" },
+      { name: "twitter:description", content: "Dubai-based data analyst Rashidat Oluwabukola Yusuf. Explore Excel dashboards, Python sales analysis, Power BI projects, case studies and CV." },
       { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/b8a5efd6-71e2-4a7e-8b75-9e2383293c8c" },
       { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/b8a5efd6-71e2-4a7e-8b75-9e2383293c8c" },
     ],
+    scripts: [{
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://rashidatbukolayusuf.lovable.app/#website",
+        url: "https://rashidatbukolayusuf.lovable.app/",
+        name: "Rashidat Oluwabukola Yusuf | Data Analyst Portfolio",
+        inLanguage: "en",
+        author: { "@id": "https://rashidatbukolayusuf.lovable.app/#person" },
+      }),
+    }],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },

@@ -1,11 +1,8 @@
 # Roadmap
 
-- [x] Refocus the full portfolio exclusively on data analysis.
-- [x] Expand every dashboard project with objectives, process, tools, KPIs, insights, and assumptions.
-- [x] Add the uploaded beverage sales dashboard as a project visual and case study.
-- [x] Add Upskill Digital Technologies internship (since April 2026) to the profile.
-- [x] Verify the page on desktop and mobile.
-- [x] Expand each case study with explicit data sources, methodology, findings, and measurable impact.
-- [x] Add Be10x AI Automation, Data Analytics, Microsoft Excel, and Virtual Assistant certifications.
-- [x] Add recognizable tool symbols and the GitHub profile link.
-- [x] Verify and fix mobile, tablet, desktop layout and accessibility.
+- [x] Apply approved recruiter-focused search titles, descriptions and author attribution.
+- [x] Connect Person and WebSite structured data using confirmed professional facts.
+- [x] Add a router-derived sitemap, crawler guidance and factual AI summary.
+- [ ] Verify metadata, sitemap contents and desktop/mobile preview.
+- [ ] Record completed SEO corrections and save changes.
+- [ ] Google Search Console verification and sitemap submission — awaiting separate Google authorization and live publication.
